@@ -242,7 +242,7 @@ html.menuOpen #menuNav {
 	outline-offset: 2px;
 }
 
-.navSocial a:focus-visible .navInsta {
+.navSocial a:focus-visible .navInsta, .navSocial a:focus-visible .navFacebook, .navSocial a:focus-visible .navTiktok {
 	background-color: #62CBB8;
 }
 
@@ -265,7 +265,7 @@ html.menuOpen #menuNav {
 		background-color: #101010;
 	}
 
-	.navSocial a:hover .navInsta {
+	.navSocial a:hover .navInsta, .navSocial a:hover .navFacebook, .navSocial a:hover .navTiktok {
 		background-color: #62CBB8;
 	}
 }
