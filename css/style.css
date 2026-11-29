@@ -1029,6 +1029,22 @@ body.hide-genres .eventGenres {
   mask-repeat: no-repeat;
 }
 
+#facebook {
+	background-color: #FFF;
+	-webkit-mask-image: url('../images/icons/facebook.svg');
+  mask-image: url('../images/icons/facebook.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+#tiktok {
+	background-color: #FFF;
+	-webkit-mask-image: url('../images/icons/tiktok.svg');
+  mask-image: url('../images/icons/tiktok.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
 #fil {
 	background-color: #F9F976;
 	-webkit-mask-image: url('../images/icons/filter.svg');

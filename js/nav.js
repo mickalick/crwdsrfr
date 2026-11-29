@@ -33,7 +33,7 @@
 	const NAV_SOCIAL = [
 		{ label: 'Instagram', href: 'https://www.instagram.com/crwdsrfr/', icon: 'navInsta' },
 		{ label: 'Facebook', href: 'https://www.facebook.com/crwdsrfr/', icon: 'navFacebook' },
-		{ label: 'Instagram', href: 'https://www.tiktok.com/crwdsrfr/', icon: 'navTiktok' },
+		{ label: 'Instagram', href: 'https://www.tiktok.com/@crwdsrfr/', icon: 'navTiktok' },
 	];
 
 	// Icon-only external links, same pattern as the footer's #social block
