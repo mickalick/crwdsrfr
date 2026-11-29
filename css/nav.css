@@ -192,6 +192,30 @@ html.menuOpen #menuNav {
 	transition: background-color 150ms ease;
 }
 
+.navFacebook {
+	width: 24px;
+	height: 24px;
+	background-color: #101010;
+	-webkit-mask-image: url('../images/icons/facebook.svg');
+	mask-image: url('../images/icons/facebook.svg');
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	transition: background-color 150ms ease;
+}
+
+.navTiktok {
+	width: 24px;
+	height: 24px;
+	background-color: #101010;
+	-webkit-mask-image: url('../images/icons/tiktok.svg');
+	mask-image: url('../images/icons/tiktok.svg');
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	transition: background-color 150ms ease;
+}
+
 /* Current page: inset bar instead of the old bold/underline */
 #menuNav .navLink.currentPage {
 	box-shadow: inset 12px 0 0 #101010;
