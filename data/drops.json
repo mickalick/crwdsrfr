@@ -1,0 +1,51 @@
+[
+  {
+    "id": "fall-tee-2026",
+    "title": "Fall Tour Tee",
+    "body": [
+      "Our first shirt of the season, printed locally on heavyweight cotton.",
+      "Available in black and bone. Orders ship the week after the drop closes."
+    ],
+    "startDate": "2026-11-20",
+    "endDate": "2026-12-05",
+    "ctaUrl": "https://shop.example.com/fall-tee",
+    "media": [
+      { "src": "fall-tee-front.jpg", "type": "photo", "caption": "Front", "cover": true },
+      { "src": "fall-tee-back.jpg", "type": "photo", "caption": "Back" },
+      { "src": "fall-tee-promo.mp4", "type": "video", "thumb": "thumbs/fall-tee-promo.jpg" }
+    ]
+  },
+  {
+    "id": "sticker-pack-2026",
+    "title": "Sticker Pack",
+    "body": ["Five die-cut stickers. Last call."],
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-01",
+    "ctaUrl": "https://shop.example.com/stickers",
+    "media": [
+      { "src": "sticker-pack.jpg", "type": "photo" }
+    ]
+  },
+  {
+    "id": "winter-poster-2026",
+    "title": "Winter Show Poster",
+    "body": ["A limited screen-printed poster run, numbered and signed."],
+    "startDate": "2026-12-10",
+    "endDate": "2026-12-20",
+    "ctaUrl": "https://shop.example.com/winter-poster",
+    "media": [
+      { "src": "winter-poster.jpg", "type": "photo", "cover": true }
+    ]
+  },
+  {
+    "id": "summer-hat-2026",
+    "title": "Summer Dad Hat",
+    "body": ["Embroidered six-panel cap."],
+    "startDate": "2026-07-01",
+    "endDate": "2026-07-31",
+    "ctaUrl": "https://shop.example.com/summer-hat",
+    "media": [
+      { "src": "summer-hat.jpg", "type": "photo" }
+    ]
+  }
+]

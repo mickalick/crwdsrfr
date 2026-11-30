@@ -1,0 +1,470 @@
+/* drops.css
+   Styles for /drops/ — Current / Upcoming / Past tile sections + drop modal.
+   Colors and type follow the existing style.css palette:
+   #222 page bg, #101010 panel/card bg, #62CBB8 teal accent,
+   #F9F976 yellow accent, #ADADAD/#999 muted text.
+
+   The modal reuses the boardModal* classes from board.css (same markup as
+   js/crwd-post.js builds), copied in below rather than loading board.css —
+   same approach featured.css takes, keeping one stylesheet per page.
+   If you change the Board modal's look, mirror it in the modal section here.
+*/
+
+#dropsSpace.page {
+	align-items: flex-start;
+}
+
+#dropsSpace .main,
+#dropsContent .main {
+	margin-bottom: 0 !important;
+}
+
+/* --- Sections ------------------------------------------------------------ */
+
+.dropsSection {
+	width: 100%;
+	margin-bottom: 48px;
+}
+
+.dropsSection[hidden] {
+	display: none;
+}
+
+.dropsSectionHeadline {
+	font-family: "Bebas Neue", sans-serif;
+	font-style: normal;
+	font-weight: 100;
+	font-size: 28px;
+	color: #F9F976;
+	border-bottom: 3px solid #333;
+	padding-bottom: 8px;
+	margin: 0 0 20px;
+}
+
+.dropsGrid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 24px;
+	width: 100%;
+}
+
+.dropsGrid:empty {
+	display: none;
+}
+
+/* --- Tiles ------------------------------------------------------------------ */
+
+.dropsTile {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	padding: 0;
+	border: 3px solid #333;
+	border-radius: 9px;
+	overflow: hidden;
+	background: #101010;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+}
+
+.dropsTileThumb {
+	position: relative;
+	display: block;
+	width: 100%;
+	aspect-ratio: 1/1;
+	overflow: hidden;
+	background-color: #101010;
+}
+
+.dropsTileThumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+/* Past drops: thumbnail knocked back a little so the section reads as "over" */
+.dropsTile.isPast .dropsTileThumb img {
+	filter: grayscale(0.6);
+	opacity: 0.75;
+}
+
+.dropsTilePlayIcon {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	width: 48px;
+	height: 48px;
+	transform: translate(-50%, -50%);
+	border-radius: 50%;
+	background-color: rgba(16, 16, 16, 0.65);
+	pointer-events: none;
+}
+
+.dropsTilePlayIcon::before {
+	content: "";
+	position: absolute;
+	top: 50%;
+	left: 56%;
+	transform: translate(-50%, -50%);
+	border-style: solid;
+	border-width: 9px 0 9px 15px;
+	border-color: transparent transparent transparent #FFF;
+}
+
+.dropsTileInfo {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	flex: 1;
+	width: 100%;
+	padding: 10px 12px 12px;
+}
+
+.dropsTileTitle {
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 20px;
+	line-height: 1.2;
+	color: #FFF;
+	overflow-wrap: anywhere;
+}
+
+/* Date on the left, badge on the right, pinned to the bottom of the tile */
+.dropsTileMeta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px 12px;
+	margin-top: auto;
+}
+
+.dropsTileDate {
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	line-height: 1.3;
+	color: #ADADAD;
+}
+
+/* --- Badges ("5 Days Left" / "Ends Today" / "Starts in 3 Days") ------------ */
+
+.dropsBadge {
+	display: inline-flex;
+	align-items: center;
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	line-height: 1.2;
+	padding: 3px 10px;
+	border: 1px solid currentColor;
+	border-radius: 20px;
+	white-space: nowrap;
+	color: #F9F976;
+}
+
+.dropsBadge.isUrgent {
+	color: #FF6262;
+}
+
+.dropsBadge.isUpcoming {
+	color: #62CBB8;
+}
+
+/* --- State messages ------------------------------------------------------- */
+
+.boardStateMsg {
+	width: 100%;
+	margin: 0px 0px 40px;
+	text-align: center;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 14px;
+	letter-spacing: 0.05em;
+	color: #FFF;
+}
+
+.boardStateMsg[hidden] {
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.dropsTile:hover {
+		transform: translateY(-2px);
+		border-color: #62CBB8;
+	}
+}
+
+.dropsTile:focus-visible {
+	outline: none;
+	border-color: #62CBB8;
+}
+
+/* Responsive: 2-up on tablet, 1-up on phones (matches the Board's breakpoints) */
+@media screen and (max-width: 774px) {
+	.dropsGrid {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 16px;
+	}
+}
+
+@media screen and (max-width: 535px) {
+	.dropsGrid {
+		grid-template-columns: 1fr;
+	}
+
+	.dropsTileTitle {
+		font-size: 18px;
+	}
+
+	.dropsSectionHeadline {
+		font-size: 24px;
+	}
+}
+
+/* --- Modal (copied from board.css's .boardModal* rules) -------------------- */
+
+.boardModal[hidden] {
+	display: none;
+	opacity: 0;
+}
+
+.boardModal {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	opacity: 1;
+	transition: opacity 200ms ease, display 200ms allow-discrete;
+}
+
+@starting-style {
+	.boardModal:not([hidden]) {
+		opacity: 0;
+	}
+}
+
+.boardModalBackdrop {
+	position: absolute;
+	inset: 0;
+	background-color: rgba(16, 16, 16, 0.9);
+}
+
+.boardModalContent {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	max-width: 900px;
+	max-height: 90vh;
+	width: 100%;
+	background-color: #222;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding: 48px 24px 24px;
+	border-radius: 9px;
+	opacity: 1;
+	transform: scale(1);
+	transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.boardModal[hidden] .boardModalContent {
+	opacity: 0;
+	transform: scale(0.96);
+}
+
+@starting-style {
+	.boardModal:not([hidden]) .boardModalContent {
+		opacity: 0;
+		transform: scale(0.96);
+	}
+}
+
+/* Pinned to the top-right corner while the drop scrolls underneath (see board.css) */
+.boardModalClose {
+	position: sticky;
+	top: -40px;
+	z-index: 5;
+	align-self: flex-end;
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	margin: -40px -12px 0 0;
+	padding: 0;
+	background-color: rgba(16, 16, 16, 0.75);
+	border: none;
+	border-radius: 50%;
+	cursor: pointer;
+	transition: background-color 150ms ease;
+}
+
+.boardIconClose {
+	display: block;
+	width: 24px;
+	height: 24px;
+	background-color: #FFF;
+	-webkit-mask-image: url('../images/icons/clear.svg');
+	mask-image: url('../images/icons/clear.svg');
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	transition: background-color 150ms ease;
+}
+
+.boardModalHead {
+	margin-bottom: 20px;
+}
+
+.boardModalHead h2 {
+	font-size: 32px;
+	line-height: 1.05;
+	margin: 0 40px 8px 0 !important; /* clear of the close button */
+	overflow-wrap: anywhere;
+}
+
+.boardModalBody {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+}
+
+.boardModalText p {
+	margin: 0 0 12px;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	line-height: 1.6;
+	color: #FFF;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.boardModalText p:last-child {
+	margin-bottom: 0;
+}
+
+.boardModalFigure {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+}
+
+.boardModalFigure img,
+.boardModalFigure video {
+	width: 100%;
+	max-height: 70vh;
+	border-radius: 6px;
+	object-fit: contain;
+	background-color: #000;
+	display: block;
+}
+
+.boardModalStreamCaption {
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	letter-spacing: 0.03em;
+	line-height: 1.5;
+	color: #ADADAD;
+	margin: 0;
+	white-space: pre-line;
+}
+
+body.boardModalOpen {
+	overflow: hidden;
+}
+
+/* --- Drop-specific modal pieces ------------------------------------------- */
+
+/* "Ends Dec 5, 2026" + badge, under the title */
+.dropsModalDates {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	margin: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	letter-spacing: 0.03em;
+	color: #ADADAD;
+}
+
+.dropsModalCta {
+	margin: 0 0 24px;
+}
+
+.dropsModalCta[hidden] {
+	display: none;
+}
+
+/* The repeat at the bottom, set off like the Board modal's footer */
+.dropsModalCta.dropsModalFooter {
+	margin: 24px 0 0;
+	padding-top: 20px;
+	border-top: 1px solid #333;
+}
+
+/* "Join the Drop" — same yellow-outline button as Featured's Learn More */
+.dropsCta {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+	padding: 12px 24px;
+	border-radius: 9px;
+	border: 1px solid #F9F976;
+	background: transparent;
+	color: #FFF;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dropsCta:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+/* Upcoming ("Dropping Soon") and past ("Missed This One :(") */
+.dropsCta.isDisabled,
+.dropsCta:disabled {
+	border-color: #444;
+	color: #999;
+	cursor: not-allowed;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.boardModalClose:hover .boardIconClose {
+		background-color: #FF6262;
+	}
+
+	.dropsCta:not(:disabled):hover {
+		background-color: #F9F976;
+		color: #101010;
+	}
+
+	.boardModalFigure:hover {
+		transform: none !important;
+	}
+}
+
+@media screen and (max-width: 535px) {
+	.boardModalHead h2 {
+		font-size: 26px;
+	}
+
+	.dropsCta {
+		width: 100%;
+	}
+}
