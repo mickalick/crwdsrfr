@@ -290,6 +290,7 @@
 			<div class="boardModalBackdrop" data-dropclose></div>
 			<div class="boardModalContent" role="dialog" aria-modal="true" aria-labelledby="dropModalTitle">
 				<button type="button" class="boardModalClose" data-el="close" data-dropclose aria-label="Close"><span class="boardIconClose"></span></button>
+				<div class="boardModalHero" data-el="hero" hidden></div>
 				<!-- A div, not <header>: the page's scroll script restyles every <header> -->
 				<div class="boardModalHead">
 					<h2 id="dropModalTitle" data-el="title"></h2>
@@ -366,6 +367,13 @@
 	}
 
 	function renderModal(drop) {
+		// Cover photo at the top, like the Board's hero. It's left out of the gallery
+		// below so the same image doesn't show twice.
+		const cover = getCover(drop);
+		els.hero.replaceChildren();
+		els.hero.hidden = !cover;
+		if (cover) els.hero.appendChild(buildMediaEl(cover));
+
 		els.title.textContent = drop.title;
 
 		els.dates.replaceChildren(el('span', null, dateLine(drop)));
@@ -380,7 +388,7 @@
 			drop.body.forEach((para) => text.appendChild(el('p', null, para)));
 			els.body.appendChild(text);
 		}
-		drop.media.forEach((m) => {
+		drop.media.filter((m) => m !== cover).forEach((m) => {
 			const figure = el('figure', 'boardModalFigure');
 			figure.appendChild(buildMediaEl(m));
 			if (m.caption) figure.appendChild(el('figcaption', 'boardModalStreamCaption', m.caption));
@@ -405,6 +413,7 @@
 		modal.querySelectorAll('video').forEach((v) => v.pause());
 		modal.hidden = true;
 		document.body.classList.remove('boardModalOpen');
+		els.hero.replaceChildren();
 		els.body.replaceChildren();
 		setHash('');
 		if (lastTrigger) lastTrigger.focus({ preventScroll: true });

@@ -36,15 +36,15 @@
 	font-weight: 100;
 	font-size: 28px;
 	color: #F9F976;
-	border-bottom: 3px solid #333;
 	padding-bottom: 8px;
 	margin: 0 0 20px;
 }
 
+/* Single-column rows, same as the Board's row view (#boardGrid.isRows) */
 .dropsGrid {
 	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	gap: 24px;
+	grid-template-columns: 1fr;
+	gap: 16px;
 	width: 100%;
 }
 
@@ -54,10 +54,13 @@
 
 /* --- Tiles ------------------------------------------------------------------ */
 
+/* Row tile: thumbnail left, info right (mirrors #boardGrid.isRows .boardTile) */
 .dropsTile {
 	position: relative;
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
+	align-items: stretch;
+	max-height: 160px;
 	width: 100%;
 	padding: 0;
 	border: 3px solid #333;
@@ -70,11 +73,13 @@
 	text-align: left;
 }
 
+/* Fixed-width thumb that stretches to the tile's height (cropped by object-fit) */
 .dropsTileThumb {
 	position: relative;
 	display: block;
-	width: 100%;
-	aspect-ratio: 1/1;
+	flex: 0 0 280px;
+	width: 280px;
+	min-height: 168px;
 	overflow: hidden;
 	background-color: #101010;
 }
@@ -120,8 +125,8 @@
 	flex-direction: column;
 	gap: 8px;
 	flex: 1;
-	width: 100%;
-	padding: 10px 12px 12px;
+	min-width: 0;
+	padding: 16px 20px;
 }
 
 .dropsTileTitle {
@@ -203,17 +208,16 @@
 	border-color: #62CBB8;
 }
 
-/* Responsive: 2-up on tablet, 1-up on phones (matches the Board's breakpoints) */
-@media screen and (max-width: 774px) {
-	.dropsGrid {
-		grid-template-columns: repeat(2, 1fr);
-		gap: 16px;
-	}
-}
-
+/* Phones: narrower thumb, tighter padding (matches the Board's row view) */
 @media screen and (max-width: 535px) {
-	.dropsGrid {
-		grid-template-columns: 1fr;
+	.dropsTileThumb {
+		flex-basis: 120px;
+		width: 120px;
+		min-height: 100px;
+	}
+
+	.dropsTileInfo {
+		padding: 10px 12px 12px;
 	}
 
 	.dropsTileTitle {
@@ -357,6 +361,16 @@
 	margin: 0;
 }
 
+.boardModalHero[hidden] {
+	display: none;
+}
+
+.boardModalHero {
+	margin-bottom: 20px;
+}
+
+.boardModalHero img,
+.boardModalHero video,
 .boardModalFigure img,
 .boardModalFigure video {
 	width: 100%;
@@ -397,6 +411,8 @@ body.boardModalOpen {
 }
 
 .dropsModalCta {
+	display: flex;
+	justify-content: center;
 	margin: 0 0 24px;
 }
 
