@@ -10,7 +10,7 @@
 //
 // Each drop is sorted into one of three sections by the visitor's local date:
 //   Current  — startDate <= today <= endDate   (soonest ending first, "n Days Left" badge)
-//   Upcoming — today < startDate               (soonest starting first, "Starts in n Days" badge)
+//   Upcoming — today < startDate               (soonest starting first, "n Days" badge)
 //   Past     — today > endDate                 (most recently ended first, no badge)
 // endDate is inclusive: a drop stays current through the whole of its last day.
 //
@@ -93,7 +93,7 @@
 		}
 		if (drop.status === 'upcoming') {
 			const n = daysBetween(today, drop.startDate);
-			const text = n === 1 ? 'Starts Tomorrow' : `Starts in ${n} Days`;
+			const text = n === 1 ? 'Tomorrow' : `${n} Days`;
 			return { text, kind: 'isUpcoming' };
 		}
 		return null;
