@@ -3,7 +3,7 @@
     "id": "winter-2027",
     "startDate": "2027-01-01",
     "endDate": "2027-01-31",
-    "title": "Drop #1: Winter 2027",
+    "title": "Drop 1: Winter 2027",
     "body": [
       "Our very first drop! Get in on the ground floor with your own official CRWD SRFR tee, printed locally on black Comfort Colors shirts.",
       "You can also grab a beanie to keep your head warm this winter - and throw in a sticker for good measure.",
@@ -18,5 +18,35 @@
       { "src": "drop_1/sticker.jpg", "type": "photo", "caption": "Sticker" },
       { "src": "fall-tee-promo.mp4", "type": "video", "thumb": "thumbs/fall-tee-promo.jpg" }
     ]
-  }
+  },
+  {
+    "id": "test-current",
+    "startDate": "2026-11-01",
+    "endDate": "2026-12-31",
+    "title": "Drop #: Just a Test",
+    "body": [
+      "This is just a test of the Drop system!"
+    ],
+    "ctaUrl": "https://crwdsrfr.com/drops/#",
+    "media": [
+      { "src": "blank.jpg", "type": "photo", "caption": null, "cover": true },
+      { "src": "blank.jpg", "type": "photo", "caption": "Photo" },
+      { "src": "video.mp4", "type": "video", "caption": "Video", "thumb": "blank.jpg" }
+    ]
+  },
+  {
+    "id": "test-past",
+    "startDate": "2026-10-01",
+    "endDate": "2026-10-31",
+    "title": "Drop #: Another Test",
+    "body": [
+      "This is just a test of the Drop system!"
+    ],
+    "ctaUrl": "https://crwdsrfr.com/drops/#",
+    "media": [
+      { "src": "blank.jpg", "type": "photo", "caption": null, "cover": true },
+      { "src": "blank.jpg", "type": "photo", "caption": "Photo" },
+      { "src": "video.mp4", "type": "video", "caption": "Video", "thumb": "blank.jpg" }
+    ]
+  },
 ]
