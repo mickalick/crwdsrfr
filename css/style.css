@@ -1676,7 +1676,7 @@ body:not(.isHistory) #historySortMethod {
 		text-decoration: underline;
 	}
 
-	#insta:hover, #facebook:hover, #tiktok:hover, {
+	#insta:hover, #facebook:hover, #tiktok:hover {
 		background-color: #F9F976;
 	}
 
