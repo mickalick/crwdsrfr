@@ -8,11 +8,12 @@
 		<link rel="stylesheet" href="/css/style.css">
 		<link rel="stylesheet" href="/css/nav.css">
 		<link rel="stylesheet" href="/css/crwd-ui.css">
-		<!-- Accounts: these four scripts must stay in this order -->
+		<!-- Accounts: these scripts must stay in this order -->
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 		<script src="/js/crwd-core.js" defer></script>
 		<script src="/js/nav.js" defer></script>
 		<script src="/js/crwd-ui.js" defer></script>
+		<script src="/js/crwd-social.js" defer></script><!-- hype buttons in the venue list -->
 		<link rel="shortcut icon" href="/images/favicon.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,185 +89,80 @@
 			</section>
 			<section id="venuesContent" class="page">
 				<div class="main">
-					<div class="calendarWrapper">
+					<div class="contentSection venueIntro">
 						<p>Every venue we track on our calendar. Aren't seeing a venue you frequent? <a href="/contact.html">Let us know!</a></p>
-						<div class="wave">
-							<div class="wave-top"></div>
-							<div class="wave-bottom"></div>
-						</div>
-						<section id="venueMap">
-						  <aside class="vm-sidebar">
-						    <div class="vm-controls">
-						    	<div class="venueSearchBar">
-						      		<input class="search" id="venueSearch" type="text" placeholder="Search supported venues" />
-						      		<button aria-label="Show Filters" class="filter-toggle" id="filterToggle"><span class="icon" id="fil"></span></button>
-						      	</div>
-						      	<div class="filter-row" id="filters" style="display:none;"></div>
-						    </div>
-						    <div class="count" id="count"></div>
-						    <div class="venue-list" id="venueList"></div>
-						  </aside>
-						  <div class="map-pane" id="map"></div>
-						</section>
+						<button type="button" id="venueRadarButton" class="venueRadarButton" aria-haspopup="dialog" aria-controls="radarModal">On Our Radar</button>
+					</div>
 
-						<div id="venuesList" class="flex">
-							<div class="columnTwo">
-								<h2>Latest Venues Added:</h2>
-								<ul class="venueList">
-									<li class="listTitle">October 7:</li>
-									<li>Old Brooklyn Street Fest</li>
-									<br/>
-									<li class="listTitle">September 30:</li>
-									<li>Hessler Street Fair</li>
-									<br/>
-									<li class="listTitle">September 23:</li>
-									<li>Ingenuity Fest</li>
-								</ul>
-								<h2>On Our Radar:</h2>
-								<ul class="venueList">
-									<li>27 North Spirits & Provisions</li>
-									<li>5 O'Clock Lounge</li>
-									<li>AJ Roccos</li>
-									<li>Backstage Bar</li>
-									<li>Beck Center for the Arts</li>
-									<li>Billy's A Cappelli Martini Bar</li>
-									<li>The Birds Nest</li>
-									<li>Brothers Lounge</li>
-									<li>Dogg House Bar & Grill</li>
-									<li>Double D's Honkytonk</li>
-									<li>The Fairview Tavern</li>
-									<li>Funny Bone Comedy Club</li>
-									<li>Garden of Eden Rooftop</li>
-									<li>Gormley's Pub</li>
-									<li>Hydrant Pub & Grub</li>
-									<li>Jolene's Honky Tonk</li>
-									<li>Kessler's Pub</li>
-									<li>Little Rose Tavern</li>
-									<li>Lyric Bistro</li>
-									<li>McGuire's Pub</li>
-									<li>Mister Zhangs</li>
-									<li>The Odeon</li>
-									<li>Parma Taphouse</li>
-									<li>PJ McIntyre's Pub</li>
-									<li>The Root Cafe</li>
-									<li>Soberay 365</li>
-									<li>Tipsy Flamingo</li>
-									<li>Union House</li>
-									<li>Westpark Station</li>
-									<li>Wizbang</li>
-								</ul>
+					<div class="wave">
+						<div class="wave-top"></div>
+						<div class="wave-bottom"></div>
+					</div>
+
+					<div id="venueSettingsBar">
+						<div id="venueSearchWrapper">
+							<input type="text" id="venueSearch" name="venueSearch" placeholder="Search by venue name or area">
+							<button id="venueSearchGo" type="button" aria-label="Search"><span class="icon" id="ser"></span></button>
+							<button id="venueSearchReset" type="button" aria-label="Clear search"><span class="icon" id="clr"></span></button>
+						</div>
+
+						<button type="button" class="filter-toggle" id="venueFilterToggle" aria-label="Show Filters">
+							<span class="buttonLabel">Filters </span><span class="icon" id="fil"></span>
+						</button>
+					</div>
+
+					<div id="venueFilterPanel">
+						<div class="filter-panel" id="venueFilters" style="display:none;">
+							<div class="filter-group">
+								<div class="filter-group-label">Type</div>
+								<div class="filter-row" id="venueTypeFilters"></div>
 							</div>
-							<div class="columnTwo">
-								<h2>All Supported Venues:</h2>
-								<ul id="supportedVenues" class="venueList">
-									<li><a href="/venues/1928-public-house/">1928 Public House</a></li>
-									<li><a href="/venues/the-agora/">The Agora</a></li>
-									<li><a href="/venues/bside-liquor-lounge/">B Side Liquor Lounge</a></li>
-									<li><a href="/venues/bar-32/">Bar 32</a></li>
-									<li><a href="/venues/beachland-ballroom/">Beachland Ballroom</a></li>
-									<li><a href="/venues/bent-mace/">Bent Mace</a></li>
-									<li><a href="/venues/bird-of-paradise/">Bird of Paradise</a></li>
-									<li><a href="/venues/blossom-music-center/">Blossom Music Center</a></li>
-									<li><a href="/venues/bop-stop/">Bop Stop</a></li>
-									<li><a href="/venues/bright-side/">Bright Side</a></li>
-									<li><a href="/venues/cain-park/">Cain Park</a></li>
-									<li><a href="/venues/cavottas-garden-bar/">Cavotta's Garden Bar</a></li>
-									<li><a href="/venues/cebars/">Cebars</a></li>
-									<li><a href="/venues/chagrin-tavern/">Chagrin Tavern on the River</a></li>
-									<li><a href="/venues/cleveland-museum-of-art/">Cleveland Museum of Art</a></li>
-									<li><a href="/venues/cleveland-national-air-show/">Cleveland National Air Show</a></li>
-									<li><a href="/venues/cleveland-oktoberfest/">Cleveland Oktoberfest</a></li>
-									<li><a href="/venues/cleveland-orchestra/">The Cleveland Orchestra</a></li>
-									<li><a href="/venues/cleveland-pickle-fest/">Cleveland Pickle Fest</a></li>
-									<li><a href="/venues/coda/">CODA</a></li>
-									<li><a href="/venues/collision-bend-cleveland/">Collision Bend Cleveland</a></li>
-									<li><a href="/venues/collision-bend-euclid/">Collision Bend Euclid</a></li>
-									<li><a href="/venues/crobar/">crobar</a></li>
-									<li><a href="/venues/crocker-park/">Crocker Park</a></li>
-									<li><a href="/venues/doinks/">Doinks Burger Joint</a></li>
-									<li><a href="/venues/dunlaps-corner-bar/">Dunlap's Corner Bar</a></li>
-									<li><a href="/venues/metroparks-edgewater/">Edgewater Beach</a></li>
-									<li><a href="/venues/metroparks-emerald-necklace/">Emerald Necklace Marina</a></li>
-									<li><a href="/venues/metroparks-euclid-beach/">Euclid Beach</a></li>
-									<li><a href="/venues/flat-iron-cafe/">Flat Iron Cafe</a></li>
-									<li><a href="/venues/forest-city-brewery/">Forest City Brewery</a></li>
-									<li><a href="/venues/foundry-concert-club/">The Foundry Concert Club</a></li>
-									<li><a href="/venues/fwd-nightclub/">FWD Day + Nightclub</a></li>
-									<li><a href="/venues/metroparks-galley/">The Galley at east 55th Marina</a></li>
-									<li><a href="/venues/globe-iron/">Globe Iron</a></li>
-									<li><a href="/venues/grindstone-tap-house/">Grindstone Tap House</a></li>
-									<li><a href="/venues/grog-shop/">Grog Shop</a></li>
-									<li><a href="/venues/the-grove/">The Grove Amphitheatre</a></li>
-									<li><a href="/venues/happy-dog/">Happy Dog</a></li>
-									<li><a href="/venues/heights-music-hop/">Heights Music Hop</a></li>
-									<li><a href="/venues/hessler-street-fair/">Hessler Street Fair</a></li>
-									<li><a href="/venues/hilarities/">Hilarities</a></li>
-									<li><a href="/venues/hingetown-jazz-fest/">Hingetown Jazz Fest</a></li>
-									<li><a href="/venues/hofbrauhaus-cleveland/">Hofbrauhaus</a></li>
-									<li><a href="/venues/house-of-blues/">House of Blues</a></li>
-									<li><a href="/venues/huntington-bank-field/">Huntington Bank Field</a></li>
-									<li><a href="/venues/hyde-park-beachwood/">Hyde Park Beachwood</a></li>
-									<li><a href="/venues/imposters-theater/">Imposters Theater</a></li>
-									<li><a href="/venues/ingenuity-fest/">Ingenuity Fest</a></li>
-									<li><a href="/venues/the-ivy/">The Ivy</a></li>
-									<li><a href="/venues/jacobs-pavilion/">Jacob's Pavilion</a></li>
-									<li><a href="/venues/jenks-1929/">The Jenks 1929</a></li>
-									<li><a href="/venues/jolly-scholar/">The Jolly Scholar</a></li>
-									<li><a href="/venues/little-italy-feast/">Little Italy Feast of the Assumption</a></li>
-									<li><a href="/venues/little-rose/">Little Rose Tavern (Limited Support)</a></li>
-									<li><a href="/venues/local-bar-strongsville/">The Local Bar Strongsville</a></li>
-									<li><a href="/venues/mahalls/">Mahall's</a></li>
-									<li><a href="/venues/mg-brewpub/">Market Garden Brewpub</a></li>
-									<li><a href="/venues/irishtown-bend-taproom/">Market Garden Irishtown Bend Taproom</a></li>
-									<li><a href="/venues/mercury-music-lounge/">Mercury Music Lounge</a></li>
-									<li><a href="/venues/metroparks-merwins-wharf/">Merwin's Wharf</a></li>
-									<li><a href="/venues/mgk-day/">MGK Day</a></li>
-									<li><a href="/venues/music-box/">Music Box Supper Club</a></li>
-									<li><a href="/venues/nano-brew/">Nano Brew</a></li>
-									<li><a href="/venues/near-west-theatre/">Near West Theatre</a></li>
-									<li><a href="/venues/nelson-ledges/">Nelson Ledges Quarry Park</a></li>
-									<li><a href="/venues/nightjar/">Nightjar</a></li>
-									<li><a href="/venues/no-class/">No Class</a></li>
-									<li><a href="/venues/no-surf-fest/">No Surf Fest</a></li>
-									<li><a href="/venues/metroparks-huntington/">The Noshery at Huntington Beach</a></li>
-									<li><a href="/venues/ob-street-fest/">Old Brooklyn Street Fest</a></li>
-									<li><a href="/venues/paninis-westlake/">Panini's Westlake</a></li>
-									<li><a href="/venues/playhouse-square/">Playhouse Square</a></li>
-									<li><a href="/venues/progressive-field/">Progressive Field</a></li>
-									<li><a href="/venues/prosperity-social-club/">Prosperity Social Club</a></li>
-									<li><a href="/venues/public-square/">Public Square</a></li>
-									<li><a href="/venues/quintanas-speakeasy/">Quintana's Speakeasy</a></li>
-									<li><a href="/venues/reithoffers/">Reithoffer's (Hoff's)</a></li>
-									<li><a href="/venues/riffs/">Riff's Libations & Creations</a></li>
-									<li><a href="/venues/rock-hall/">Rock & Roll Hall of Fame</a></li>
-									<li><a href="/venues/rocket-arena/">Rocket Arena</a></li>
-									<li><a href="/venues/rockin-on-the-river/">Rockin on the River</a></li>
-									<li><a href="/venues/seeing-double/">Seeing Double Speakeasy Bar</a></li>
-									<li><a href="/venues/shooters/">Shooters</a></li>
-									<li><a href="/venues/the-sixty6/">The Sixty 6</a></li>
-									<li><a href="/venues/smedleys/">Smedley's</a></li>
-									<li><a href="/venues/smoke-and-mirrors/">Smoke & Mirrors</a></li>
-									<li><a href="/venues/sound-stage-tavern/">Sound Stage Tavern</a></li>
-									<li><a href="/venues/spirits-willoughby/">Spirits in Willoughby</a></li>
-									<li><a href="/venues/spotlight-cle/">Spotlight Cleveland</a></li>
-									<li><a href="/venues/sticks-pub/">Sticks Pub & Grille</a></li>
-									<li><a href="/venues/time-warp/">Time Warp Bar</a></li>
-									<li><a href="/venues/treehouse/">The Treehouse</a></li>
-									<li><a href="/venues/treelawn/">The Treelawn</a></li>
-									<li><a href="/venues/twist-social-club/">Twist Social Club</a></li>
-									<li><a href="/venues/van-aken-district/">Van Aken District</a></li>
-									<li><a href="/venues/velvet-tango-room/">Velvet Tango Room</a></li>
-									<li><a href="/venues/visible-voice-books/">Visible Voice Books</a></li>
-									<li><a href="/venues/waterloo-arts-fest/">Waterloo Arts Fest</a></li>
-									<li><a href="/venues/welcome-to-the-farm/">Welcome to the Farm</a></li>
-									<li><a href="/venues/whiskey-island/">Whiskey Island</a></li>
-									<li><a href="/venues/wild-eagle-downtown/">Wild Eagle Broadview Heights</a></li>
-									<li><a href="/venues/wild-eagle-downtown/">Wild Eagle Downtown</a></li>
-									<li><a href="/venues/wild-eagle-streetsboro/">Wild Eagle Streetsboro</a></li>
-									<li><a href="/venues/winchester-music-tavern/">The Winchester Music Tavern</a></li>
-								</ul>
+
+							<div class="filter-group">
+								<div class="filter-group-label">Area</div>
+								<div class="filter-row" id="venueAreaFilters"></div>
 							</div>
 						</div>
+					</div>
+
+					<div id="venueActiveFiltersWrapper" style="display:none;">
+						<h2 id="venueActiveFiltersLabel">Applied Filters:</h2>
+						<div id="venueActiveFilters"></div>
+					</div>
+
+					<div class="venueSubHeadRow">
+						<h4 class="subHead"><span id="venueSubHead">All Venues:</span></h4>
+						<div class="venueViewToggle" id="venueViewToggle" role="group" aria-label="Layout">
+							<button type="button" class="venueViewButton active" data-view="list" aria-pressed="true" aria-label="List view">
+								<span class="icon iconViewList" aria-hidden="true"></span>
+							</button>
+							<button type="button" class="venueViewButton" data-view="map" aria-pressed="false" aria-label="Map view">
+								<span class="icon iconViewMap" aria-hidden="true"></span>
+							</button>
+						</div>
+					</div>
+
+					<!-- List and map swap in place (js/venue-map.js) -->
+					<div id="venueResults">
+						<p id="venueEmpty" class="venueStateMsg" hidden>No results :(</p>
+						<ul id="venueIndexList" class="venueIndexList" aria-live="polite"></ul>
+						<div id="venueMap" hidden>
+							<div class="map-pane" id="map"></div>
+						</div>
+					</div>
+
+					<div id="venuesLatest">
+						<h2>Latest Venues Added:</h2>
+						<ul class="venueList">
+							<li class="listTitle">October 7:</li>
+							<li>Old Brooklyn Street Fest</li>
+							<br/>
+							<li class="listTitle">September 30:</li>
+							<li>Hessler Street Fair</li>
+							<br/>
+							<li class="listTitle">September 23:</li>
+							<li>Ingenuity Fest</li>
+						</ul>
 					</div>
 				</div>
 			</section>
@@ -287,11 +183,53 @@
 				</div>
 			</footer>
 		</div>
-		
+
+		<!-- On Our Radar: opened by #venueRadarButton (js/venue-map.js) -->
+		<div class="boardModal" id="radarModal" role="dialog" aria-modal="true" aria-labelledby="radarModalTitle" hidden>
+			<div class="boardModalBackdrop" data-close></div>
+			<div class="boardModalContent venueRadarContent">
+				<button type="button" class="boardModalClose" aria-label="Close" data-close><span class="boardIconClose" aria-hidden="true"></span></button>
+				<div class="boardModalHead">
+					<h2 id="radarModalTitle">On Our Radar</h2>
+					<p class="boardModalBy">Venues we're working on adding to the calendar.</p>
+				</div>
+				<ul class="radarList">
+				<li>27 North Spirits & Provisions</li>
+				<li>5 O'Clock Lounge</li>
+				<li>AJ Roccos</li>
+				<li>Backstage Bar</li>
+				<li>Beck Center for the Arts</li>
+				<li>Billy's A Cappelli Martini Bar</li>
+				<li>The Birds Nest</li>
+				<li>Brothers Lounge</li>
+				<li>Dogg House Bar & Grill</li>
+				<li>Double D's Honkytonk</li>
+				<li>The Fairview Tavern</li>
+				<li>Funny Bone Comedy Club</li>
+				<li>Garden of Eden Rooftop</li>
+				<li>Gormley's Pub</li>
+				<li>Hydrant Pub & Grub</li>
+				<li>Jolene's Honky Tonk</li>
+				<li>Kessler's Pub</li>
+				<li>Little Rose Tavern</li>
+				<li>Lyric Bistro</li>
+				<li>McGuire's Pub</li>
+				<li>Mister Zhangs</li>
+				<li>The Odeon</li>
+				<li>Parma Taphouse</li>
+				<li>PJ McIntyre's Pub</li>
+				<li>The Root Cafe</li>
+				<li>Soberay 365</li>
+				<li>Tipsy Flamingo</li>
+				<li>Union House</li>
+				<li>Westpark Station</li>
+				<li>Wizbang</li>
+				</ul>
+			</div>
+		</div>
+
 		<script src="/js/venue-map.js" defer></script>
-		<script async
-		  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCS8ONBEUoe9Z3U7jjR3RKD_d-gYH4vIIs&callback=initMap&v=weekly&libraries=marker">
-		</script>
+		<!-- Google Maps is loaded by venue-map.js the first time Map view opens -->
 
 		<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "78badd6860d14c8a867c21a14912cdd4"}'></script><!-- End Cloudflare Web Analytics -->
 
