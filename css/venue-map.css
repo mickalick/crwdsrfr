@@ -361,12 +361,15 @@
 }
 
 /* Same hype chip as the Board modal (crwd-ui.css .crwdChip).
-   The slot holds its space while counts load so rows don't jump. */
+   A fixed-width column with the chip centered in it, so every row's button
+   lines up on the same center line whatever its count. 84px fits up to
+   "999" / "1.2K" (same width as the calendar's .eventSocial column).
+   Also holds the space while counts load, so rows don't jump. */
 .venueRowHype {
 	display: flex;
-	justify-content: flex-end;
-	flex-shrink: 0;
-	min-width: 40px;
+	justify-content: center;
+	flex: 0 0 84px;
+	width: 84px;
 	min-height: 36px;
 }
 
@@ -628,6 +631,7 @@ body.boardModalOpen {
 	list-style: none;
 	columns: 2;
 	column-gap: 32px;
+	color: #FFF;
 }
 
 .radarList li {
@@ -735,6 +739,8 @@ body.boardModalOpen {
 
 	/* Same smaller chip the calendar uses on phones */
 	.venueRowHype {
+		flex-basis: 72px;
+		width: 72px; /* the smaller chip's "1.2K" still fits */
 		min-height: 32px;
 	}
 
