@@ -17,7 +17,7 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 16px 24px;
-	margin-bottom: 16px !important;
+	margin-bottom: 24px !important;
 }
 
 .venueIntro p {
@@ -254,7 +254,7 @@
 	align-items: center;
 	gap: 8px;
 	margin-top: 40px;
-	margin-bottom: 16px;
+	margin-bottom: 40px;
 }
 
 .venueSubHeadRow .subHead {
@@ -348,7 +348,7 @@
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	padding: 14px 4px;
+	padding: 20px 16px;
 	border-bottom: 1px solid #333;
 }
 
@@ -639,6 +639,17 @@ body.boardModalOpen {
 	padding: 6px 0;
 	font-size: 16px;
 }
+
+
+/* Misc */
+#venuesEnd {
+	text-align: center;
+	margin-top: 24px;
+}
+
+
+
+
 
 /* --- Hover (pointer devices only) ------------------------------------------ */
 
