@@ -15,38 +15,7 @@
       { "src": "drop_1/tee_front.jpg", "type": "photo", "caption": "Front of Tee" },
       { "src": "drop_1/tee_back.jpg", "type": "photo", "caption": "Back of Tee" },
       { "src": "drop_1/beanie.jpg", "type": "photo", "caption": "Beanie" },
-      { "src": "drop_1/sticker.jpg", "type": "photo", "caption": "Sticker" },
-      { "src": "fall-tee-promo.mp4", "type": "video", "thumb": "thumbs/fall-tee-promo.jpg" }
-    ]
-  },
-  {
-    "id": "test-current",
-    "startDate": "2026-11-01",
-    "endDate": "2026-12-31",
-    "title": "Drop #: Just a Test",
-    "body": [
-      "This is just a test of the Drop system!"
-    ],
-    "ctaUrl": "https://crwdsrfr.com/drops/#",
-    "media": [
-      { "src": "blank.jpg", "type": "photo", "caption": null, "cover": true },
-      { "src": "blank.jpg", "type": "photo", "caption": "Photo" },
-      { "src": "video.mp4", "type": "video", "caption": "Video", "thumb": "blank.jpg" }
-    ]
-  },
-  {
-    "id": "test-past",
-    "startDate": "2026-10-01",
-    "endDate": "2026-10-31",
-    "title": "Drop #: Another Test",
-    "body": [
-      "This is just a test of the Drop system!"
-    ],
-    "ctaUrl": "https://crwdsrfr.com/drops/#",
-    "media": [
-      { "src": "blank.jpg", "type": "photo", "caption": null, "cover": true },
-      { "src": "blank.jpg", "type": "photo", "caption": "Photo" },
-      { "src": "video.mp4", "type": "video", "caption": "Video", "thumb": "blank.jpg" }
+      { "src": "drop_1/sticker.jpg", "type": "photo", "caption": "Sticker" }
     ]
   }
 ]
