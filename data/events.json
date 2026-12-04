@@ -738,755 +738,6 @@
   },
   "events": [
     {
-      "id": "imposters-theater-2026-11-19-dynamic-duos-improv-night-jam",
-      "title": "Dynamic Duos Improv Night + Jam",
-      "venueId": "imposters-theater",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": null,
-      "price": "$10.00",
-      "performers": [],
-      "eventUrl": "https://www.imposterstheater.com/schedule/dynamic-duos-111926",
-      "ticketUrl": "https://www.imposterstheater.com/schedule/dynamic-duos-111926",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ]
-    },
-    {
-      "id": "imposters-theater-2026-11-19-harold-night-diet-steve-fuelperks",
-      "title": "Harold Night - Diet Steve & fuelperks!",
-      "venueId": "imposters-theater",
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": "$10.00",
-      "performers": [],
-      "eventUrl": "https://www.imposterstheater.com/schedule/harold-night-111926",
-      "ticketUrl": "https://www.imposterstheater.com/schedule/harold-night-111926",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ]
-    },
-    {
-      "id": "grog-shop-2026-11-19-fetty-p-franklin-bet-the-bank-on-frank",
-      "title": "Fetty P Franklin \"Bet the Bank on Frank\" w/ Ski Mask Malley, Westside Tony, Astronaut K.I.",
-      "venueId": "grog-shop",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": "$31.36 - $89.04",
-      "performers": [
-        {
-          "name": "Fetty P Franklin \"Bet the Bank on Frank\"",
-          "headliner": true
-        },
-        {
-          "name": "Ski Mask Malley",
-          "headliner": false
-        },
-        {
-          "name": "Westside Tony",
-          "headliner": false
-        },
-        {
-          "name": "Astronaut K.I.",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://grogshop.gs/tm-event/fetty-p-franklin-bet-the-bank-on-frank/",
-      "ticketUrl": "https://www.ticketweb.com/event/fetty-p-franklin-bet-the-grog-shop-tickets/14378554?pl=grogshop&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "hiphop-rap"
-      ]
-    },
-    {
-      "id": "the-agora-2026-11-19-1930-dweezil-zappa",
-      "title": "Dweezil Zappa",
-      "venueId": "the-agora",
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": "18:30",
-      "price": null,
-      "performers": [
-        {
-          "name": "Dweezil Zappa",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.axs.com/events/1462599/dweezil-zappa-tickets",
-      "ticketUrl": "https://www.axs.com/events/1462599/dweezil-zappa-tickets",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "beachland-ballroom-2026-11-19-lee-emi-emilee-petersmark-of-the-crane-wives",
-      "title": "Lee Emi (Emilee Petersmark of The Crane Wives) with Cal in Red",
-      "venueId": "beachland-ballroom",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "Lee Emi (Emilee Petersmark of The Crane Wives)",
-          "headliner": true
-        },
-        {
-          "name": "Cal in Red",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://www.beachlandballroom.com/shows/lee-emi-19-nov",
-      "ticketUrl": "https://www.beachlandballroom.com/shows/lee-emi-19-nov#tickets",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "happy-dog-2026-11-19-moon-goons",
-      "title": "Moon Goons / Inpatient / V2K",
-      "venueId": "happy-dog",
-      "date": "2026-11-19",
-      "time": "21:00",
-      "doors": "20:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "Moon Goons",
-          "headliner": true
-        },
-        {
-          "name": "Inpatient",
-          "headliner": false
-        },
-        {
-          "name": "V2K",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://app.opendate.io/e/moon-goons-inpatient-v2k-november-19-2026-758457?default_theme=true",
-      "ticketUrl": "https://app.opendate.io/e/moon-goons-inpatient-v2k-november-19-2026-758457?default_theme=true",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "music-box-2026-11-19-one-step-closer-nov19",
-      "title": "One Step Closer",
-      "venueId": "music-box",
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": "18:00",
-      "price": "$12 Advance, $18 Day of Show",
-      "room": "Supper Club",
-      "performers": [
-        {
-          "name": "One Step Closer",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://musicboxcle.com/event/one-step-closer-nov19/",
-      "ticketUrl": "https://musicboxcle.com/buynow/?eventid=62974",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "music-box-2026-11-19-the-george-martins-nov19",
-      "title": "The George Martins present The White Album",
-      "venueId": "music-box",
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": "18:00",
-      "price": "$20 Advance, $28 Day of Show",
-      "room": "Concert Hall",
-      "performers": [
-        {
-          "name": "The George Martins present The White Album",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://musicboxcle.com/event/the-george-martins-nov19/",
-      "ticketUrl": "https://musicboxcle.com/buynow/?eventid=63292",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "winchester-music-tavern-2026-11-19-bad-ideas-presents-elbow-room-city-sidestep-zombie-fashion-show",
-      "title": "Bad Ideas Presents: Elbow Room, City Sidestep, & Zombie Fashion Show",
-      "venueId": "winchester-music-tavern",
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": "18:00",
-      "price": "$13.41",
-      "performers": [
-        {
-          "name": "Bad Ideas Presents: Elbow Room, City Sidestep, & Zombie Fashion Show",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://thewinchestermusictavern.com/tm-event/bad-ideas-presents-elbow-room-city-sidestep-zombie-fashion-show/",
-      "ticketUrl": "https://www.ticketweb.com/event/bad-ideas-presents-elbow-room-the-winchester-tickets/14336984",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "winchester-music-tavern-2026-11-19-disciple-of-the-garden-the-legacy-of-chris-cornell",
-      "title": "Disciple of the Garden – The Legacy of Chris Cornell",
-      "venueId": "winchester-music-tavern",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": "$30.36",
-      "performers": [
-        {
-          "name": "Disciple of the Garden – The Legacy of Chris Cornell",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://thewinchestermusictavern.com/tm-event/disciple-of-the-garden-the-legacy-of-chris-cornell/",
-      "ticketUrl": "https://www.ticketweb.com/event/disciple-of-the-garden-the-winchester-tickets/14280634",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "playhouse-square-2026-11-19-1930-clue-2",
-      "title": "CLUE",
-      "venueId": "playhouse-square",
-      "date": "2026-11-19",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Connor Palace",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "CLUE",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/clue-2",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=0BB1D2FA-DCE9-4061-88D3-B98FFF033275",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "playhouse-square-2026-11-19-1930-private-lives",
-      "title": "Private Lives",
-      "venueId": "playhouse-square",
-      "date": "2026-11-19",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Outcalt Theatre",
-      "presentedBy": "Cleveland Play House",
-      "performers": [
-        {
-          "name": "Private Lives",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/private-lives",
-      "ticketUrl": "https://tickets.clevelandplayhouse.com/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=A1ED2AD6-59E1-4675-8562-FACE3B697937",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "playhouse-square-2026-11-19-2000-the-magicians-table",
-      "title": "The Magicians Table",
-      "venueId": "playhouse-square",
-      "date": "2026-11-19",
-      "endDate": null,
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "room": "Cibrèo Privato",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "The Magicians Table",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/the-magicians-table",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=008A6493-E48C-42D1-B443-518ABADAB9A6",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "magic"
-      ]
-    },
-    {
-      "id": "foundry-concert-club-2026-11-19-open-mic-night-in-the-lounge-every-thursday",
-      "title": "OPEN MIC NIGHT IN THE LOUNGE – EVERY THURSDAY!",
-      "venueId": "foundry-concert-club",
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "OPEN MIC NIGHT IN THE LOUNGE – EVERY THURSDAY!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/open-mic-night-in-the-lounge-every-thursday/",
-      "ticketUrl": "https://www.ticketweb.com/event/open-mic-night-in-the-foundry-lounge-tickets/14450714?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-02T02:42:50.839Z"
-    },
-    {
-      "id": "foundry-concert-club-2026-11-19-g8v-myzandre-takuru-alaska-303-girlgonemissing",
-      "title": "G8V, Myzandre, CLBZ, TAKURU!, Alaska-303, girlgonemissing",
-      "venueId": "foundry-concert-club",
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "G8V, Myzandre, CLBZ, TAKURU!, Alaska-303, girlgonemissing",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/g8v-myzandre-takuru-alaska-303-girlgonemissing/",
-      "ticketUrl": "https://www.ticketweb.com/event/g8v-myzandre-clbz-takuru-alaska-the-foundry-tickets/14411064?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-02T02:42:50.839Z"
-    },
-    {
-      "id": "treelawn-social-club-2026-11-19-14395004",
-      "title": "Vicki Chew",
-      "venueId": "treelawn",
-      "room": "Treelawn Social Club",
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Vicki Chew",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.ticketweb.com/event/vicki-chew-treelawn-social-club-tickets/14395004",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "coda-2026-11-19-2003171267184",
-      "title": "Cleveland Cabaret Collective at CODA",
-      "venueId": "coda",
-      "date": "2026-11-19",
-      "time": "21:00",
-      "doors": "20:00",
-      "price": "$18",
-      "performers": [
-        {
-          "name": "Cleveland Cabaret Collective at CODA",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.eventbrite.com/e/cleveland-cabaret-collective-at-coda-tickets-2003171267184",
-      "ticketUrl": "https://www.eventbrite.com/e/cleveland-cabaret-collective-at-coda-tickets-2003171267184",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "bside-2026-11-19-the-b-side-sessions",
-      "title": "THE B-SIDE SESSIONS",
-      "venueId": "bside-liquor-lounge",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": "Free",
-      "performers": [
-        {
-          "name": "THE B-SIDE SESSIONS",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://bsideliquorlounge.com/tm-event/the-b-side-sessions/",
-      "ticketUrl": "https://www.ticketweb.com/event/the-b-side-sessions-b-side-lounge-tickets/14440264?theme=bsll",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "no-class-2026-11-19-divorced-drag-rock-11-19",
-      "title": "DIVORCED DRAG ROCK",
-      "venueId": "no-class",
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": "20:00",
-      "price": "$10",
-      "performers": [
-        {
-          "name": "I know it took us a little while to pick up that milk… but we’re back: it’s time for another edition of DIVORCED DRAG ROCK! The drag show that celebrates the 90s/2000s rock music we all love to hate. Get ready for even more amazing, silly, sexy, and sleazy divorced dad drag, featuring performances from Snot Rokette, Sly Bone, Santana, Therapissed, and your host The Twisted Transitioner.",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/divorced-drag-rock-11-19",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "drag"
-      ],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
-      "id": "cleveland-orchestra-6a79f277439e576d385c7fd0",
-      "title": "Rouvali Conducts Strauss",
-      "venueId": "cleveland-orchestra",
-      "room": null,
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Rouvali Conducts Strauss",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.clevelandorchestra.com/events/rouvali-conducts-strauss",
-      "ticketUrl": "https://secure.clevelandorchestra.com/syos/performance/24379",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "classical"
-      ]
-    },
-    {
-      "id": "reithoffers-2026-11-19-karaoke-night",
-      "title": "Karaoke Night",
-      "venueId": "reithoffers",
-      "date": "2026-11-19",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/karaoke-night-2026-11-19-18-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/karaoke-night-2026-11-19-18-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "karaoke"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "visible-voice-books-2026-11-19-drop-the-needle-djredi",
-      "title": "Drop the Needle: DJ Red-I presents Phamily Reunion",
-      "venueId": "visible-voice-books",
-      "date": "2026-11-19",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Drop the Needle: DJ Red-I presents Phamily Reunion",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.visiblevoicebooks.com/calendar-of-events/drop-the-needle-djredi",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
-      "id": "jenks-1929-2026-11-19-1900-sine-caterva",
-      "title": "Sine Caterva",
-      "venueId": "jenks-1929",
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Sine Caterva",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "title": "Justo & the Havana Nights w/ Laura C & The Salsa Enthusiasts",
-      "performers": [
-        {
-          "name": "Laura C & The Salsa Enthusiasts",
-          "headliner": false
-        },
-        {
-          "name": "Justo & The Havana Nights",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "local-bar-strongsville",
-      "source": "manual",
-      "manual": true,
-      "id": "local-bar-strongsville-2026-11-19-just-the-havana-nights",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Pat Sandy",
-      "performers": [
-        {
-          "name": "Pat Sandy",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "quintanas-speakeasy",
-      "source": "manual",
-      "manual": true,
-      "id": "quintanas-speakeasy-2026-11-19-pat-sandy",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "The Peacock Trio",
-      "performers": [
-        {
-          "name": "The Peacock Trio",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "21:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "riffs",
-      "source": "manual",
-      "manual": true,
-      "id": "riffs-2026-11-19-the-peacock-trio",
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "title": "Dog Water",
-      "performers": [
-        {
-          "name": "Dog Water",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": null,
-      "doors": "18:00",
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "cebars",
-      "source": "manual",
-      "manual": true,
-      "id": "cebars-2026-11-19-dog-water",
-      "genres": [
-        "rock"
-      ],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Kristen Pepper",
-      "performers": [
-        {
-          "name": "Kristen Pepper",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "hyde-park-beachwood",
-      "source": "manual",
-      "manual": true,
-      "id": "hyde-park-beachwood-2026-11-19-kristen-pepper",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Tri-C Jazz Showcase",
-      "performers": [
-        {
-          "name": "Tri-C Jazz Showcase",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": null,
-      "price": "$10",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "nightjar",
-      "source": "manual",
-      "manual": true,
-      "id": "nightjar-2026-11-19-tri-c-jazz-showcase",
-      "genres": [
-        "jazz"
-      ],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Comedy Showcase w/ John Armstrong",
-      "performers": [
-        {
-          "name": "John Armstrong",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "20:30",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "crobar",
-      "source": "manual",
-      "manual": true,
-      "id": "crobar-2026-11-19-comedy-showcase",
-      "genres": [
-        "comedy",
-        "dj"
-      ],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "TRIVIA",
-      "performers": [
-        {
-          "name": "TRIVIA",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "chagrin-tavern",
-      "source": "manual",
-      "manual": true,
-      "id": "chagrin-tavern-2026-11-19-trivia",
-      "genres": [
-        "trivia-games"
-      ],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "title": "Brent Kirby",
-      "performers": [
-        {
-          "name": "Brent Kirby",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "house-of-blues",
-      "source": "manual",
-      "manual": true,
-      "id": "house-of-blues-2026-11-19-brent-kirby",
-      "genres": [
-        "singer-songwriter"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "title": "Everclear",
-      "performers": [
-        {
-          "name": "Everclear",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "house-of-blues",
-      "source": "manual",
-      "manual": true,
-      "id": "house-of-blues-2026-11-19-everclear",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Cleveland Blues Society Jam",
-      "performers": [
-        {
-          "name": "Cleveland Blues Society",
-          "headliner": true
-        }
-      ],
-      "date": "2026-11-19",
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "spirits-willoughby",
-      "source": "manual",
-      "manual": true,
-      "id": "spirits-willoughby-2026-11-19-cleveland-blues-society",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
       "id": "imposters-theater-2026-11-20-improv-death-match",
       "title": "Improv Death Match",
       "venueId": "imposters-theater",
@@ -15191,132 +14442,6 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2026-12-04",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-04",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
-      "id": "velvet-jazz-trio-early-2026-12-04",
-      "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "17:30",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-jazz-trio-late-2026-12-04",
-      "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-don-phillips-fri-main-2026-12-04",
-      "title": "Pianist Don Phillips (Main Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-don-phillips-fri-back-2026-12-04",
-      "title": "Pianist Don Phillips (Back Room)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-david-blazer-fri-main-2026-12-04",
-      "title": "Pianist David Blazer (Main Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-david-blazer-fri-back-2026-12-04",
-      "title": "Pianist David Blazer (Back Room)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-04",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
       "id": "grog-shop-2026-12-05-the-dose-a-psychedelic-comedy-show",
       "title": "The Dose: A Psychedelic Comedy Show",
       "venueId": "grog-shop",
@@ -17135,24 +16260,6 @@
         "rock"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2026-12-05",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-05",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2026-12-05",
@@ -21306,24 +20413,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2026-12-11",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2026-12-11",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -23118,24 +22207,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2026-12-12",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-12",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2026-12-12",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -24008,24 +23079,6 @@
         "dj"
       ],
       "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "spotlight-house-techno-2026-12-13",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-13",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2026-12-13",
@@ -27776,24 +26829,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2026-12-18",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-18",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2026-12-18",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -29486,24 +28521,6 @@
         "jazz"
       ],
       "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2026-12-19",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-19",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2026-12-19",
@@ -32069,24 +31086,6 @@
       "addedAt": "2026-12-01T01:09:11.843Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2026-12-25",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-25",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2026-12-25",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -33110,24 +32109,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2026-12-26",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-26",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2026-12-26",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -33739,24 +32720,6 @@
         "dj"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-house-techno-2026-12-27",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2026-12-27",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2026-12-27",
@@ -35632,24 +34595,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-01-01",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-01",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-01-01",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -36105,24 +35050,6 @@
         "rock"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-01-02",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-02",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-01-02",
@@ -37905,24 +36832,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-01-08",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-08",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-01-08",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -38410,24 +37319,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-01-09",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-09",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-01-09",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -38735,24 +37626,6 @@
       "manual": false,
       "genres": [
         "classical"
-      ]
-    },
-    {
-      "id": "spotlight-house-techno-2027-01-10",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-10",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
       ]
     },
     {
@@ -40317,24 +39190,6 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-01-15",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-15",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-01-15",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -40934,24 +39789,6 @@
         "covers"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-01-16",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-16",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-01-16",
@@ -42947,24 +41784,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-01-22",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-22",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-01-22",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -43546,24 +42365,6 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-01-23",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-23",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-01-23",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -43785,24 +42586,6 @@
         "classical"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "spotlight-house-techno-2027-01-24",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-24",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2027-01-24",
@@ -45327,24 +44110,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-01-29",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-29",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-01-29",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -45872,24 +44637,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-01-30",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-30",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-01-30",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -46218,24 +44965,6 @@
       "id": "house-of-blues-2027-01-31-alexandra-kay",
       "genres": [],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-house-techno-2027-01-31",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-01-31",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2027-01-31",
@@ -47420,24 +46149,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-02-05",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-05",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-02-05",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -47838,24 +46549,6 @@
         "rock"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-02-06",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-06",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-02-06",
@@ -49483,24 +48176,6 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-02-12",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-12",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-02-12",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -49837,24 +48512,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-02-13",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-13",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-02-13",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -50063,24 +48720,6 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-11-02T02:42:50.839Z"
-    },
-    {
-      "id": "spotlight-house-techno-2027-02-14",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-14",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2027-02-14",
@@ -51387,24 +50026,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-02-19",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-19",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-02-19",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -51708,24 +50329,6 @@
       "id": "time-warp-2027-02-20-rumours",
       "genres": [],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-02-20",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-20",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-02-20",
@@ -53223,24 +51826,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-02-26",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-26",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-02-26",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -53584,24 +52169,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-02-27",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-27",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-02-27",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -53919,24 +52486,6 @@
       "manual": false,
       "genres": [
         "theater"
-      ]
-    },
-    {
-      "id": "spotlight-house-techno-2027-02-28",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-02-28",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
       ]
     },
     {
@@ -55202,24 +53751,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-03-05",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-05",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-03-05",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -55591,24 +54122,6 @@
         "rock"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-03-06",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-06",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-03-06",
@@ -56948,24 +55461,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-03-12",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-12",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-03-12",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -57281,24 +55776,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-03-13",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-13",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-03-13",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -57472,24 +55949,6 @@
       "id": "house-of-blues-2027-03-14-the-mary-wallopers",
       "genres": [],
       "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "id": "spotlight-house-techno-2027-03-14",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-14",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "treehouse-karaoke-night-2027-03-14",
@@ -58659,24 +57118,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-03-19",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-19",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-03-19",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -59092,24 +57533,6 @@
         "comedy"
       ],
       "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "id": "spotlight-weekend-nights-sat-2027-03-20",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-20",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
     },
     {
       "id": "velvet-jazz-trio-sat-2027-03-20",
@@ -60662,24 +59085,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-fri-2027-03-26",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-26",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-early-2027-03-26",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -60994,24 +59399,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "id": "spotlight-weekend-nights-sat-2027-03-27",
-      "title": "Live Music, DJs, Special Nights, featuring...",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-27",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
       "id": "velvet-jazz-trio-sat-2027-03-27",
       "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
       "venueId": "velvet-tango-room",
@@ -61107,24 +59494,6 @@
       "venueId": "twist-social-club",
       "date": "2027-03-27",
       "time": "22:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
-      "id": "spotlight-house-techno-2027-03-28",
-      "title": "Sunday Service hosted by DJs Thaiger and Wolf Daddy",
-      "venueId": "spotlight-cle",
-      "date": "2027-03-28",
-      "time": "21:00",
       "doors": null,
       "price": null,
       "performers": [],
