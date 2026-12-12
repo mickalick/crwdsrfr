@@ -93,7 +93,7 @@
 		}
 		if (drop.status === 'upcoming') {
 			const n = daysBetween(today, drop.startDate);
-			const text = n === 1 ? 'Tomorrow' : `${n} Days`;
+			const text = n === 1 ? 'Tomorrow' : `In ${n} Days`;
 			return { text, kind: 'isUpcoming' };
 		}
 		return null;
