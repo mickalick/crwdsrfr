@@ -590,6 +590,28 @@
     "lng": -81.4838063
   },
   {
+    "id": "fairview-tavern",
+    "name": "The Fairview Tavern",
+    "url": "https://thefairviewtavern.com/",
+    "eventsUrl": "https://thefairviewtavern.com/livemusicincleveland",
+    "type": "bar",
+    "address": "21867 Lorain Rd, Fairview Park, OH 44126",
+    "area": "Fairview Park",
+    "lat": 41.4418622,
+    "lng": -81.86226099999999
+  },
+  {
+    "id": "odeon",
+    "name": "The Odeon",
+    "url": "https://odeoncleveland.com/",
+    "eventsUrl": "https://odeoncleveland.com/shows/",
+    "type": "music-hall",
+    "address": "1295 Old River Rd. Cleveland, OH 44113",
+    "area": "Flats East Bank",
+    "lat": 41.4984968,
+    "lng": -81.7028723
+  },
+  {
     "id": "cebars",
     "name": "Cebars",
     "url": "https://www.facebook.com/groups/51071547181",
@@ -1189,5 +1211,16 @@
     "area": "Old Brooklyn",
     "lat": 41.4347213,
     "lng": -81.6974139
+  },
+  {
+    "id": "glamper",
+    "name": "Glamper",
+    "url": "https://www.glampercle.com/",
+    "eventsUrl": "https://spkeasy.com/glamper?vid=VN-thpm",
+    "type": "bar",
+    "address": "1052 Old River Rd, Cleveland, 44113",
+    "area": "Flats East Bank",
+    "lat": 41.4993668,
+    "lng": -81.7066493
   }
 ]
