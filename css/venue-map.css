@@ -627,8 +627,8 @@ body.boardModalOpen {
 
 #venueRadarLists {
 	display: flex;
-	flex-direction: column;
-	gap: 16px;
+	flex-direction: row;
+	justify-content: space-evenly;
 }
 
 .radarList {
