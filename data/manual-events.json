@@ -2302,15 +2302,16 @@
 
 
 
+  
   {
-    "title": "Dead Ringers",
+    "title": "Stratford Hill",
     "performers": [
       {
-        "name": "Dead Ringers",
+        "name": "Stratford Hill",
         "headliner": true
       }
     ],
-    "date": "2026-11-21",
+    "date": "2026-12-18",
     "time": null,
     "doors": null,
     "price": null,
@@ -2319,17 +2320,17 @@
     "venueId": "sound-stage-tavern",
     "source": "manual",
     "manual": true,
-    "id": "sound-stage-tavern-2026-11-21-dead-ringers"
+    "id": "sound-stage-tavern-2026-12-18-stratford-hill"
   },
   {
-    "title": "Facemyer Band",
+    "title": "Medusa",
     "performers": [
       {
-        "name": "Facemyer Band",
+        "name": "Medusa",
         "headliner": true
       }
     ],
-    "date": "2026-11-27",
+    "date": "2026-12-19",
     "time": null,
     "doors": null,
     "price": null,
@@ -2338,64 +2339,7 @@
     "venueId": "sound-stage-tavern",
     "source": "manual",
     "manual": true,
-    "id": "sound-stage-tavern-2026-11-27-facemyer-band"
-  },
-  {
-    "title": "Ohio Crossing",
-    "performers": [
-      {
-        "name": "Ohio Crossing",
-        "headliner": true
-      }
-    ],
-    "date": "2026-11-28",
-    "time": null,
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "sound-stage-tavern",
-    "source": "manual",
-    "manual": true,
-    "id": "sound-stage-tavern-2026-11-28-ohio-crossing"
-  },
-  {
-    "title": "*Open*",
-    "performers": [
-      {
-        "name": "Open",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-04",
-    "time": null,
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "sound-stage-tavern",
-    "source": "manual",
-    "manual": true,
-    "id": "sound-stage-tavern-2026-12-04-open"
-  },
-  {
-    "title": "*Beat Brothers*",
-    "performers": [
-      {
-        "name": "Beat Brothers",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-05",
-    "time": null,
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "sound-stage-tavern",
-    "source": "manual",
-    "manual": true,
-    "id": "sound-stage-tavern-2026-12-05-beat-brothers"
+    "id": "sound-stage-tavern-2026-12-19-medusa"
   },
 
     
@@ -3440,6 +3384,52 @@
     "manual": true,
     "id": "shooters-2026-12-19-rich"
   },
+  {
+    "title": "THE DAY AFTER VIBE",
+    "performers": [
+      {
+        "name": "smallz",
+        "headliner": true
+      },
+      {
+        "name": "Nic Nacc",
+        "headliner": false
+      },
+      {
+        "name": "Yomi Yom",
+        "headliner": false
+      }
+    ],
+    "date": "2026-12-26",
+    "time": "22:00",
+    "doors": null,
+    "price": "Free",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "shooters",
+    "source": "manual",
+    "manual": true,
+    "id": "shooters-2026-12-26-the-day-after-vibe"
+  },
+  {
+    "title": "New Year’s Eve: DJ ESCO",
+    "performers": [
+      {
+        "name": "DJ ESCO",
+        "headliner": true
+      }
+    ],
+    "date": "2026-12-31",
+    "time": "21:00",
+    "doors": null,
+    "price": "From $89.57",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "shooters",
+    "source": "manual",
+    "manual": true,
+    "id": "shooters-2026-12-31-nye-dj-esco"
+  },
 
   
 
@@ -3755,11 +3745,19 @@
     "id": "crobar-2026-12-27-sinday"
   },
   {
-    "title": "Crobar N.Y.E.",
+    "title": "Crobar N.Y.E. w/ Navy Jayde, Sleazus, Gerad G",
     "performers": [
       {
-        "name": "Crobar N.Y.E.",
+        "name": "Navy Jayde",
         "headliner": true
+      },
+      {
+        "name": "Sleazus",
+        "headliner": false
+      },
+      {
+        "name": "Gerad G",
+        "headliner": false
       }
     ],
     "date": "2026-12-31",
@@ -4562,6 +4560,122 @@
     "manual": true,
     "id": "chagrin-tavern-2027-01-31-comedy-show"
   },
+  {
+    "title": "Cameron Zona",
+    "performers": [
+      {
+        "name": "Cameron Zona",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-01",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-02-01-cameron-zona"
+  },
+  {
+    "title": "SINGO",
+    "performers": [
+      {
+        "name": "SINGO",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-03",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-01-27-singo"
+  },
+  {
+    "title": "TRIVIA",
+    "performers": [
+      {
+        "name": "TRIVIA",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-04",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-02-04-trivia"
+  },
+  {
+    "title": "Three Day Weekend",
+    "performers": [
+      {
+        "name": "Three Day Weekend",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-05",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-02-05-three-day-weekend"
+  },
+  {
+    "title": "Glass House",
+    "performers": [
+      {
+        "name": "Glass House",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-06",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-02-06-glass-house"
+  },
+  {
+    "title": "Cameron Zona",
+    "performers": [
+      {
+        "name": "Cameron Zona",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-08",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "chagrin-tavern",
+    "source": "manual",
+    "manual": true,
+    "id": "chagrin-tavern-2027-02-08-cameron-zona"
+  },
+
+
 
   
 
@@ -5398,107 +5512,7 @@
 
   
   
-  
-  
-  {
-    "title": "The Bouncing Souls",
-    "performers": [
-      {
-        "name": "The Bouncing Souls",
-        "headliner": true
-      },
-      {
-        "name": "The Suicide Machines",
-        "headliner": false
-      }
-    ],
-    "date": "2026-12-02",
-    "time": "18:00",
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "house-of-blues",
-    "source": "manual",
-    "manual": true,
-    "id": "house-of-blues-2026-12-02-the-bouncing-souls"
-  },
-  {
-    "title": "Bone Thugs-N-Harmony",
-    "performers": [
-      {
-        "name": "Bone Thugs-N-Harmony",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-04",
-    "time": "19:00",
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "house-of-blues",
-    "source": "manual",
-    "manual": true,
-    "id": "house-of-blues-2026-12-04-bone-thugs"
-  },
-  {
-    "title": "GWAR",
-    "performers": [
-      {
-        "name": "GWAR",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-05",
-    "time": "18:00",
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "house-of-blues",
-    "source": "manual",
-    "manual": true,
-    "id": "house-of-blues-2026-12-05-gwar"
-  },
-  {
-    "title": "Phil Vassar",
-    "performers": [
-      {
-        "name": "Phil Vassar",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-09",
-    "time": "19:00",
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "house-of-blues",
-    "source": "manual",
-    "manual": true,
-    "id": "house-of-blues-2026-12-09-phil-vassar"
-  },
-  {
-    "title": "BLADE RAVE",
-    "performers": [
-      {
-        "name": "BLADE RAVE",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-11",
-    "time": "21:00",
-    "doors": null,
-    "price": null,
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "house-of-blues",
-    "source": "manual",
-    "manual": true,
-    "id": "house-of-blues-2026-12-11-blade-rave"
-  },
+
   {
     "title": "Bruce in the USA",
     "performers": [
@@ -5872,6 +5886,25 @@
     "source": "manual",
     "manual": true,
     "id": "house-of-blues-2027-02-22-currents"
+  },
+  {
+    "title": "Gasolina Reggaeton Party",
+    "performers": [
+      {
+        "name": "Gasolina Party",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-26",
+    "time": "18:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "house-of-blues",
+    "source": "manual",
+    "manual": true,
+    "id": "house-of-blues-2027-02-26-gasolina"
   },
   {
     "title": "Grunge Fest: Tributes to STP & Alice in Chains",
@@ -13840,6 +13873,8 @@
 
 
 
+
+
   {
     "title": "Gruve Tonic (Music Meadow Stage)",
     "performers": [
@@ -15589,7 +15624,7 @@
       }
     ],
     "date": "2026-12-19",
-    "time": null,
+    "time": "13:00",
     "doors": null,
     "price": "From $27.25",
     "eventUrl": null,

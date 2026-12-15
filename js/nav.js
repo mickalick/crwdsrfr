@@ -20,8 +20,8 @@
 	const NAV_PRIMARY = [
 		{ label: 'Calendar',      href: '/' },
 		{ label: 'Featured',      href: '/featured/' },
-		{ label: 'Acts',          href: '/acts/', badge: 'Beta' },
 		{ label: 'Venues',        href: '/venues/' },
+		{ label: 'Acts',          href: '/acts/', badge: 'Beta' },
 		{ label: 'Board', href: '/board/' },
 	];
 
