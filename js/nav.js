@@ -18,12 +18,12 @@
 
 	// Root-absolute hrefs so links resolve the same from / and from /board/, /acts/, etc.
 	const NAV_PRIMARY = [
-		{ label: 'Calendar',      href: '/' },
-		{ label: 'Featured',      href: '/featured/' },
-		{ label: 'Venues',        href: '/venues/' },
-		{ label: 'Acts',          href: '/acts/', badge: 'Beta' },
-		{ label: 'Board', href: '/board/' },
-		{ label: 'Drops',          href: '#', badge: 'Coming Soon' },
+		{ label: 'Calendar',    href: '/' },
+		{ label: 'Featured',    href: '/featured/' },
+		{ label: 'Venues',      href: '/venues/' },
+		{ label: 'Acts',        href: '/acts/', badge: 'Beta' },
+		{ label: 'Board',		href: '/board/' },
+		{ label: 'Drops',       href: '/drops/', badge: 'New!' },
 	];
 
 	const NAV_SECONDARY = [
