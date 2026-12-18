@@ -23,7 +23,7 @@
 		{ label: 'Venues',      href: '/venues/' },
 		{ label: 'Acts',        href: '/acts/', badge: 'Beta' },
 		{ label: 'Board',		href: '/board/' },
-		{ label: 'Drops',       href: '/drops/', badge: 'New!' },
+		{ label: 'Drops',       href: '/drops/', badge: 'New' },
 	];
 
 	const NAV_SECONDARY = [
