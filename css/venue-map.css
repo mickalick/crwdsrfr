@@ -628,7 +628,7 @@ body.boardModalOpen {
 #venueRadarLists {
 	display: flex;
 	flex-direction: row;
-	gap: 60px;
+	gap: 80px;
 }
 
 .radarList {
@@ -643,6 +643,11 @@ body.boardModalOpen {
 	break-inside: avoid;
 	padding: 4px 0;
 	font-size: 16px;
+}
+
+.radarList li a {
+	text-decoration: underline;
+	color: #FFF;
 }
 
 
@@ -698,6 +703,10 @@ body.boardModalOpen {
 
 	.boardModalClose:hover .boardIconClose {
 		background-color: #FF6262;
+	}
+
+	.radarList li a:hover {
+		color: #62CBB8;
 	}
 }
 

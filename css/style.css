@@ -1085,6 +1085,14 @@ body.hide-genres .eventGenres {
   mask-repeat: no-repeat;
 }
 
+#radar {
+	background-color: #F9F976;
+	-webkit-mask-image: url('../images/icons/radar.svg');
+  mask-image: url('../images/icons/radar.svg');
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
 .empty {
 	text-align: center !important;
 	vertical-align: top;
