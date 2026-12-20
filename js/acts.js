@@ -52,7 +52,7 @@
 	let actHypeCounts = {};
 
 	// Sort options in the menu next to the "All Acts by…" heading (first one is the default)
-	const SORT_LABELS = { az: 'A–Z', soonest: 'Soonest Show Date' };
+	const SORT_LABELS = { az: 'A–Z', soonest: 'Next Show Date' };
 	let selectedSort = 'az';
 	let sortDropdown = null; // set up on DOMContentLoaded
 	let loaded = false; // true once acts.json/events.json are in
