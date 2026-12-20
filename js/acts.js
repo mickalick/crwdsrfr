@@ -51,6 +51,16 @@
 	// once accounts are ready, and kept current when someone hypes in the modal.
 	let actHypeCounts = {};
 
+	// Sort options in the menu next to the "All Acts by…" heading (first one is the default)
+	const SORT_LABELS = { az: 'A–Z', soonest: 'Soonest Show Date' };
+	let selectedSort = 'az';
+	let sortDropdown = null; // set up on DOMContentLoaded
+	let loaded = false; // true once acts.json/events.json are in
+
+	// slug -> date of the act's next show ('YYYY-MM-DD'), or null. Filled in lazily the
+	// first time the Soonest sort needs it; events don't change during a visit.
+	const nextShowDates = new Map();
+
 	let currentSearch = '';
 	const selectedGenres = new Set();
 	let onlyLocal = false;
@@ -63,7 +73,7 @@
 
 	function saveFiltersToStorage() {
 		try {
-			localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ genres: [...selectedGenres], local: onlyLocal, upcoming: onlyUpcoming }));
+			localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify({ genres: [...selectedGenres], local: onlyLocal, upcoming: onlyUpcoming, sort: selectedSort }));
 		} catch (e) {
 			// localStorage unavailable — filters simply won't persist this session
 		}
@@ -77,6 +87,9 @@
 			(parsed.genres || []).forEach(g => selectedGenres.add(g));
 			onlyLocal = Boolean(parsed.local);
 			onlyUpcoming = Boolean(parsed.upcoming);
+			if (Object.prototype.hasOwnProperty.call(SORT_LABELS, parsed.sort)) {
+				selectedSort = parsed.sort;
+			}
 		} catch (e) {
 			// Corrupt or missing data — just start with no filters
 		}
@@ -230,6 +243,22 @@
 			.slice(0, MAX_UPCOMING_EVENTS);
 	}
 
+	function nextShowDate(slug) {
+		if (!nextShowDates.has(slug)) {
+			const next = upcomingEventsForAct(allActsBySlug[slug], eventsData)[0];
+			nextShowDates.set(slug, next ? next.date : null);
+		}
+		return nextShowDates.get(slug);
+	}
+
+	// Group heading for the Soonest sort: "Sat, Dec 20" (year added when it isn't this year)
+	function groupDateLabel(dateStr) {
+		const [y, m, d] = dateStr.split('-').map(Number);
+		const opts = { weekday: 'short', month: 'short', day: 'numeric' };
+		if (y !== new Date().getFullYear()) opts.year = 'numeric';
+		return new Date(y, m - 1, d).toLocaleDateString('en-US', opts);
+	}
+
 	async function mediaPreviewForAct(act, slug) {
 		if (!window.BoardMedia) return [];
 		try {
@@ -253,11 +282,13 @@
 
 	// --- Rendering: jump nav --------------------------------------------------
 
-	function renderJumpNav(actsByGroup) {
+	// groups: the A–Z list from groupFilteredActs()
+	function renderJumpNav(groups) {
 		const nav = document.getElementById('actsJumpNav');
+		const present = new Set(groups.map(g => g.key));
 		nav.innerHTML = JUMP_GROUPS.map(group => {
 			const label = groupLabel(group);
-			const hasActs = (actsByGroup[group] || []).length > 0;
+			const hasActs = present.has(group);
 			return hasActs
 				? `<a class="jumpChip" href="#actsGroup-${encodeURIComponent(group)}">${label}</a>`
 				: `<span class="jumpChip jumpChip-disabled" aria-disabled="true">${label}</span>`;
@@ -302,23 +333,20 @@
 		refreshTileHypes();
 	}
 
-	// actsByGroup holds only the slugs currently passing search/filter; the
-	// act objects themselves always come from the master allActsBySlug map.
-	function renderActsList(actsByGroup) {
+	// groups (from groupFilteredActs) hold only the slugs currently passing
+	// search/filter; the act objects always come from the master allActsBySlug map.
+	function renderActsList(groups) {
 		const container = document.getElementById('actsList');
 		container.innerHTML = '';
 
-		JUMP_GROUPS.forEach(group => {
-			const groupActs = actsByGroup[group];
-			if (!groupActs || groupActs.length === 0) return;
-
+		groups.forEach(group => {
 			const section = document.createElement('div');
 			section.className = 'actsGroup';
 			section.innerHTML = `
-				<div class="actsAnchor" id="actsGroup-${encodeURIComponent(group)}"></div>
-				<h2 class="dateSeparator">${groupLabel(group)}</h2>
+				<div class="actsAnchor" id="actsGroup-${encodeURIComponent(group.key)}"></div>
+				<h2 class="dateSeparator">${group.label}</h2>
 				<div class="actsGrid">
-					${groupActs.map(slug => actTileHtml(slug, allActsBySlug[slug])).join('')}
+					${group.slugs.map(slug => actTileHtml(slug, allActsBySlug[slug])).join('')}
 				</div>
 				<p class="actsBackToTop"><a aria-label="Back to top of page" href="#top"><small>Back to Top</small></a></p>`;
 			container.appendChild(section);
@@ -334,26 +362,47 @@
 	function updateSubHead() {
 		const subHeadEl = document.getElementById('actsSubHead');
 		const term = currentSearch.trim();
+		const sortLabel = SORT_LABELS[selectedSort];
 		subHeadEl.textContent = term === ''
-			? 'All Acts:'
-			: `All Acts including "${term}":`;
+			? `All Acts by ${sortLabel}:`
+			: `All Acts including "${term}" by ${sortLabel}:`;
 	}
 
+	// The groups to render, in order: [{ key, label, slugs }]
+	//   A–Z:     one group per letter (0-9 first), keyed like the jump nav
+	//   Soonest: one group per next-show date, soonest first, then
+	//            "No upcoming shows" last. Within every group acts stay A–Z,
+	//            because `matching` keeps allActSlugsSorted's order.
 	function groupFilteredActs() {
 		const term = currentSearch.trim();
-		const actsByGroup = {};
-		JUMP_GROUPS.forEach(g => (actsByGroup[g] = []));
-
-		allActSlugsSorted.forEach(slug => {
+		const matching = allActSlugsSorted.filter(slug => {
 			const act = allActsBySlug[slug];
-			if (!actMatchesSearch(act, term)) return;
-			if (!actMatchesGenreFilters(act)) return;
-			if (!actMatchesLocalFilter(act)) return;
-			if (!actMatchesUpcomingFilter(act)) return;
-			actsByGroup[jumpGroupFor(act.name)].push(slug);
+			return actMatchesSearch(act, term)
+				&& actMatchesGenreFilters(act)
+				&& actMatchesLocalFilter(act)
+				&& actMatchesUpcomingFilter(act);
 		});
 
-		return actsByGroup;
+		if (selectedSort === 'soonest') {
+			const byDate = {};
+			const noShows = [];
+			matching.forEach(slug => {
+				const date = nextShowDate(slug);
+				if (date) (byDate[date] = byDate[date] || []).push(slug);
+				else noShows.push(slug);
+			});
+			// 'YYYY-MM-DD' strings sort chronologically as plain text
+			const groups = Object.keys(byDate).sort().map(date => ({ key: date, label: groupDateLabel(date), slugs: byDate[date] }));
+			if (noShows.length) groups.push({ key: 'none', label: 'No upcoming shows', slugs: noShows });
+			return groups;
+		}
+
+		const byLetter = {};
+		matching.forEach(slug => {
+			const g = jumpGroupFor(allActsBySlug[slug].name);
+			(byLetter[g] = byLetter[g] || []).push(slug);
+		});
+		return JUMP_GROUPS.filter(g => byLetter[g]).map(g => ({ key: g, label: groupLabel(g), slugs: byLetter[g] }));
 	}
 
 	function applyFilters() {
@@ -370,6 +419,8 @@
 		$(container).hide();
 		emptyMsg.hidden = true;
 		loadingMsg.hidden = false;
+		// The letter jump nav only makes sense for A–Z
+		document.getElementById('actsJumpNav').hidden = selectedSort !== 'az';
 
 		// groupFilteredActs() (and especially actMatchesUpcomingFilter within
 		// it) is real synchronous work now — filtering/sorting the events list
@@ -381,11 +432,11 @@
 		// results load.
 		requestAnimationFrame(() => {
 			requestAnimationFrame(() => {
-				const actsByGroup = groupFilteredActs();
-				const totalMatches = Object.values(actsByGroup).reduce((n, list) => n + list.length, 0);
+				const groups = groupFilteredActs();
+				const totalMatches = groups.reduce((n, g) => n + g.slugs.length, 0);
 
-				renderJumpNav(actsByGroup);
-				renderActsList(actsByGroup);
+				if (selectedSort === 'az') renderJumpNav(groups);
+				renderActsList(groups);
 
 				loadingMsg.hidden = true;
 				emptyMsg.hidden = totalMatches > 0;
@@ -754,6 +805,8 @@
 			}
 
 			loadFiltersFromStorage();
+			loaded = true;
+			if (sortDropdown) sortDropdown.mark(); // tick the saved sort in the menu
 			document.getElementById('actsLocalFilter').checked = onlyLocal;
 			document.getElementById('actsUpcomingFilter').checked = onlyUpcoming;
 			buildActsFilterChips();
@@ -813,6 +866,18 @@
 			onlyUpcoming = this.checked;
 			refreshFilterUI();
 		});
+
+		// Sort menu next to the heading — the same yellow pop-up as the Board's (board.js)
+		const sortWrap = document.getElementById('actsSort');
+		const sortButton = document.getElementById('actsSortButton');
+		const sortMenu = document.getElementById('actsSortMenu');
+		if (window.BoardMedia?.dropdownMenu && sortWrap && sortButton && sortMenu) {
+			sortDropdown = window.BoardMedia.dropdownMenu(sortWrap, sortButton, sortMenu, 'sort', () => selectedSort, (value) => {
+				selectedSort = value;
+				saveFiltersToStorage();
+				if (loaded) applyFilters();
+			});
+		}
 
 		// The site-wide smooth-scroll handler in <head> binds directly to
 		// `$("a")` at DOMContentLoaded — it only catches links that already

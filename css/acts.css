@@ -277,9 +277,28 @@
 	color: #FFF;
 }
 
-#actsContent .main .subHead {
+/* Heading + sort button on one line (same as board.css's .boardSubHeadRow).
+   The sort button and menu themselves are styled by board.css. */
+#actsContent .main .actsSubHeadRow {
+	display: flex;
+	align-items: center;
+	gap: 8px;
 	margin-top: 24px;
-	margin-bottom: 0px;
+	margin-bottom: 0;
+}
+
+#actsContent .main .actsSubHeadRow .subHead {
+	margin: 0 !important;
+}
+
+/* Soonest sort hides the jump nav: keep a little space under the heading instead */
+#actsContent .main .actsSubHeadRow:has(+ #actsJumpNav[hidden]) {
+	margin-bottom: 16px;
+}
+
+/* #actsJumpNav sets display: grid, which overrides the [hidden] attribute */
+#actsJumpNav[hidden] {
+	display: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -327,10 +346,6 @@
 
 	#actsSettingsBar .filter-toggle {
 		margin-right: 6%;
-	}
-
-	#actsContent .main .subHead {
-		margin-top: 24px;
 	}
 }
 

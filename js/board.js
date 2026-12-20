@@ -315,6 +315,10 @@
 		getCoverMedia,
 		mediaUnitsForItem,
 		mediaUrl,
+		// The yellow sort/timeframe pop-up menu, reused by acts.js's sort button.
+		// It's declared further down (after the "not on the board page" return),
+		// but function declarations are hoisted, so it's available here.
+		dropdownMenu,
 	};
 
 	// --- Grid + modal + search/filter rendering (specific to /board/) -------
