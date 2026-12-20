@@ -38,6 +38,8 @@
 	const SHRINK_MAX_BITRATE = 5e6;   // 5 Mbps: 60 s ≈ 38 MB
 	const SHRINK_MIN_BITRATE = 1.5e6;
 	const SHRINK_AUDIO_ROOM = 192e3;  // bits/s kept free for the sound track
+	// Converting videos other browsers can't play (see prepareAnyVideo)
+	const SAFE_AVC_PROFILES = ['42', '4d', '58', '64']; // H.264 Baseline, Main, Extended, High: 8-bit, plays everywhere
 	const LIMITS = { title: 120, text: 4000, caption: 1000, acts: 10, actName: 80 };
 
 	const core = window.CrwdCore;
@@ -294,8 +296,9 @@
 			const conversion = await mb.Conversion.init({
 				input: input,
 				output: output,
-				video: { width: width, height: height, fit: 'contain', bitrate: bitrate, codec: avc ? 'avc' : undefined, forceTranscode: true }
+				video: { width: width, height: height, fit: 'contain', bitrate: bitrate, codec: avc ? 'avc' : undefined, forceTranscode: true },
 				// no audio options: the sound is copied as-is when it can be, re-encoded only if it must
+				tags: {} // no metadata: iPhones record where a video was filmed
 			});
 			if (!conversion.isValid) throw shrinkError('couldn\'t be shrunk in this browser. Try a shorter clip, or record at 1080p.');
 
@@ -328,6 +331,153 @@
 			if (input.dispose) input.dispose();
 			if (wakeLock) wakeLock.release().catch(function () {});
 		}
+	}
+
+	// ------------------------------------------------------------------
+	// Converting videos other browsers can't play
+	// iPhones record HEVC (and HDR) .mov files: they play on phones but not in
+	// desktop Chrome/Firefox. Every video is checked when it's added:
+	//   - H.264 MP4 → uploads as it is
+	//   - H.264 .mov → repackaged as MP4 (fast, nothing re-encoded; Firefox won't take .mov)
+	//   - anything else → re-encoded here as a 1080p H.264 MP4
+	//   - this browser can't convert it → uploads as it is, marked `convert: true`
+	//     so it's converted before the post is approved
+	// ------------------------------------------------------------------
+
+	// Track details, from the newer async methods when the loaded Mediabunny has them
+	function trackDetail(track, method, getter) {
+		return typeof track[method] === 'function' ? track[method]() : Promise.resolve(track[getter]);
+	}
+
+	function evenPx(n) { return Math.max(2, Math.round(n / 2) * 2); } // H.264 needs even sizes
+
+	// What's inside a video, read from the file itself (nothing is played or decoded).
+	// Resolves null when the video tools didn't load or the file couldn't be read.
+	async function inspectVideo(file) {
+		let mb;
+		try { mb = await loadMediabunny(); } catch (e) { return null; }
+		const input = new mb.Input({ formats: mb.ALL_FORMATS, source: new mb.BlobSource(file) });
+		try {
+			const track = await input.getPrimaryVideoTrack();
+			if (!track) return null;
+			const codec = await trackDetail(track, 'getCodec', 'codec');
+			const params = (await track.getCodecParameterString().catch(function () { return null; })) || '';
+			// avc1.64001f → profile "64" (High). 10-bit and 4:2:2/4:4:4 profiles aren't in the safe list.
+			const profile = codec === 'avc' ? (params.split('.')[1] || '').slice(0, 2).toLowerCase() : '';
+			const hdr = typeof track.hasHighDynamicRange === 'function'
+				? await track.hasHighDynamicRange().catch(function () { return false; })
+				: false;
+			return {
+				seconds: await input.computeDuration(),
+				width: await trackDetail(track, 'getDisplayWidth', 'displayWidth'),   // already turned upright
+				height: await trackDetail(track, 'getDisplayHeight', 'displayHeight'),
+				safe: codec === 'avc' && SAFE_AVC_PROFILES.indexOf(profile) !== -1 && !hdr
+			};
+		} catch (e) {
+			console.warn('[composer] couldn\'t read video details', e);
+			return null;
+		} finally {
+			if (input.dispose) input.dispose();
+		}
+	}
+
+	// Re-saves a video as an MP4 every browser plays. A safe H.264 video is only repackaged;
+	// anything else is re-encoded as H.264, shorter side at most SHRINK_SHORT_SIDE.
+	// job: { onProgress(0..1), cancel (set here), canceled (set by the caller) }
+	// Resolves with a new File, or rejects (err.canceled when job.cancel() was used).
+	async function convertVideo(file, info, job) {
+		const mb = await loadMediabunny();
+		if (job.canceled) throw Object.assign(new Error('canceled'), { canceled: true });
+
+		let wakeLock = null; // keeps a phone screen on (it would pause the work)
+		try { wakeLock = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) {}
+
+		const input = new mb.Input({ formats: mb.ALL_FORMATS, source: new mb.BlobSource(file) });
+		try {
+			let video; // left out = the picture is copied as it is
+			if (!info.safe) {
+				const scale = Math.min(1, SHRINK_SHORT_SIDE / Math.min(info.width, info.height));
+				const width = evenPx(info.width * scale), height = evenPx(info.height * scale);
+				// ~2.5 bits per pixel: 1080p → the 5 Mbps cap (60 s ≈ 38 MB), 720p → ~2.3 Mbps
+				const bitrate = Math.max(SHRINK_MIN_BITRATE, Math.min(SHRINK_MAX_BITRATE, width * height * 2.5));
+				// Only H.264 fixes the problem; without an H.264 encoder, leave it for review
+				const avc = await mb.canEncodeVideo('avc', { width: width, height: height, bitrate: bitrate }).catch(function () { return false; });
+				if (!avc) throw new Error('no H.264 encoder');
+				video = { width: width, height: height, fit: 'contain', bitrate: bitrate, codec: 'avc', forceTranscode: true };
+			}
+
+			const output = new mb.Output({
+				format: new mb.Mp4OutputFormat({ fastStart: 'in-memory' }), // plays before it's fully downloaded
+				target: new mb.BufferTarget()
+			});
+			const conversion = await mb.Conversion.init({
+				input: input,
+				output: output,
+				video: video,
+				audio: { codec: 'aac' }, // iPhone sound is already AAC, so it's copied, not re-encoded
+				tags: {}                 // no metadata: iPhones record where a video was filmed
+			});
+			if (!conversion.isValid) throw new Error('conversion not possible here');
+
+			// Never post it silently: if the sound track couldn't come along, stop
+			const hadAudio = (await input.getAudioTracks()).length > 0;
+			const keptAudio = (conversion.utilizedTracks || []).some(function (t) { return t.type === 'audio'; });
+			if (hadAudio && !keptAudio) throw new Error('sound couldn\'t be kept');
+
+			if (job.canceled) throw Object.assign(new Error('canceled'), { canceled: true });
+			job.cancel = function () { job.canceled = true; conversion.cancel(); };
+			conversion.onProgress = function (p) { if (job.onProgress) job.onProgress(p); };
+			try {
+				await conversion.execute();
+			} catch (e) {
+				if (job.canceled) throw Object.assign(new Error('canceled'), { canceled: true });
+				throw e;
+			}
+			return new File([output.target.buffer], file.name.replace(/\.[^.]+$/, '') + '.mp4', { type: 'video/mp4' });
+		} finally {
+			job.cancel = null;
+			if (input.dispose) input.dispose();
+			if (wakeLock) wakeLock.release().catch(function () {});
+		}
+	}
+
+	// A video this browser can't convert: it uploads as it is, marked for conversion before approval
+	async function flaggedVideo(file, info) {
+		try {
+			const prepared = await prepareVideo(file); // plays here (e.g. HEVC on an iPhone): a real poster
+			prepared.convert = true;
+			return prepared;
+		} catch (e) {
+			if (e.message !== UNPLAYABLE) throw e;      // too long etc.: same message as always
+			return { type: 'video', blob: file, thumb: await blankPoster(info.width, info.height), duration: info.seconds, convert: true };
+		}
+	}
+
+	//   - H.264 (.mp4 or .mov) → repackaged as a clean MP4: fast, nothing re-encoded,
+	//     and its metadata (like where it was filmed) is left out. Firefox won't take .mov.
+	async function prepareAnyVideo(file, job) {
+		if (!VIDEO_TYPES[file.type]) throw new Error('isn\'t a video type we take. Use MP4, WebM or MOV.');
+		const info = await inspectVideo(file);
+		if (!info) return prepareVideo(file);                            // couldn't look inside: same as before
+		if (info.seconds > VIDEO_MAX_SECONDS + 0.5) {
+			throw new Error('is ' + Math.round(info.seconds) + ' seconds long. Videos can be up to ' + VIDEO_MAX_SECONDS + ' seconds.');
+		}
+
+		// Repackaging needs no encoder; re-encoding needs WebCodecs
+		if (info.safe || canShrink()) {
+			if (job.start) job.start();
+			try {
+				const out = await convertVideo(file, info, job);
+				if (out.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error('still too big');
+				const prepared = await prepareVideo(out);
+				prepared.convertedFrom = file.size;
+				return prepared;
+			} catch (e) {
+				if (e.canceled) throw e;
+				console.warn('[composer] conversion failed, uploading as is for review', e);
+			}
+		}
+		return flaggedVideo(file, info);
 	}
 
 	// ------------------------------------------------------------------
@@ -450,8 +600,8 @@
 		}
 	}
 
-	function prepare(file) {
-		if (/^video\//.test(file.type)) return prepareVideo(file);
+	function prepare(file, job) {
+		if (/^video\//.test(file.type)) return prepareAnyVideo(file, job || {});
 		if (/^image\//.test(file.type) || !file.type) return preparePhoto(file);
 		return Promise.reject(new Error('isn\'t a photo or video.'));
 	}
@@ -659,6 +809,7 @@
 					}
 					if (m.status === 'working') preview.appendChild(el('span', 'composerMediaWorking', 'Preparing…'));
 					if (m.status === 'shrinking') preview.appendChild(el('span', 'composerMediaWorking', 'Shrinking…'));
+					if (m.status === 'converting') preview.appendChild(el('span', 'composerMediaWorking', 'Converting…'));
 					if (m.status === 'big') preview.appendChild(el('span', 'composerMediaWorking isStill', 'Too big'));
 					if (m.prepared && m.prepared.type === 'video') preview.appendChild(el('span', 'composerMediaPlay'));
 					if (m.id === coverId) {
@@ -674,11 +825,15 @@
 					if (m.prepared) {
 						meta.appendChild(el('span', 'composerMediaSize', (m.prepared.type === 'video' ? 'Video · ' : 'Photo · ') + formatSize(m.prepared.blob.size)
 							+ (m.shrunkFrom ? ' (shrunk from ' + formatSize(m.shrunkFrom) + ')' : '')));
-					} else if (m.status === 'big' || m.status === 'shrinking') {
+					} else if (m.status === 'big' || m.status === 'shrinking' || m.status === 'converting') {
 						meta.appendChild(el('span', 'composerMediaSize', 'Video · ' + formatSize(m.file.size)));
 					}
 					main.appendChild(meta);
 					if (m.status === 'big' || m.status === 'shrinking') main.appendChild(shrinkBox(m, kind.toLowerCase() + ' ' + (i + 1)));
+					if (m.status === 'converting') main.appendChild(convertBox(m, kind.toLowerCase() + ' ' + (i + 1)));
+					if (m.prepared && m.prepared.convert) {
+						main.appendChild(el('p', 'composerShrinkText', 'This video gets converted for all browsers before it\'s approved.'));
+					}
 
 					const caption = document.createElement('textarea');
 					caption.className = 'composerCaption';
@@ -888,7 +1043,7 @@
 				taking.forEach(function (file) {
 					const m = { id: nextId++, file: file, status: 'working', prepared: null, previewUrl: null, caption: '' };
 					media.push(m);
-					track(m, problems, isTooBig(file) ? function () { return checkBig(m); } : function () { return prepare(file); });
+					track(m, problems, isTooBig(file) ? function () { return checkBig(m); } : function () { return prepare(file, convertJob(m)); });
 				});
 				renderMedia();
 				setMediaNote(problems.join(' '));
@@ -930,6 +1085,37 @@
 				}
 				m.status = 'big';
 				return null;
+			}
+
+			// A video being converted: prepareAnyVideo calls start() once it knows it has to
+			function convertJob(m) {
+				m.job = {
+					start: function () {
+						m.status = 'converting';
+						m.progress = 0;
+						keepFocus(function () { renderMedia(); });
+					},
+					onProgress: function (p) { m.progress = p; showShrinkProgress(m); }
+				};
+				return m.job;
+			}
+
+			// Under a video being converted: its progress (Remove stops it)
+			function convertBox(m, name) {
+				const box = el('div', 'composerShrink');
+				const pct = Math.round((m.progress || 0) * 100);
+				box.appendChild(el('p', 'composerShrinkText', 'Converting for all browsers… ' + pct + '%'));
+				const bar = el('div', 'composerShrinkBar');
+				bar.setAttribute('role', 'progressbar');
+				bar.setAttribute('aria-label', 'Converting ' + name);
+				bar.setAttribute('aria-valuemin', '0');
+				bar.setAttribute('aria-valuemax', '100');
+				bar.setAttribute('aria-valuenow', String(pct));
+				const fill = el('span', 'composerShrinkFill');
+				fill.style.width = pct + '%';
+				bar.appendChild(fill);
+				box.append(bar, el('p', 'crwdHint composerShrinkHint', 'Keep this page open while it works.'));
+				return box;
 			}
 
 			function startShrink(m) {
@@ -983,7 +1169,7 @@
 				const text = li.querySelector('.composerShrinkText');
 				if (bar) bar.setAttribute('aria-valuenow', String(pct));
 				if (fill) fill.style.width = pct + '%';
-				if (text) text.textContent = 'Shrinking… ' + pct + '%';
+				if (text) text.textContent = (m.status === 'converting' ? 'Converting for all browsers… ' : 'Shrinking… ') + pct + '%';
 			}
 
 			// Re-rendering the list replaces its buttons; put focus back on the same spot if it was in there
@@ -1324,6 +1510,7 @@
 						const entry = { src: await put(folder + '/' + n + '.' + extFor(m.prepared.blob), m.prepared.blob, progress), type: m.prepared.type };
 						entry.thumb = await put(folder + '/' + n + '-thumb.' + extFor(m.prepared.thumb), m.prepared.thumb);
 						if (m.caption.trim()) entry.caption = m.caption.trim();
+						if (m.prepared.convert) entry.convert = true; // couldn't be converted in this browser: do it before approving
 						items.push(entry);
 						if (m.id === coverId) cover = { src: entry.src, type: entry.type, thumb: entry.thumb };
 					}

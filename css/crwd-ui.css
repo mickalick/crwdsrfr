@@ -340,6 +340,51 @@ html.crwdModalOpen {
 	transition: background-color 150ms ease;
 }
 
+/* Sign In / Create Account switch at the top of the modal.
+   Same look as #historyToggle in style.css (Upcoming / Past on the calendar). */
+.crwdAuthToggle {
+	display: flex;
+	width: fit-content;
+	margin: 0 auto 28px;
+	border: 1px solid rgba(249, 249, 118, 0.25);
+	border-radius: 9px;
+	background: rgba(0, 0, 0, 0.25);
+	transition: none;
+}
+
+.crwdAuthToggleButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 120px;
+	padding: 8px 16px;
+	background: rgba(0, 0, 0, 0.25);
+	border: 1px solid rgba(249, 249, 118, 0.25);
+	color: #F9F976;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	letter-spacing: 0.05em;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+.crwdAuthToggleButton:first-child {
+	border-radius: 8px 0 0 8px;
+}
+
+.crwdAuthToggleButton:last-child {
+	border-radius: 0 8px 8px 0;
+}
+
+.crwdAuthToggleButton.active {
+	color: #101010;
+	background: #F9F976;
+	font-weight: 900;
+	border-color: #F9F976;
+	cursor: default;
+}
+
 /* A title that takes focus when a dialog opens (so no text box grabs it): no focus ring */
 .crwdModalTitle[tabindex="-1"]:focus {
 	outline: none;
@@ -350,8 +395,9 @@ html.crwdModalOpen {
 	font-size: 44px;
 	font-weight: 400;
 	line-height: 1;
+	text-align: center;
 	color: #FFF;
-	margin: 0 40px 12px 0; /* right margin keeps long titles clear of the close button */
+	margin-bottom: 12px;
 }
 
 :is(.crwdModal, .crwdInline) p.crwdModalText {
@@ -829,6 +875,10 @@ html.crwdModalOpen {
 	.crwdModalSwitch a:hover {
 		text-decoration: underline;
 	}
+
+	.crwdAuthToggleButton:not(.active):hover {
+		background: rgba(249, 249, 118, 0.12);
+	}
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -866,6 +916,18 @@ html.crwdModalOpen {
 
 	.crwdFieldRow {
 		grid-template-columns: 1fr;
+	}
+
+	.crwdAuthToggle {
+		width: 100%;
+		margin-top: 20px;
+	}
+
+	.crwdAuthToggleButton {
+		flex: 1 1 auto;
+		min-width: 0;
+		padding: 8px 10px;
+		font-size: 14px;
 	}
 }
 

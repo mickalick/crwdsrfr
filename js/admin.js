@@ -241,6 +241,8 @@
 			item.status = row.status;
 			item.createdAt = row.created_at;
 			item.reviewedAt = row.reviewed_at;
+			// A video the uploader's browser couldn't convert (New Post form): run scripts/convert-videos.js first
+			item.needsConvert = (row.media || []).some((m) => m && m.convert);
 			return item;
 		});
 	}
@@ -339,11 +341,10 @@
 		card.appendChild(thumb);
 
 		const body = el('div', 'adminCardBody');
-		if (item.status !== 'pending') {
-			const tags = el('div', 'adminTags');
-			tags.appendChild(item.status === 'approved' ? tag('Approved', 'Good') : tag('Rejected', 'Bad'));
-			body.appendChild(tags);
-		}
+		const tags = el('div', 'adminTags');
+		if (item.status !== 'pending') tags.appendChild(item.status === 'approved' ? tag('Approved', 'Good') : tag('Rejected', 'Bad'));
+		if (item.needsConvert) tags.appendChild(tag('Video Needs Converting', 'Bad'));
+		if (tags.children.length) body.appendChild(tags);
 		body.appendChild(el('h3', 'adminCardTitle', item.title));
 
 		body.appendChild(el('p', 'adminCardMeta', [
@@ -371,6 +372,7 @@
 			actions.appendChild(button('Approve Instead', '', (e) => decide(item, 'approved', e.currentTarget, err)));
 		}
 		actions.appendChild(linkButton('Preview', () => preview(item, list)));
+		if (item.needsConvert) actions.appendChild(linkButton('Copy Convert Command', () => copyConvertCommand(item)));
 		if (item.status === 'approved') {
 			actions.appendChild(link('View on Site', postUrl(item.id, item.destination, item.author && item.author.username)));
 		}
@@ -386,6 +388,16 @@
 		els.reviewed.replaceChildren(...reviewedItems.map((item) => postCard(item, reviewedItems)));
 		if (!reviewedItems.length) els.reviewed.appendChild(emptyNote('Nothing reviewed yet.'));
 		setCount('posts', pendingItems.length);
+	}
+
+	// The command that converts this post's videos (scripts/convert-videos.js), for pasting into Git Bash
+	function copyConvertCommand(item) {
+		const envFile = /staging/.test(window.location.hostname) ? '.env.staging' : '.env.production';
+		const command = 'node --env-file=' + envFile + ' scripts/convert-videos.js --post ' + item.id + ' --apply';
+		navigator.clipboard.writeText(command).then(
+			() => say('Copied: ' + command),
+			() => say('Couldn\'t copy. The command is: ' + command, true)
+		);
 	}
 
 	async function decide(item, decision, btn, err) {

@@ -435,13 +435,31 @@
 		button.textContent = label;
 	}
 
-	function switchLine(text, linkLabel, view) {
-		const p = el('p', 'crwdModalSwitch', text + ' ');
-		const b = el('button', 'crwdLinkButton', linkLabel);
-		b.type = 'button';
-		b.addEventListener('click', function () { showView(view, {}); });
-		p.appendChild(b);
-		return p;
+	// Sign In / Create Account switch at the top of both views (styles: .crwdAuthToggle in crwd-ui.css,
+	// same look as the calendar's Upcoming / Past toggle). Whatever was typed carries over to the other view.
+	function authToggle(active, focusActive) {
+		const group = el('div', 'crwdAuthToggle');
+		group.setAttribute('role', 'group');
+		group.setAttribute('aria-label', 'Sign in or create an account');
+		[['signin', 'Sign In'], ['register', 'Create Account']].forEach(function (pair) {
+			const on = pair[0] === active;
+			const b = el('button', 'crwdAuthToggleButton', pair[1]);
+			b.type = 'button';
+			b.classList.toggle('active', on);
+			b.setAttribute('aria-pressed', on ? 'true' : 'false');
+			// Switched with the toggle: keep focus on it (it comes before the title, so it wins in showView)
+			if (on && focusActive) b.setAttribute('data-autofocus', '');
+			b.addEventListener('click', function () {
+				if (on) return;
+				const email = body.querySelector('input[name="email"]');
+				const username = body.querySelector('input[name="username"]');
+				if (email) draft.email = email.value.trim();
+				if (username) draft.username = username.value.trim();
+				showView(pair[0], { fromToggle: true });
+			});
+			group.appendChild(b);
+		});
+		return group;
 	}
 
 	// "Already have a code?" — for someone who closed the modal (or the page) before typing in
@@ -551,8 +569,9 @@
 	// ---------- views ----------
 
 	function viewSignIn(opts) {
+		body.appendChild(authToggle('signin', opts.fromToggle));
 		body.appendChild(startOnTitle(title('Welcome <em>back</em>')));
-		body.appendChild(el('p', 'crwdModalText', 'Enter your email and we\'ll send you a ' + CODE + '-digit code. No password needed.'));
+		body.appendChild(el('p', 'crwdModalText', 'Enter your email and we\'ll send you a ' + CODE + '-digit code to sign in.'));
 
 		const form = el('form', 'crwdForm');
 		form.noValidate = true;
@@ -562,7 +581,6 @@
 		form.append(email.wrap, err, btn);
 		body.appendChild(form);
 		body.appendChild(haveCodeLine('signin'));
-		body.appendChild(switchLine('New here?', 'Create Account', 'register'));
 
 		if (opts.error) showError(err, opts.error);
 
@@ -582,7 +600,8 @@
 		});
 	}
 
-	function viewRegister() {
+	function viewRegister(opts) {
+		body.appendChild(authToggle('register', opts.fromToggle));
 		body.appendChild(startOnTitle(title('Join the <em>crowd</em>')));
 		body.appendChild(el('p', 'crwdModalText', 'Create a SRFR account to hype shows, acts and venues, post to the Board, and message with other SRFRs.'));
 
@@ -603,7 +622,6 @@
 		form.append(email.wrap, username.wrap, fine, err, btn);
 		body.appendChild(form);
 		body.appendChild(haveCodeLine('register'));
-		body.appendChild(switchLine('Already have an account?', 'Sign in', 'signin'));
 
 		const finalUsernameCheck = wireUsername(username);
 
