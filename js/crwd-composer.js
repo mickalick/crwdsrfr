@@ -804,7 +804,7 @@
 					}
 					if (m.id === coverId) {
 						const badge = el('span', 'composerMediaCover', 'Cover');
-						badge.setAttribute('aria-hidden', 'true'); // the checked radio already says so
+						badge.setAttribute('aria-hidden', 'true'); // the Cover Shot dropdown already says so
 						preview.appendChild(badge);
 					}
 
@@ -1767,33 +1767,48 @@
 		return { wrap: wrap, input: ta };
 	}
 
-	// Opening / Closing: a note and an "Add …" button until it's wanted, then the text box
-	// with a "Remove …" button, which clears it and folds it away again.
+	// Opening / Closing, laid out like Shots: the label (always), then either the hint and an
+	// "Add …" button, or the text box (the hint becomes its placeholder) with "Remove …" under it.
+	// Remove clears the text and folds it back to the button.
 	function optionalText(kit, opts) {
-		const field = textArea(kit, { label: opts.label, name: opts.name, max: LIMITS.text, rows: 3, hint: opts.hint });
-		const wrap = el('div', 'composerOptionalText');
-		const note = el('p', 'crwdHint composerOptionalNote', opts.hint);
+		const wrap = el('div', 'crwdField composerOptionalText');
+		const label = el('label', 'crwdLabel', opts.label);
+		label.htmlFor = 'composer' + opts.label + 'Text';
+		const hint = el('span', 'crwdHint', opts.hint);
 		const add = button('crwdSmallButton composerAddText', 'Add ' + opts.label);
+		const input = document.createElement('textarea');
+		input.id = label.htmlFor;
+		input.name = opts.name;
+		input.maxLength = LIMITS.text;
+		input.rows = 3;
+		input.placeholder = opts.hint;
+		const counter = el('span', 'crwdCounter');
+		function count() { counter.textContent = input.value.length + ' / ' + LIMITS.text; }
+		input.addEventListener('input', count);
 		const remove = button('crwdLinkButton composerRemoveText', 'Remove ' + opts.label);
+		wrap.append(label, hint, add, input, counter, remove);
+		markOptional(wrap);
+
 		function show(on, focus) {
-			note.hidden = on;
+			hint.hidden = on;
 			add.hidden = on;
-			field.wrap.hidden = !on;
+			input.hidden = !on;
+			counter.hidden = !on;
 			remove.hidden = !on;
-			if (!on && field.input.value) {
-				field.input.value = '';
-				field.input.dispatchEvent(new Event('input', { bubbles: true })); // resets the counter
+			if (!on && input.value) {
+				input.value = '';
+				input.dispatchEvent(new Event('input', { bubbles: true })); // resets the counter
 			}
-			if (focus) (on ? field.input : add).focus();
+			if (focus) (on ? input : add).focus();
 		}
 		add.addEventListener('click', function () { show(true, true); });
 		remove.addEventListener('click', function () { show(false, true); });
-		wrap.append(note, add, field.wrap, remove);
+		count();
 		show(false);
 		return {
 			wrap: wrap,
-			input: field.input,
-			focus: function () { (field.wrap.hidden ? add : field.input).focus(); }
+			input: input,
+			focus: function () { (input.hidden ? add : input).focus(); }
 		};
 	}
 

@@ -2,14 +2,18 @@
    css/crwd-composer.css — the New Post form (js/crwd-composer.js)
    Lives inside the shared account modal, so inputs, labels, hints and
    buttons come from crwd-ui.css; only the composer's own pieces are here.
+   (profile.js borrows a few: .composerMediaTool, .composerRemove and the
+   .composerCombo dropdown.)
    ===================================================================== */
 
+/* Anything hidden in the form stays hidden, whatever display a rule gives it.
+   (The video player and "Discard post?" sit outside the form: see their own [hidden] rule.) */
 .composerForm [hidden] {
 	display: none !important;
 }
 
 /* While uploading: everything but the Post button is frozen */
-.composerForm.isBusy :is(input, textarea, select, .composerMediaTool, .composerChipRemove) {
+.composerForm.isBusy :is(input, textarea, select, .composerMediaTool, .composerChipRemove, .composerAddText, .composerRemoveText) {
 	pointer-events: none;
 	opacity: 0.6;
 }
@@ -17,20 +21,36 @@
 /* New Post button icon (profile page + Board); takes the button's text color */
 .icon.iconNewPost {
 	background-color: currentColor;
-	-webkit-mask-image: url('../images/icons/newPost.svg');
-	mask-image: url('../images/icons/newPost.svg');
-	-webkit-mask-size: contain;
-	mask-size: contain;
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	mask-position: center;
+	-webkit-mask: url('../images/icons/newPost.svg') center / contain no-repeat;
+	mask: url('../images/icons/newPost.svg') center / contain no-repeat;
 }
 
 /* "(optional)" after a label, or after the Tags headline */
 .composerOptional {
 	color: #ADADAD;
 	font-weight: 400;
+}
+
+/* Small grey Space Mono line: shrink/convert progress text */
+.composerShrinkText {
+	margin: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #ADADAD;
+}
+
+/* Red text buttons (Cancel shrinking, Remove Opening/Closing); stay red on hover
+   (.crwdLinkButton:hover turns links blue) */
+.composerForm .crwdLinkButton:is(.composerShrinkCancel, .composerRemoveText),
+.composerForm .crwdLinkButton:is(.composerShrinkCancel, .composerRemoveText):hover {
+	color: #FF6262;
+	font-size: 14px;
+}
+
+/* Buttons that sit at the start of their field instead of stretching across it */
+:is(.composerAddMedia, .composerAddText, .composerRemoveText) {
+	align-self: flex-start;
 }
 
 /* ---------- Post to: Board / Profile Only ---------- */
@@ -98,7 +118,20 @@
 	outline-offset: -3px;
 }
 
-/* ---------- Media ---------- */
+/* ---------- Shots ---------- */
+
+.composerAddMedia.isDisabled {
+	opacity: 0.45;
+	pointer-events: none;
+}
+
+.composerMediaNote {
+	margin: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 12px;
+	line-height: 1.4;
+	color: #FF6262;
+}
 
 .composerMediaList {
 	display: flex;
@@ -109,6 +142,7 @@
 	list-style: none;
 }
 
+/* One shot: picture | meta + caption | drag + remove */
 .composerMediaItem {
 	display: grid;
 	grid-template-columns: 96px minmax(0, 1fr) auto;
@@ -118,6 +152,11 @@
 	background: #101010;
 	border: 1px solid #333;
 	border-radius: 9px;
+	transition: transform 160ms ease;
+}
+
+.composerMediaItem.isCover {
+	border-color: #62CBB8;
 }
 
 .composerMediaPreview {
@@ -129,13 +168,19 @@
 	background: #2a2a2a;
 }
 
+/* The device couldn't make a still: a plain black box */
+.composerMediaPreview.isBlank {
+	background: #000;
+}
+
 .composerMediaPreview img {
+	display: block;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	display: block;
 }
 
+/* "Preparing…", "Converting…" etc. over the picture */
 .composerMediaWorking {
 	position: absolute;
 	inset: 0;
@@ -148,16 +193,33 @@
 	animation: composerPulse 1.2s ease-in-out infinite alternate;
 }
 
+.composerMediaWorking.isStill {
+	animation: none;
+	color: #FF6262;
+}
+
 @keyframes composerPulse {
 	from { opacity: 0.4; }
 	to   { opacity: 1; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-	.composerMediaWorking { animation: none; }
+/* Covers the whole tile picture of a video and opens the player */
+.composerMediaPlayButton {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	background: none;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
 }
 
-/* Small play mark on video thumbnails */
+.composerMediaPlayButton:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: -2px;
+}
+
+/* Round play mark in the middle of a video's picture */
 .composerMediaPlay {
 	position: absolute;
 	top: 50%;
@@ -180,6 +242,7 @@
 	border-color: transparent transparent transparent #FFF;
 }
 
+/* "Cover" badge on the cover shot's picture */
 .composerMediaCover {
 	position: absolute;
 	left: 4px;
@@ -211,69 +274,6 @@
 	color: #ADADAD;
 }
 
-/* ---------- Post cover (radio on each tile + "None") ---------- */
-
-.composerCoverBar {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 6px;
-}
-
-.composerCoverBar .crwdHint {
-	flex-basis: 100%;
-	padding-left: 10px;
-}
-
-.composerCoverPick {
-	display: inline-flex;
-	align-items: center;
-	gap: 6px;
-	font-family: "Space Mono", monospace;
-	font-size: 12px;
-	color: #FFF;
-	cursor: pointer;
-	user-select: none;
-}
-
-/* Under the caption on each shot */
-.composerMediaMain .composerCoverPick {
-	align-self: flex-start;
-	margin-top: 2px;
-}
-
-/* "No Cover" + the hint, under the last shot */
-.composerCoverBar .composerCoverPick {
-	padding-left: 10px; /* lines up with the shots' inner padding */
-}
-
-/* Outranks crwd-ui.css's ".crwdField input" (full-width text box styles) */
-:is(.crwdModal, .crwdInline) .crwdField .composerCoverPick input {
-	flex-shrink: 0;
-	padding: 0;
-	border: none;
-	background: none;
-	width: 18px;
-	height: 18px;
-	margin: 0;
-	accent-color: #62CBB8;
-	cursor: pointer;
-}
-
-.composerCoverPick input:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: 2px;
-}
-
-.composerCoverPick:has(input:checked) {
-	color: #62CBB8;
-	font-weight: 700;
-}
-
-.composerMediaItem.isCover {
-	border-color: #62CBB8;
-}
-
 .composerMediaKind {
 	color: #FFF;
 }
@@ -286,6 +286,7 @@
 	line-height: 1.35;
 }
 
+/* Drag handle + remove (also used by profile.js) */
 .composerMediaTools {
 	display: flex;
 	flex-direction: column;
@@ -322,17 +323,13 @@
 	outline-offset: 2px;
 }
 
-/* Drag handle: as tall as the two arrow buttons it replaced, six dots drawn with gradients (no icon file) */
+/* Drag handle: as tall as two tool buttons, six dots drawn with gradients (no icon file) */
 .composerDragHandle {
 	height: 68px;
 	cursor: grab;
 	touch-action: none; /* a drag here moves the shot instead of scrolling the page */
 	-webkit-user-select: none;
 	user-select: none;
-}
-
-.composerDragHandle[hidden] {
-	display: none;
 }
 
 .composerGrip {
@@ -353,16 +350,22 @@
 	cursor: grabbing;
 }
 
-.composerMediaItem {
-	transition: transform 160ms ease;
-}
-
 .composerMediaItem.isDragging {
 	position: relative;
 	z-index: 2;
 	transition: none;
 	border-color: #F9F976;
 	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+}
+
+/* Same clear.svg as the modal's close button (also used by profile.js) */
+.composerRemove {
+	width: 14px;
+	height: 14px;
+	background-color: currentColor;
+	-webkit-mask: url('../images/icons/clear.svg') center / contain no-repeat;
+	mask: url('../images/icons/clear.svg') center / contain no-repeat;
+	transition: none;
 }
 
 /* For screen readers only: drag instructions + "moved to position 2 of 4" */
@@ -378,37 +381,89 @@
 	border: 0;
 }
 
-/* Same clear.svg as the modal's close button */
-.composerRemove {
-	width: 14px;
-	height: 14px;
-	background-color: currentColor;
-	-webkit-mask-image: url('../images/icons/clear.svg');
-	mask-image: url('../images/icons/clear.svg');
-	-webkit-mask-size: contain;
-	mask-size: contain;
-	-webkit-mask-repeat: no-repeat;
-	mask-repeat: no-repeat;
-	-webkit-mask-position: center;
-	mask-position: center;
-	transition: none;
-}
-
-.composerAddMedia {
-	align-self: flex-start;
-}
-
-.composerAddMedia.isDisabled {
-	opacity: 0.45;
+/* The hidden video the form reads a still from (iPhone Safari needs it on the page) */
+.composerProbeVideo {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
 	pointer-events: none;
 }
 
-.composerMediaNote {
+/* ---------- Shrinking (over the size limit) / converting (on Post) ---------- */
+
+.composerShrink {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.composerShrinkBar {
+	position: relative;
+	width: 100%;
+	height: 6px;
+	border-radius: 3px;
+	background: #333;
+	overflow: hidden;
+}
+
+.composerShrinkFill {
+	position: absolute;
+	inset: 0 auto 0 0;
+	width: 0;
+	background: #62CBB8;
+	transition: width 200ms linear;
+}
+
+.composerShrink .composerShrinkHint {
 	margin: 0;
+}
+
+/* ---------- Cover Shot ---------- */
+
+/* The "Display cover shot again…" checkbox */
+.composerCoverPick {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 4px;
 	font-family: "Space Mono", monospace;
 	font-size: 12px;
-	line-height: 1.4;
-	color: #FF6262;
+	color: #FFF;
+	cursor: pointer;
+	user-select: none;
+}
+
+/* Outranks crwd-ui.css's ".crwdField input" (full-width text box styles) */
+:is(.crwdModal, .crwdInline) .crwdField .composerCoverPick input {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	padding: 0;
+	border: none;
+	background: none;
+	accent-color: #62CBB8;
+	cursor: pointer;
+}
+
+.composerCoverPick input:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+.composerCoverPick:has(input:checked) {
+	color: #62CBB8;
+	font-weight: 700;
+}
+
+/* Greyed out while "No Cover Shot" is selected */
+.composerCoverPick:has(input:disabled) {
+	opacity: 0.45;
+	cursor: default;
 }
 
 /* ---------- Tags ---------- */
@@ -457,6 +512,7 @@
 	height: 12px;
 }
 
+/* Acts search dropdown (profile.js's Area field uses it too) */
 .composerCombo {
 	position: relative;
 }
@@ -527,12 +583,12 @@
 }
 
 .composerReviewNote {
-	margin: -8px 0 0; /* sits close under the "New post" headline */
+	margin: -8px 0 0; /* sits close under the form's headline */
 }
 
-/* ---------- Discard? ---------- */
+/* ---------- Overlays over the form: "Discard post?" and the video player ---------- */
 
-/* Dims the whole post form; the dialog sits centered on the screen above it */
+/* Dims the whole post form; the box sits centered on the screen above it */
 .composerConfirmLayer {
 	position: fixed;
 	inset: 0;
@@ -548,10 +604,6 @@
 @keyframes composerFadeIn {
 	from { opacity: 0; }
 	to   { opacity: 1; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.composerConfirmLayer { animation: none; }
 }
 
 .composerConfirm {
@@ -611,13 +663,38 @@
 
 .composerConfirmActions {
 	display: flex;
-	gap: 10px;
 	flex-wrap: wrap;
+	gap: 10px;
 }
 
 .composerConfirm .crwdSmallButton.isDanger {
 	border-color: #FF6262;
 	color: #FF6262;
+}
+
+/* Video player: a wider box */
+.composerPlayer {
+	max-width: 760px;
+	padding: 52px 16px 16px;
+}
+
+.composerPlayerVideo {
+	display: block;
+	width: 100%;
+	max-height: 75vh;
+	background: #000;
+	border-radius: 6px;
+}
+
+/* (outside the form, so .composerForm [hidden] doesn't cover these) */
+.composerPlayerVideo[hidden],
+.composerPlayerNote[hidden] {
+	display: none;
+}
+
+.composerConfirm.composerPlayer .composerPlayerNote {
+	margin: 0;
+	text-align: center;
 }
 
 /* ---------- Done ---------- */
@@ -645,6 +722,10 @@
 		border-color: #FF6262;
 	}
 
+	.composerMediaPlayButton:hover .composerMediaPlay {
+		background: rgba(98, 203, 184, 0.85);
+	}
+
 	.composerChipRemove:hover {
 		background: rgba(98, 203, 184, 0.15);
 	}
@@ -660,6 +741,20 @@
 	.composerConfirm .crwdSmallButton.isDanger:hover {
 		background: #FF6262;
 		color: #101010;
+	}
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+	.composerMediaWorking,
+	.composerConfirmLayer {
+		animation: none;
+	}
+
+	.composerMediaItem,
+	.composerShrinkFill {
+		transition: none;
 	}
 }
 
@@ -679,170 +774,4 @@
 	.crwdFieldRow.composerTagRow {
 		grid-template-columns: 1fr;
 	}
-}
-
-/* The hidden video the form reads a still from while preparing a clip (iPhone Safari needs it on the page) */
-.composerProbeVideo {
-	position: fixed;
-	left: 0;
-	top: 0;
-	width: 1px;
-	height: 1px;
-	opacity: 0;
-	pointer-events: none;
-}
-
-/* ---------- Too-big video: "Shrink It" offer + progress ---------- */
-.composerMediaWorking.isStill {
-	animation: none;
-	color: #FF6262;
-}
-
-.composerShrink {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 8px;
-}
-
-.composerShrink[hidden] {
-	display: none;
-}
-
-.composerShrinkText {
-	margin: 0;
-	font-family: "Space Mono", monospace;
-	font-size: 12px;
-	line-height: 1.4;
-	color: #ADADAD;
-}
-
-.composerShrinkBar {
-	position: relative;
-	width: 100%;
-	height: 6px;
-	border-radius: 3px;
-	background: #333;
-	overflow: hidden;
-}
-
-.composerShrinkFill {
-	position: absolute;
-	inset: 0 auto 0 0;
-	width: 0;
-	background: #62CBB8;
-	transition: width 200ms linear;
-}
-
-.composerShrink .composerShrinkHint {
-	margin: 0;
-}
-
-/* Red, and stays red on hover (.crwdLinkButton:hover turns links blue) */
-.composerShrink .crwdLinkButton.composerShrinkCancel,
-.composerShrink .crwdLinkButton.composerShrinkCancel:hover {
-	color: #FF6262;
-	font-size: 14px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.composerShrinkFill,
-	.composerMediaItem { transition: none; }
-}
-
-
-/* ---------- Video tiles: black box without a still, tap to play ---------- */
-
-/* The device couldn't make a still: a plain black box */
-.composerMediaPreview.isBlank {
-	background: #000;
-}
-
-/* Covers the whole tile picture; the round play mark sits in its middle */
-.composerMediaPlayButton {
-	position: absolute;
-	inset: 0;
-	padding: 0;
-	background: none;
-	border: none;
-	border-radius: 6px;
-	cursor: pointer;
-}
-
-.composerMediaPlayButton:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: -2px;
-}
-
-/* ---------- Video player (over the post form) ---------- */
-
-.composerPlayer {
-	max-width: 760px;
-	padding: 52px 16px 16px;
-}
-
-.composerPlayerVideo {
-	display: block;
-	width: 100%;
-	max-height: 75vh;
-	background: #000;
-	border-radius: 6px;
-}
-
-.composerPlayerVideo[hidden],
-.composerPlayerNote[hidden] {
-	display: none;
-}
-
-.composerConfirm.composerPlayer .composerPlayerNote {
-	margin: 0;
-	text-align: center;
-}
-
-@media (hover: hover) and (pointer: fine) {
-	.composerMediaPlayButton:hover .composerMediaPlay {
-		background: rgba(98, 203, 184, 0.85);
-	}
-}
-
-
-/* ---------- Opening / Closing: "Add …" until wanted ---------- */
-
-.composerOptionalText {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 8px;
-}
-
-.composerOptionalText > .crwdField {
-	align-self: stretch;
-}
-
-.composerOptionalNote {
-	margin: 0;
-}
-
-/* Red, and stays red on hover (.crwdLinkButton:hover turns links blue) */
-.composerOptionalText .crwdLinkButton.composerRemoveText,
-.composerOptionalText .crwdLinkButton.composerRemoveText:hover {
-	color: #FF6262;
-	font-size: 14px;
-}
-
-.composerForm.isBusy :is(.composerAddText, .composerRemoveText) {
-	pointer-events: none;
-	opacity: 0.6;
-}
-
-/* ---------- Cover Shot ---------- */
-
-.composerCover .composerCoverRepeat {
-	margin-top: 4px;
-}
-
-/* Greyed out while "No Cover Shot" is selected */
-.composerCoverPick:has(input:disabled) {
-	opacity: 0.45;
-	cursor: default;
 }
