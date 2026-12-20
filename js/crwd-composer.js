@@ -671,9 +671,7 @@
 			addCounter(title.wrap, title.input, LIMITS.title);
 
 			// --- Opening
-			const opener = textArea(kit, { label: 'Opening', name: 'opener', max: LIMITS.text, rows: 3,
-				placeholder: 'Displays above your shots.' });
-			markOptional(opener.wrap);
+			const opener = optionalText(kit, { label: 'Opening', name: 'opener', hint: 'Displays above your shots.' });
 
 			// --- Shots (photos + videos)
 			const mediaWrap = el('div', 'crwdField composerMedia');
@@ -701,51 +699,47 @@
 			mediaWrap.append(mediaLabel, mediaHint, addLabel, mediaNote, mediaList, dragHelp, dragStatus);
 			markOptional(mediaWrap);
 
-			// --- Post cover: optional, picked on the shots themselves.
-			// Real radio buttons sharing one name, so only one can be on, and arrow keys
-			// move between them (and announce "2 of 4"). "No Cover" is the last one, under the shots.
+			// --- Cover shot: its own section once there's at least one shot.
+			// Shown at the top of the post and on its thumbnail; the checkbox decides whether
+			// it also appears again among the other shots (hero.repeat).
 			let coverId = null;      // media id (stays put when items are reordered)
-			const coverBar = el('div', 'composerCoverBar');
+			const coverWrap = el('div', 'crwdField composerCover');
+			const coverLabel = el('label', 'crwdLabel', 'Cover Shot');
+			coverLabel.htmlFor = 'composerCoverSelect';
 			const coverHint = el('span', 'crwdHint', 'Choose a "Cover" shot to display it at the top of your post and on its thumbnail.');
-			coverHint.id = 'composerCoverHint';
-			const noCover = coverRadio('', 'No Cover', null);
-			coverBar.append(noCover.label, coverHint);
-			mediaWrap.appendChild(coverBar);
+			const coverSelect = document.createElement('select');
+			coverSelect.id = 'composerCoverSelect';
+			coverSelect.className = 'composerSelect';
+			const repeatLabel = el('label', 'composerCoverPick composerCoverRepeat');
+			const repeat = document.createElement('input');
+			repeat.type = 'checkbox';
+			repeat.checked = false;
+			repeatLabel.append(repeat, el('span', null, 'Display cover shot again with other added shots'));
+			coverWrap.append(coverLabel, coverHint, coverSelect, repeatLabel);
+			markOptional(coverWrap);
+			coverWrap.hidden = true;
 
-			function coverRadio(value, text, srText) {
-				const label = el('label', 'composerCoverPick');
-				const radio = document.createElement('input');
-				radio.type = 'radio';
-				radio.name = 'composerCover';
-				radio.value = value;
-				radio.dataset.action = 'cover'; // lets keepFocus() find it again after a re-render
-				radio.setAttribute('aria-describedby', 'composerCoverHint');
-				label.append(radio, el('span', null, text));
-				// Screen readers hear "Cover, photo 2"; the visible text stays just "Cover"
-				if (srText) radio.setAttribute('aria-label', text + ', ' + srText);
-				return { label: label, radio: radio };
-			}
+			coverSelect.addEventListener('change', function () {
+				coverId = coverSelect.value ? Number(coverSelect.value) : null;
+				repeat.disabled = busy || coverId == null;
+				keepFocus(function () { renderMedia(); }); // moves the "Cover" badge
+			});
 
-			function onCoverChange(e) {
-				if (e.target.name !== 'composerCover') return;
-				coverId = e.target.value ? Number(e.target.value) : null;
-				keepFocus(function () { renderMedia(); });
-			}
-			mediaWrap.addEventListener('change', onCoverChange);
-
+			// The dropdown follows the shots: "No Cover Shot", then "Shot 1 · Photo", … in their order
 			function renderCoverOptions() {
-				// A single shot is already the picture, so the choice only shows for 2 or more
-				const allowed = media.length >= 2;
-				coverBar.hidden = !allowed;
-				if (!allowed || !media.some(function (m) { return m.id === coverId && m.status === 'ready'; })) coverId = null;
-				noCover.radio.checked = coverId == null;
-				noCover.radio.disabled = busy;
+				coverWrap.hidden = media.length === 0;
+				if (!media.some(function (m) { return m.id === coverId; })) coverId = null;
+				coverSelect.replaceChildren(new Option('No Cover Shot', ''));
+				media.forEach(function (m, i) {
+					coverSelect.appendChild(new Option('Shot ' + (i + 1) + ' · ' + (isVideo(m) ? 'Video' : 'Photo'), String(m.id)));
+				});
+				coverSelect.value = coverId == null ? '' : String(coverId);
+				coverSelect.disabled = busy;
+				repeat.disabled = busy || coverId == null;
 			}
 
 			// --- Closing
-			const closer = textArea(kit, { label: 'Closing', name: 'closer', max: LIMITS.text, rows: 3,
-				placeholder: 'Displays below your shots.' });
-			markOptional(closer.wrap);
+			const closer = optionalText(kit, { label: 'Closing', name: 'closer', hint: 'Displays below your shots.' });
 
 			// --- Tags: acts, venue, show date
 			const tagsHead = el('h3', 'crwdSection', 'Tags');
@@ -768,7 +762,7 @@
 			const note = el('p', 'crwdHint composerReviewNote', 'All posts are reviewed before going live.');
 			const err = kit.errorBox();
 			const submit = kit.submitButton('Create Post');
-			form.append(note, dest, title.wrap, opener.wrap, mediaWrap, closer.wrap, tagsHead, tagsHint, actsField.wrap, tagRow, err, submit);
+			form.append(note, dest, title.wrap, opener.wrap, mediaWrap, coverWrap, closer.wrap, tagsHead, tagsHint, actsField.wrap, tagRow, err, submit);
 			body.appendChild(form);
 
 			// ---------- media list ----------
@@ -837,14 +831,6 @@
 					caption.value = m.caption;
 					caption.addEventListener('input', function () { m.caption = caption.value; });
 					main.appendChild(caption);
-
-					// Cover choice, under the caption
-					if (media.length >= 2 && m.status === 'ready') {
-						const pick = coverRadio(String(m.id), 'Cover', kind.toLowerCase() + ' ' + (i + 1));
-						pick.radio.checked = m.id === coverId;
-						pick.radio.disabled = busy;
-						main.appendChild(pick.label);
-					}
 
 					const tools = el('div', 'composerMediaTools');
 					// Drag handle (mouse + touch); arrow keys move it too. Only shown when there's something to reorder.
@@ -1604,7 +1590,7 @@
 				const o = opener.input.value.trim();
 				const c = closer.input.value.trim();
 				if (!t) { kit.showError(err, 'Give your post a title.'); title.input.focus(); return; }
-				if (!media.length && !o) { kit.showError(err, 'Add an opening or at least one shot.'); opener.input.focus(); return; }
+				if (!media.length && !o) { kit.showError(err, 'Add an opening or at least one shot.'); opener.focus(); return; }
 
 				// A too-big video has to be shrunk (or removed) first
 				function waitingToShrink() {
@@ -1694,7 +1680,8 @@
 						title: t,
 						opener: o || null,
 						media: items,
-						hero: items.length >= 2 ? cover : null, // same files as that item; nothing extra uploads
+						// same files as that item; nothing extra uploads. repeat: also shown among the other shots
+						hero: cover ? Object.assign(cover, { repeat: repeat.checked }) : null,
 						closer: c || null,
 						venue_id: venueSelect.value || null,
 						show_date: date.input.value || null, // already YYYY-MM-DD; never goes through Date
@@ -1778,6 +1765,36 @@
 		if (opts.hint) wrap.appendChild(el('span', 'crwdHint', opts.hint));
 		addCounter(wrap, ta, opts.max);
 		return { wrap: wrap, input: ta };
+	}
+
+	// Opening / Closing: a note and an "Add …" button until it's wanted, then the text box
+	// with a "Remove …" button, which clears it and folds it away again.
+	function optionalText(kit, opts) {
+		const field = textArea(kit, { label: opts.label, name: opts.name, max: LIMITS.text, rows: 3, hint: opts.hint });
+		const wrap = el('div', 'composerOptionalText');
+		const note = el('p', 'crwdHint composerOptionalNote', opts.hint);
+		const add = button('crwdSmallButton composerAddText', 'Add ' + opts.label);
+		const remove = button('crwdLinkButton composerRemoveText', 'Remove ' + opts.label);
+		function show(on, focus) {
+			note.hidden = on;
+			add.hidden = on;
+			field.wrap.hidden = !on;
+			remove.hidden = !on;
+			if (!on && field.input.value) {
+				field.input.value = '';
+				field.input.dispatchEvent(new Event('input', { bubbles: true })); // resets the counter
+			}
+			if (focus) (on ? field.input : add).focus();
+		}
+		add.addEventListener('click', function () { show(true, true); });
+		remove.addEventListener('click', function () { show(false, true); });
+		wrap.append(note, add, field.wrap, remove);
+		show(false);
+		return {
+			wrap: wrap,
+			input: field.input,
+			focus: function () { (field.wrap.hidden ? add : field.input).focus(); }
+		};
 	}
 
 	window.CrwdComposer = { open: open, MAX_MEDIA: MAX_MEDIA };

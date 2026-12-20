@@ -338,9 +338,18 @@
 		closeMenu();
 		setHash(opts.hashFor ? opts.hashFor(item) : '#' + encodeURIComponent(item.id));
 
+		// The cover sits at the top. The same shot in the list below shows again only when the
+		// author asked for it (item.heroRepeat); otherwise its caption comes along under the cover.
+		const coverShot = item.hero ? item.media.find((m) => m.url === item.hero.url) : null;
+		const shots = coverShot && !item.heroRepeat ? item.media.filter((m) => m !== coverShot) : item.media;
 		els.hero.replaceChildren();
 		els.hero.hidden = !item.hero;
-		if (item.hero) els.hero.appendChild(buildMediaEl(item.hero, false));
+		if (item.hero) {
+			// A single-shot post whose only shot is the cover plays it right away, like any single shot
+			els.hero.appendChild(buildMediaEl(item.hero, item.postType === 'shot' && shots.length === 0));
+			const caption = coverShot && !item.heroRepeat ? coverShot.caption : null;
+			if (caption) els.hero.appendChild(el('p', 'boardModalStreamCaption boardModalHeroCaption', caption));
+		}
 
 		els.title.textContent = item.title;
 
@@ -362,7 +371,7 @@
 
 		els.body.replaceChildren();
 		if (item.opener) els.body.appendChild(textBlock('boardModalText boardModalOpener', item.opener));
-		item.media.forEach((m) => {
+		shots.forEach((m) => {
 			const figure = el('figure', 'boardModalFigure');
 			// A single shot gets its video playing right away
 			figure.appendChild(buildMediaEl(m, item.postType === 'shot'));

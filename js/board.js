@@ -167,6 +167,9 @@
 			closer: row.closer || '',
 			media: (row.media || []).map(prepareMedia).filter(Boolean),
 			hero: prepareMedia(row.hero),
+			// The cover also shows again among the other shots only when the author ticked
+			// "Display cover shot again with other added shots" (New Post form)
+			heroRepeat: !!(row.hero && row.hero.repeat === true),
 			venueId: row.venue_id || null,
 			date: row.show_date || null,
 			actIds: row.act_ids || [],

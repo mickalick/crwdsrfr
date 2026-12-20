@@ -804,3 +804,45 @@
 		background: rgba(98, 203, 184, 0.85);
 	}
 }
+
+
+/* ---------- Opening / Closing: "Add …" until wanted ---------- */
+
+.composerOptionalText {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.composerOptionalText > .crwdField {
+	align-self: stretch;
+}
+
+.composerOptionalNote {
+	margin: 0;
+}
+
+/* Red, and stays red on hover (.crwdLinkButton:hover turns links blue) */
+.composerOptionalText .crwdLinkButton.composerRemoveText,
+.composerOptionalText .crwdLinkButton.composerRemoveText:hover {
+	color: #FF6262;
+	font-size: 14px;
+}
+
+.composerForm.isBusy :is(.composerAddText, .composerRemoveText) {
+	pointer-events: none;
+	opacity: 0.6;
+}
+
+/* ---------- Cover Shot ---------- */
+
+.composerCover .composerCoverRepeat {
+	margin-top: 4px;
+}
+
+/* Greyed out while "No Cover Shot" is selected */
+.composerCoverPick:has(input:disabled) {
+	opacity: 0.45;
+	cursor: default;
+}
