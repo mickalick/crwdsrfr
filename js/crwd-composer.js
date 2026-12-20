@@ -687,7 +687,7 @@
 			fileInput.accept = 'image/*,video/mp4,video/webm,video/quicktime';
 			addLabel.append(addText, fileInput);
 			const mediaHint = el('span', 'crwdHint', 'Up to ' + MAX_MEDIA + ' photos or videos. Videos can be up to '
-				+ VIDEO_MAX_SECONDS + ' seconds and ' + VIDEO_MAX_MB + ' MB' + (canShrink() ? ' (bigger ones can be shrunk here).' : '.'));
+				+ VIDEO_MAX_SECONDS + ' seconds and ' + VIDEO_MAX_MB + ' MB' + (canShrink() ? ' (bigger ones can be shrunk).' : '.'));
 			const dragHelp = el('span', 'composerSrOnly', 'Drag to reorder, or use the up and down arrow keys.');
 			dragHelp.id = 'composerDragHelp';
 			const dragStatus = el('span', 'composerSrOnly');
@@ -706,7 +706,7 @@
 			const coverWrap = el('div', 'crwdField composerCover');
 			const coverLabel = el('label', 'crwdLabel', 'Cover Shot');
 			coverLabel.htmlFor = 'composerCoverSelect';
-			const coverHint = el('span', 'crwdHint', 'Choose a "Cover" shot to display it at the top of your post and on its thumbnail.');
+			const coverHint = el('span', 'crwdHint', 'Choose a "Cover" shot to display at the top of your post and on its thumbnail.');
 			const coverSelect = document.createElement('select');
 			coverSelect.id = 'composerCoverSelect';
 			coverSelect.className = 'composerSelect';
@@ -714,7 +714,7 @@
 			const repeat = document.createElement('input');
 			repeat.type = 'checkbox';
 			repeat.checked = false;
-			repeatLabel.append(repeat, el('span', null, 'Display cover shot again with other added shots'));
+			repeatLabel.append(repeat, el('span', null, 'Repeat cover shot in post'));
 			coverWrap.append(coverLabel, coverHint, coverSelect, repeatLabel);
 			markOptional(coverWrap);
 			coverWrap.hidden = true;
