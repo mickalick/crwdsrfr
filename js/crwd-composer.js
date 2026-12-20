@@ -12,8 +12,9 @@
    Photos and videos are prepared in the browser before anything uploads:
    - Photos are resized (longest side PHOTO_MAX px) and saved as WebP (JPEG on
      browsers that can't make WebP), plus a small thumbnail for tiles.
-   - Videos upload as they are when they fit VIDEO_MAX_SECONDS and VIDEO_MAX_MB,
-     and a still frame becomes the thumbnail.
+   - Videos up to VIDEO_MAX_SECONDS and VIDEO_MAX_MB are checked when added (a still
+     frame becomes the thumbnail) and, when Post is pressed, re-saved as MP4s every
+     browser plays (see "Converting videos other browsers can't play").
    - A video over VIDEO_MAX_MB gets a "Shrink it" button: it's re-saved on the
      device as a 1080p MP4 (Mediabunny + WebCodecs, loaded only when needed).
      Browsers without WebCodecs get the old "too big" message instead.
@@ -336,9 +337,10 @@
 	// ------------------------------------------------------------------
 	// Converting videos other browsers can't play
 	// iPhones record HEVC (and HDR) .mov files: they play on phones but not in
-	// desktop Chrome/Firefox. Every video is checked when it's added:
-	//   - H.264 MP4 → uploads as it is
-	//   - H.264 .mov → repackaged as MP4 (fast, nothing re-encoded; Firefox won't take .mov)
+	// desktop Chrome/Firefox. Every video is checked when it's added, and converted
+	// when Post is pressed:
+	//   - H.264 (.mp4 or .mov) → repackaged as a clean MP4: fast, nothing re-encoded,
+	//     and its metadata (like where it was filmed) is left out. Firefox won't take .mov.
 	//   - anything else → re-encoded here as a 1080p H.264 MP4
 	//   - this browser can't convert it → uploads as it is, marked `convert: true`
 	//     so it's converted before the post is approved
@@ -441,43 +443,28 @@
 		}
 	}
 
-	// A video this browser can't convert: it uploads as it is, marked for conversion before approval
-	async function flaggedVideo(file, info) {
-		try {
-			const prepared = await prepareVideo(file); // plays here (e.g. HEVC on an iPhone): a real poster
-			prepared.convert = true;
-			return prepared;
-		} catch (e) {
-			if (e.message !== UNPLAYABLE) throw e;      // too long etc.: same message as always
-			return { type: 'video', blob: file, thumb: await blankPoster(info.width, info.height), duration: info.seconds, convert: true };
-		}
-	}
-
-	//   - H.264 (.mp4 or .mov) → repackaged as a clean MP4: fast, nothing re-encoded,
-	//     and its metadata (like where it was filmed) is left out. Firefox won't take .mov.
-	async function prepareAnyVideo(file, job) {
+	// Every video under VIDEO_MAX_MB comes through here when it's added: checked, and given a poster.
+	// Nothing is converted yet. A video that needs it gets `pending` (its details), and is
+	// converted when Post is pressed (convertPending in the form). One this browser can't
+	// re-encode gets `convert: true` instead: it uploads as it is, for conversion before approval.
+	async function prepareAnyVideo(file) {
 		if (!VIDEO_TYPES[file.type]) throw new Error('isn\'t a video type we take. Use MP4, WebM or MOV.');
 		const info = await inspectVideo(file);
 		if (!info) return prepareVideo(file);                            // couldn't look inside: same as before
 		if (info.seconds > VIDEO_MAX_SECONDS + 0.5) {
 			throw new Error('is ' + Math.round(info.seconds) + ' seconds long. Videos can be up to ' + VIDEO_MAX_SECONDS + ' seconds.');
 		}
-
-		// Repackaging needs no encoder; re-encoding needs WebCodecs
-		if (info.safe || canShrink()) {
-			if (job.start) job.start();
-			try {
-				const out = await convertVideo(file, info, job);
-				if (out.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error('still too big');
-				const prepared = await prepareVideo(out);
-				prepared.convertedFrom = file.size;
-				return prepared;
-			} catch (e) {
-				if (e.canceled) throw e;
-				console.warn('[composer] conversion failed, uploading as is for review', e);
-			}
+		let prepared;
+		try {
+			prepared = await prepareVideo(file);   // a real poster when this browser can play it
+		} catch (e) {
+			if (e.message !== UNPLAYABLE) throw e; // e.g. HEVC in desktop Chrome: a plain poster for now
+			prepared = { type: 'video', blob: file, thumb: await blankPoster(info.width, info.height), duration: info.seconds, blankThumb: true };
 		}
-		return flaggedVideo(file, info);
+		// Repackaging needs no encoder; re-encoding needs WebCodecs
+		if (info.safe || canShrink()) prepared.pending = info;
+		else prepared.convert = true;
+		return prepared;
 	}
 
 	// ------------------------------------------------------------------
@@ -600,8 +587,8 @@
 		}
 	}
 
-	function prepare(file, job) {
-		if (/^video\//.test(file.type)) return prepareAnyVideo(file, job || {});
+	function prepare(file) {
+		if (/^video\//.test(file.type)) return prepareAnyVideo(file);
 		if (/^image\//.test(file.type) || !file.type) return preparePhoto(file);
 		return Promise.reject(new Error('isn\'t a photo or video.'));
 	}
@@ -646,7 +633,7 @@
 
 		ui.openDialog(function (body, kit) {
 			// Start on the title, not in the Title field, so phones don't pop the keyboard up on open
-			const heading = kit.title('New <em>post</em>');
+			const heading = kit.title('Create New <em>Post</em>');
 			heading.tabIndex = -1;
 			heading.setAttribute('data-autofocus', '');
 			body.appendChild(heading);
@@ -781,7 +768,7 @@
 
 			const note = el('p', 'crwdHint composerReviewNote', 'All posts are reviewed before going live.');
 			const err = kit.errorBox();
-			const submit = kit.submitButton('Post');
+			const submit = kit.submitButton('Create Post');
 			form.append(note, dest, title.wrap, opener.wrap, mediaWrap, closer.wrap, tagsHead, tagsHint, actsField.wrap, tagRow, err, submit);
 			body.appendChild(form);
 
@@ -831,6 +818,9 @@
 					main.appendChild(meta);
 					if (m.status === 'big' || m.status === 'shrinking') main.appendChild(shrinkBox(m, kind.toLowerCase() + ' ' + (i + 1)));
 					if (m.status === 'converting') main.appendChild(convertBox(m, kind.toLowerCase() + ' ' + (i + 1)));
+					if (m.prepared && m.prepared.pending && !m.prepared.pending.safe) {
+						main.appendChild(el('p', 'composerShrinkText', 'Gets converted for all browsers when you post. This can take a minute.'));
+					}
 					if (m.prepared && m.prepared.convert) {
 						main.appendChild(el('p', 'composerShrinkText', 'This video gets converted for all browsers before it\'s approved.'));
 					}
@@ -1043,7 +1033,7 @@
 				taking.forEach(function (file) {
 					const m = { id: nextId++, file: file, status: 'working', prepared: null, previewUrl: null, caption: '' };
 					media.push(m);
-					track(m, problems, isTooBig(file) ? function () { return checkBig(m); } : function () { return prepare(file, convertJob(m)); });
+					track(m, problems, isTooBig(file) ? function () { return checkBig(m); } : function () { return prepare(file); });
 				});
 				renderMedia();
 				setMediaNote(problems.join(' '));
@@ -1087,20 +1077,44 @@
 				return null;
 			}
 
-			// A video being converted: prepareAnyVideo calls start() once it knows it has to
-			function convertJob(m) {
-				m.job = {
-					start: function () {
-						m.status = 'converting';
-						m.progress = 0;
-						keepFocus(function () { renderMedia(); });
-					},
-					onProgress: function (p) { m.progress = p; showShrinkProgress(m); }
-				};
-				return m.job;
+			// On Post: converts each video that needs it, one at a time (progress on its tile, and
+			// through onProgress for the Post button). One that can't be converted here uploads as it
+			// is, marked for conversion before approval. Done ones stay done if the upload is retried.
+			async function convertPending(onProgress) {
+				const todo = media.filter(function (m) { return m.prepared && m.prepared.pending; });
+				for (let i = 0; i < todo.length; i++) {
+					const m = todo[i], prep = m.prepared;
+					m.status = 'converting';
+					m.progress = 0;
+					m.job = { onProgress: function (p) { m.progress = p; showShrinkProgress(m); onProgress(i, todo.length, p); } };
+					onProgress(i, todo.length, 0);
+					renderMedia();
+					try {
+						const out = await convertVideo(prep.blob, prep.pending, m.job);
+						if (out.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error('still too big');
+						if (prep.blankThumb) {
+							// Now it plays here: swap the plain poster for a real one
+							const again = await prepareVideo(out).catch(function () { return null; });
+							if (again) {
+								prep.thumb = again.thumb;
+								prep.blankThumb = false;
+								if (m.previewUrl) URL.revokeObjectURL(m.previewUrl);
+								m.previewUrl = URL.createObjectURL(prep.thumb);
+							}
+						}
+						prep.blob = out;
+					} catch (e) {
+						console.warn('[composer] conversion failed, uploading as is for review', e);
+						prep.convert = true;
+					}
+					delete prep.pending;
+					m.status = 'ready';
+					m.job = null;
+					renderMedia();
+				}
 			}
 
-			// Under a video being converted: its progress (Remove stops it)
+			// Under a video being converted (on Post): its progress
 			function convertBox(m, name) {
 				const box = el('div', 'composerShrink');
 				const pct = Math.round((m.progress || 0) * 100);
@@ -1492,6 +1506,13 @@
 				}
 
 				try {
+					// Videos other browsers can't play are converted now (progress on the button + the tile)
+					let shownConvert = '';
+					await convertPending(function (i, n, p) {
+						const text = 'Converting video' + (n > 1 ? ' ' + (i + 1) + ' of ' + n : '') + '… ' + Math.floor(p * 100) + '%';
+						if (text !== shownConvert) { shownConvert = text; kit.setBusy(submit, true, text); }
+					});
+
 					const items = [];
 					let cover = null;
 					for (let i = 0; i < media.length; i++) {
