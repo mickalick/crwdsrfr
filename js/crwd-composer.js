@@ -162,7 +162,7 @@
 			const thumb = hasFrame
 				? await encode(video, video.videoWidth, video.videoHeight, THUMB_MAX, THUMB_QUALITY)
 				: await blankPoster(video.videoWidth, video.videoHeight); // e.g. iPhone in Low Power Mode
-			return { type: 'video', blob: file, thumb: thumb, duration: video.duration };
+			return { type: 'video', blob: file, thumb: thumb, duration: video.duration, blankThumb: !hasFrame };
 		} finally {
 			video.removeAttribute('src');
 			video.load();
@@ -786,8 +786,10 @@
 					const li = el('li', 'composerMediaItem' + (m.status === 'working' ? ' isWorking' : '') + (m.id === coverId ? ' isCover' : ''));
 					li.dataset.id = m.id;
 
-					const preview = el('div', 'composerMediaPreview');
-					if (m.previewUrl) {
+					// No real still (the device couldn't make one): just a black box
+					const blank = !!(m.prepared && m.prepared.blankThumb);
+					const preview = el('div', 'composerMediaPreview' + (blank ? ' isBlank' : ''));
+					if (m.previewUrl && !blank) {
 						const img = el('img');
 						img.src = m.previewUrl;
 						img.alt = '';
@@ -799,7 +801,13 @@
 					if (m.status === 'checking') preview.appendChild(el('span', 'composerMediaWorking', 'Checking…'));
 					if (m.status === 'ready' && m.previewing) preview.appendChild(el('span', 'composerMediaWorking', 'Loading preview…'));
 					if (m.status === 'big') preview.appendChild(el('span', 'composerMediaWorking isStill', 'Too big'));
-					if (m.prepared && m.prepared.type === 'video') preview.appendChild(el('span', 'composerMediaPlay'));
+					if (isVideo(m) && m.status !== 'working') {
+						// The whole tile picture opens the video player
+						const play = button('composerMediaPlayButton', null, 'Play shot ' + (i + 1));
+						play.dataset.action = 'play';
+						play.appendChild(el('span', 'composerMediaPlay'));
+						preview.appendChild(play);
+					}
 					if (m.id === coverId) {
 						const badge = el('span', 'composerMediaCover', 'Cover');
 						badge.setAttribute('aria-hidden', 'true'); // the checked radio already says so
@@ -819,12 +827,6 @@
 					main.appendChild(meta);
 					if (m.status === 'big' || m.status === 'shrinking') main.appendChild(shrinkBox(m, kind.toLowerCase() + ' ' + (i + 1)));
 					if (m.status === 'converting') main.appendChild(convertBox(m, kind.toLowerCase() + ' ' + (i + 1)));
-					if (m.prepared && m.prepared.needsCheck) {
-						main.appendChild(el('p', 'composerShrinkText', 'Gets checked when you post, and converted for all browsers if it needs it.'));
-					}
-					if (m.prepared && m.prepared.convert) {
-						main.appendChild(el('p', 'composerShrinkText', 'This video gets converted for all browsers before it\'s approved.'));
-					}
 
 					const caption = document.createElement('textarea');
 					caption.className = 'composerCaption';
@@ -884,7 +886,8 @@
 				const i = media.findIndex(function (m) { return m.id === id; });
 				if (i === -1) return;
 				const action = b.dataset.action;
-				if (action === 'shrink' && media[i].status === 'big') { setMediaNote(''); startShrink(media[i]); }
+				if (action === 'play') openPlayer(media[i]);
+				else if (action === 'shrink' && media[i].status === 'big') { setMediaNote(''); startShrink(media[i]); }
 				else if (action === 'cancel' && media[i].status === 'shrinking') {
 					const m = media[i];
 					if (m.job.cancel) m.job.cancel();
@@ -1132,7 +1135,7 @@
 							if (prep.blankThumb) {
 								// Now it plays here: swap the plain poster for a real one
 								const again = await prepareVideo(out).catch(function () { return null; });
-								if (again) {
+								if (again && !again.blankThumb) {
 									prep.thumb = again.thumb;
 									prep.blankThumb = false;
 									if (m.previewUrl) URL.revokeObjectURL(m.previewUrl);
@@ -1166,6 +1169,7 @@
 					keepFocus(function () { renderMedia(); });
 					return prepareVideo(prep.blob).then(function (p) {
 						if (m.removed || m.prepared !== prep || !prep.needsCheck) return; // posting already took over
+						if (p.blankThumb) return; // no still here either: it stays a black box
 						prep.thumb = p.thumb;
 						prep.blankThumb = false;
 						if (m.previewUrl) URL.revokeObjectURL(m.previewUrl);
@@ -1184,6 +1188,78 @@
 				}).catch(function (e) {
 					console.warn('[composer] video preview failed', e);
 				});
+			}
+
+			// ---------- watching an added video ----------
+			// Opens over the form (like "Discard post?"): the form underneath is inert until it closes.
+			// Escape, the ✕ or a click outside the video closes it, and focus goes back to the tile.
+
+			function isVideo(m) {
+				return m.prepared ? m.prepared.type === 'video' : /^video\//.test(m.file.type);
+			}
+
+			let player = null;
+
+			function openPlayer(m) {
+				closePlayer();
+				const modalRoot = body.closest('.crwdModal') || document.body;
+				const panel = body.closest('.crwdModalPanel');
+				const url = URL.createObjectURL((m.prepared && m.prepared.blob) || m.file);
+				const n = media.indexOf(m) + 1;
+
+				const layer = el('div', 'composerConfirmLayer composerPlayerLayer');
+				const dialog = el('div', 'composerConfirm composerPlayer');
+				dialog.setAttribute('role', 'dialog');
+				dialog.setAttribute('aria-modal', 'true');
+				dialog.setAttribute('aria-label', 'Shot ' + n + ' video');
+				const close = button('composerConfirmClose', null, 'Close video');
+				close.appendChild(el('span', 'crwdIconClose'));
+				const video = document.createElement('video');
+				video.className = 'composerPlayerVideo';
+				video.controls = true;
+				video.playsInline = true;
+				video.setAttribute('playsinline', '');
+				video.preload = 'metadata';
+				const note = el('p', 'composerPlayerNote', 'This video can\'t be played in this browser.');
+				note.hidden = true;
+				function cantPlay() { video.hidden = true; note.hidden = false; }
+				video.addEventListener('error', cantPlay);
+				video.addEventListener('loadedmetadata', function () { if (!video.videoWidth) cantPlay(); }); // sound only = the picture can't be shown here
+				video.src = url;
+				dialog.append(close, video, note);
+				layer.appendChild(dialog);
+
+				close.addEventListener('click', closePlayer);
+				layer.addEventListener('click', function (e) { if (e.target === layer) closePlayer(); });
+				// Keys stay in here: Escape closes, Tab moves between the ✕ and the video
+				layer.addEventListener('keydown', function (e) {
+					if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closePlayer(); return; }
+					if (e.key !== 'Tab') return;
+					e.stopPropagation();
+					e.preventDefault();
+					const stops = video.hidden ? [close] : [close, video];
+					const at = stops.indexOf(document.activeElement);
+					stops[(at + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+				});
+
+				if (panel) panel.inert = true;
+				modalRoot.appendChild(layer);
+				close.focus();
+				player = { layer: layer, video: video, url: url, panel: panel, id: m.id };
+			}
+
+			function closePlayer() {
+				if (!player) return;
+				const p = player;
+				player = null;
+				p.video.pause();
+				p.video.removeAttribute('src');
+				p.video.load();
+				p.layer.remove();
+				URL.revokeObjectURL(p.url);
+				if (p.panel) p.panel.inert = false;
+				const back = mediaList.querySelector('[data-id="' + p.id + '"] [data-action="play"]');
+				if (back) back.focus({ preventScroll: true });
 			}
 
 			// Under a video being converted (on Post): its progress
@@ -1505,6 +1581,7 @@
 			}
 
 			guard = function () {
+				if (player) { closePlayer(); return false; } // the video player closes first
 				if (busy) return false;               // mid-upload: stay put
 				if (posted || !hasWork()) { cleanup(); return true; }
 				showConfirm();
@@ -1540,6 +1617,7 @@
 				}
 				if (waitingToShrink()) return;
 
+				closePlayer();
 				busy = true;
 				kit.setBusy(submit, true, 'Preparing…');
 				form.classList.add('isBusy');

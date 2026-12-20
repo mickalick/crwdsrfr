@@ -749,3 +749,58 @@
 	.composerShrinkFill,
 	.composerMediaItem { transition: none; }
 }
+
+
+/* ---------- Video tiles: black box without a still, tap to play ---------- */
+
+/* The device couldn't make a still: a plain black box */
+.composerMediaPreview.isBlank {
+	background: #000;
+}
+
+/* Covers the whole tile picture; the round play mark sits in its middle */
+.composerMediaPlayButton {
+	position: absolute;
+	inset: 0;
+	padding: 0;
+	background: none;
+	border: none;
+	border-radius: 6px;
+	cursor: pointer;
+}
+
+.composerMediaPlayButton:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: -2px;
+}
+
+/* ---------- Video player (over the post form) ---------- */
+
+.composerPlayer {
+	max-width: 760px;
+	padding: 52px 16px 16px;
+}
+
+.composerPlayerVideo {
+	display: block;
+	width: 100%;
+	max-height: 75vh;
+	background: #000;
+	border-radius: 6px;
+}
+
+.composerPlayerVideo[hidden],
+.composerPlayerNote[hidden] {
+	display: none;
+}
+
+.composerConfirm.composerPlayer .composerPlayerNote {
+	margin: 0;
+	text-align: center;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.composerMediaPlayButton:hover .composerMediaPlay {
+		background: rgba(98, 203, 184, 0.85);
+	}
+}
