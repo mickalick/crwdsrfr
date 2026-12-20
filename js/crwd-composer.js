@@ -41,6 +41,8 @@
 	const SHRINK_AUDIO_ROOM = 192e3;  // bits/s kept free for the sound track
 	// Converting videos other browsers can't play (see prepareAnyVideo)
 	const SAFE_AVC_PROFILES = ['42', '4d', '58', '64']; // H.264 Baseline, Main, Extended, High: 8-bit, plays everywhere
+	const INSPECT_TIMEOUT_MS = 20000; // reading a video's details (incl. loading the tools) takes longer → treated as unreadable
+	const CONVERT_STALL_MS = 30000;   // a conversion with no progress for this long is stopped (it uploads for review)
 	const LIMITS = { title: 120, text: 4000, caption: 1000, acts: 10, actName: 80 };
 
 	const core = window.CrwdCore;
@@ -210,6 +212,17 @@
 	// WebCodecs does the actual work; without it there's nothing to shrink with
 	function canShrink() {
 		return typeof window.VideoEncoder === 'function' && typeof window.VideoDecoder === 'function';
+	}
+
+	// Rejects if `promise` hasn't settled within ms, so a stuck step can't freeze the form
+	function withTimeout(promise, ms, what) {
+		let timer;
+		return Promise.race([
+			promise,
+			new Promise(function (resolve, reject) {
+				timer = setTimeout(function () { reject(new Error(what + ' took too long')); }, ms);
+			})
+		]).finally(function () { clearTimeout(timer); });
 	}
 
 	let mediabunny = null;
@@ -449,7 +462,8 @@
 	// re-encode gets `convert: true` instead: it uploads as it is, for conversion before approval.
 	async function prepareAnyVideo(file) {
 		if (!VIDEO_TYPES[file.type]) throw new Error('isn\'t a video type we take. Use MP4, WebM or MOV.');
-		const info = await inspectVideo(file);
+		const info = await withTimeout(inspectVideo(file), INSPECT_TIMEOUT_MS, 'reading the video')
+			.catch(function (e) { console.warn('[composer]', e); return null; });
 		if (!info) return prepareVideo(file);                            // couldn't look inside: same as before
 		if (info.seconds > VIDEO_MAX_SECONDS + 0.5) {
 			throw new Error('is ' + Math.round(info.seconds) + ' seconds long. Videos can be up to ' + VIDEO_MAX_SECONDS + ' seconds.');
@@ -1049,7 +1063,7 @@
 						m.prepared = prepared;
 						m.status = 'ready';
 						m.previewUrl = URL.createObjectURL(prepared.thumb);
-					}, function (ex) {
+					}).catch(function (ex) { // (also catches a slip in the lines above, so it can't stall the queue)
 						if (m.removed) return;
 						if (ex.canceled) { m.status = 'big'; return; } // back to the "Shrink it" offer
 						const i = media.indexOf(m);
@@ -1059,6 +1073,8 @@
 						if (!open_) return;
 						keepFocus(function () { renderMedia(); });
 						setMediaNote(problems.join(' '));
+					}).catch(function (e) {
+						console.error('[composer] a shot couldn\'t be shown', e); // never leave the queue stuck
 					});
 				});
 			}
@@ -1086,11 +1102,23 @@
 					const m = todo[i], prep = m.prepared;
 					m.status = 'converting';
 					m.progress = 0;
-					m.job = { onProgress: function (p) { m.progress = p; showShrinkProgress(m); onProgress(i, todo.length, p); } };
+					let lastProgress = Date.now();
+					let watchdog = null;
+					m.job = { onProgress: function (p) { lastProgress = Date.now(); m.progress = p; showShrinkProgress(m); onProgress(i, todo.length, p); } };
 					onProgress(i, todo.length, 0);
 					renderMedia();
 					try {
-						const out = await convertVideo(prep.blob, prep.pending, m.job);
+						// Stops a conversion that stops moving (no progress for CONVERT_STALL_MS)
+						const work = convertVideo(prep.blob, prep.pending, m.job);
+						work.catch(function () {}); // (if the watchdog wins, this one's later failure is expected)
+						const stalled = new Promise(function (resolve, reject) {
+							watchdog = setInterval(function () {
+								if (Date.now() - lastProgress < CONVERT_STALL_MS) return;
+								if (m.job && m.job.cancel) m.job.cancel();
+								reject(new Error('conversion stalled'));
+							}, 2000);
+						});
+						const out = await Promise.race([work, stalled]);
 						if (out.size > VIDEO_MAX_MB * 1024 * 1024) throw new Error('still too big');
 						if (prep.blankThumb) {
 							// Now it plays here: swap the plain poster for a real one
@@ -1106,6 +1134,8 @@
 					} catch (e) {
 						console.warn('[composer] conversion failed, uploading as is for review', e);
 						prep.convert = true;
+					} finally {
+						clearInterval(watchdog);
 					}
 					delete prep.pending;
 					m.status = 'ready';
