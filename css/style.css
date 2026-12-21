@@ -1802,6 +1802,7 @@ body:not(.isHistory) #historySortMethod {
 
 	#calendarHeader {
 		flex-direction: column;
+		margin-bottom: none;
 	}
 
 	#intro {
