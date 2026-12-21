@@ -31,6 +31,7 @@
 	justify-content: center;
 	gap: 8px;
 	padding: 12px 20px;
+	margin: 0 auto;
 	background: transparent;
 	border: 1px solid #F9F976;
 	border-radius: 9px;
@@ -715,12 +716,6 @@ body.boardModalOpen {
 @media screen and (max-width: 984px) {
 	#venueSettingsBar .filter-toggle {
 		margin-right: 3%;
-	}
-}
-
-@media screen and (max-width: 932px) {
-	.venueRadarButton {
-		margin: 0 auto;
 	}
 }
 
