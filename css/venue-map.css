@@ -790,5 +790,11 @@ body.boardModalOpen {
 
 	.radarList {
 		columns: 1;
+		max-width: 100%;
+	}
+
+	#venueRadarLists {
+		flex-direction: column;
+		gap: 24px;
 	}
 }
