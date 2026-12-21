@@ -114,62 +114,67 @@
 			<section id="calendar" class="page">
 				<div class="main">
 					<!-- Show History: the last two weeks of shows, on this same page (/?history; js/events.js) -->
-					<div id="historyBar">
-						<div id="historyToggle" aria-label="Upcoming or past shows">
-							<a class="toggle-button active" id="historyToggleUpcoming" href="/" aria-current="page">Upcoming</a>
-							<a class="toggle-button" id="historyTogglePast" href="/?history">Past</a>
-						</div>
-					</div>
-					<p id="historyIntro" hidden>Past includes the last two weeks of shows.<br/>Surf a recent show? Add it to your Show History with the + button.</p>
-
-					<div id="calendarSettingsBar">
-						<button type="button" class="settings-toggle" id="calendarSettingsToggle" aria-label="Open Settings">
-							<span class="icon" id="set"></span> View
-						</button>
-
-						<div id="calendarSettings">
-							
-							<div id="calendarToggle" aria-label="View Toggle">
-								<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
-									Day
-								</button>
-								<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
-									Week
-								</button>
-								<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
-									Month
-								</button>
+					<div id="calendarControls">
+						<div id="historyBar">
+							<div id="historyToggle" aria-label="Upcoming or past shows">
+								<a class="toggle-button active" id="historyToggleUpcoming" href="/" aria-current="page">Upcoming</a>
+								<a class="toggle-button" id="historyTogglePast" href="/?history">Past</a>
 							</div>
 
-							<label class="checkbox-label" for="calendarShowGenres">
-								<input type="checkbox" id="calendarShowGenres" checked>
-								Display Genres (Beta)
-							</label>
+						</div>
 
-							<label for="calendarSortMethod" id="calendarSortLabel">Sort by:</label>
-							<select id="calendarSortMethod" name="sort-method">
-							  <option value="venue-name">Venue Name (A-Z)</option>
-							  <option value="show-title">Show Title (A-Z)</option>
-							  <option value="show-time">Show Time (Earliest First)</option>
-							  <option value="hype-count">Hype Count (Most First)</option>
-							</select>
+						<div id="calendarSettingsBar">
+							<button type="button" class="settings-toggle" id="calendarSettingsToggle" aria-label="Open Settings">
+								View <span class="icon" id="set"></span>
+							</button>
 
-							<!-- Show History has its own sort (js/events.js swaps which one shows) -->
-							<label for="historySortMethod" id="historySortLabel">Sort by:</label>
-							<select id="historySortMethod" name="history-sort-method">
-							  <option value="time-desc">Show Time (Recent First)</option>
-							  <option value="time-asc">Show Time (Oldest First)</option>
-							  <option value="hype-count">Hype Count (Most First)</option>
-							</select>
+							<div id="calendarSettings">
+								
+								<div id="calendarToggle" aria-label="View Toggle">
+									<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
+										Day
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
+										Week
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
+										Month
+									</button>
+								</div>
+
+								<label class="checkbox-label" for="calendarShowGenres">
+									<input type="checkbox" id="calendarShowGenres" checked>
+									Display Genres (Beta)
+								</label>
+
+								<label for="calendarSortMethod" id="calendarSortLabel">Sort by:</label>
+								<select id="calendarSortMethod" name="sort-method">
+								  <option value="venue-name">Venue Name (A-Z)</option>
+								  <option value="show-title">Show Title (A-Z)</option>
+								  <option value="show-time">Show Time (Earliest First)</option>
+								  <option value="hype-count">Hype Count (Most First)</option>
+								</select>
+
+								<!-- Show History has its own sort (js/events.js swaps which one shows) -->
+								<label for="historySortMethod" id="historySortLabel">Sort by:</label>
+								<select id="historySortMethod" name="history-sort-method">
+								  <option value="time-desc">Show Time (Recent First)</option>
+								  <option value="time-asc">Show Time (Oldest First)</option>
+								  <option value="hype-count">Hype Count (Most First)</option>
+								</select>
+
+							</div>
+
+
+							<button type="button" class="filter-toggle" id="calendarFilterToggle" aria-label="Show Filters">
+								Filters <span class="icon" id="fil"></span>
+							</button>
 
 						</div>
 
-
-						<button type="button" class="filter-toggle" id="calendarFilterToggle" aria-label="Show Filters">
-							Filters <span class="icon" id="fil"></span>
-						</button>
-
 					</div>
+
+					<p id="historyIntro" hidden>Past includes the last two weeks of shows.<br/>Surf a recent show? Add it to your Show History with the + button.</p>
 
 					<div id="calendarFilterPanel">
 

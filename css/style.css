@@ -354,24 +354,29 @@ footer a {
 	background-size: cover;
 }
 
+#calendarControls {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	margin-bottom: 24px;
+}
 
 #calendarSettingsBar {
 	display: flex;
 	flex-direction: row;
-	justify-content: space-between;
-	margin-bottom: 40px;
+	gap: 24px;
 	position: relative;
+	align-items: baseline;
 }
 
 #calendarSettings {
 	display: none;
 	position: absolute;
-	top: 100%;
-	margin-right: 30px;
+	top: calc(100% + 8px);
+  	right: 25%;
 	background: #F9F976;
 	border-radius: 9px;
-	width: 40%;
-	margin-top: 12px;
+	min-width: 280px;
 	padding: 20px;
 	z-index: 1000;
 }
@@ -1446,12 +1451,14 @@ span.flatpickr-weekday {
 /* ---------- Show History (same page as the calendar, at /?history) ---------- */
 
 #historyBar {
-	margin-bottom: 24px;
-	text-align: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
 }
 
 #historyToggle {
 	display: inline-flex;
+	width: fit-content;
 	border-radius: 9px;
 	border: 1px solid rgba(249, 249, 118, 0.25);
 	background: rgba(0, 0, 0, 0.25);
@@ -1490,12 +1497,11 @@ span.flatpickr-weekday {
 }
 
 #historyIntro {
-	margin: -8px 0 32px;
+	margin: 8px 0 32px;
 	font-family: "Space Mono", monospace;
 	font-size: 14px;
 	line-height: 1.5;
 	color: #ADADAD;
-	text-align: center;
 }
 
 #historyIntro[hidden] {
@@ -1825,6 +1831,21 @@ body:not(.isHistory) #historySortMethod {
 
 	#calendar {
 		margin-top: 0;
+	}
+
+	#calendarControls {
+		flex-direction: column;
+		gap: 16px;
+		align-items: center;
+	}
+
+	#calendarSettingsBar {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	#calendarSettings {
+		right: revert;
 	}
 }
 
