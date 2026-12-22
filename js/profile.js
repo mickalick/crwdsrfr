@@ -1429,15 +1429,15 @@
 	// Remove empties them and brings the button back (nothing is saved until Save). Starts open if they have one.
 	function anthemEditor(kit, row) {
 		const wrap = kit.el('div', 'crwdField profileAnthemEditor');
-		wrap.append(kit.el('span', 'crwdLabel', 'Anthem'), kit.el('span', 'crwdHint', 'Add a song for visitors to play on your profile.'));
+		wrap.append(kit.el('span', 'crwdLabel', 'Anthem'), kit.el('span', 'crwdHint', 'Add a song for visitors to play on your profile - supports links from Spotify, Youtube, SoundCloud, or Apple Music.'));
 		const add = addButton(kit, 'Add Anthem');
 
 		const fields = kit.el('div', 'profileAnthemFields');
 		const parts = (row.anthem_title || '').split(/\s+[—–-]\s+/);
-		const link = kit.field({ label: 'Anthem (Link)', name: 'anthem_url', type: 'url', value: row.anthem_url || '',
-			placeholder: 'Spotify, YouTube, SoundCloud or Apple Music URL' });
+		const link = kit.field({ label: 'Link / URL', name: 'anthem_url', type: 'url', value: row.anthem_url || '',
+			placeholder: 'Spotify, YouTube, SoundCloud or Apple Music' });
 		const titleRow = kit.el('div', 'crwdFieldRow profileAnthemRow'); // Song + Artist, equal widths
-		const song = kit.field({ label: 'Anthem Title', name: 'anthem_song', maxLength: 60, value: parts[0] || '' });
+		const song = kit.field({ label: 'Title', name: 'anthem_song', maxLength: 60, value: parts[0] || '' });
 		const artist = kit.field({ label: 'Artist', name: 'anthem_artist', maxLength: 37, value: parts.slice(1).join(' — ') });
 		titleRow.append(song.wrap, artist.wrap);
 		const remove = kit.el('button', 'crwdLinkButton profileImageRemove', 'Remove'); // same as the profile picture's
@@ -1538,7 +1538,7 @@
 	// A preset leaves the dropdown while it's in the list. Custom Prompt always stays. Up to 5 in all.
 	function promptsEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profilePrompts');
-		const label = kit.el('label', 'crwdLabel', 'More');
+		const label = kit.el('label', 'crwdLabel', 'Prompts');
 		label.htmlFor = 'profilePromptPick';
 		wrap.appendChild(label);
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Add up to ' + LIMITS.prompts + ' profile prompts to help others get to know you better. Choose from a preset, or write a custom prompt!'));
