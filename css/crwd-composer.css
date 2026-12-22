@@ -31,13 +31,18 @@
 	font-weight: 400;
 }
 
-/* Small grey Space Mono line: shrink/convert progress text */
-.composerShrinkText {
+/* Small Space Mono lines: shrink/convert progress (grey), problems with added shots (red) */
+.composerShrinkText,
+.composerMediaNote {
 	margin: 0;
 	font-family: "Space Mono", monospace;
 	font-size: 12px;
 	line-height: 1.4;
 	color: #ADADAD;
+}
+
+.composerMediaNote {
+	color: #FF6262;
 }
 
 /* Red text buttons (Cancel shrinking, Remove Opening/Closing); stay red on hover
@@ -51,6 +56,15 @@
 /* Buttons that sit at the start of their field instead of stretching across it */
 :is(.composerAddMedia, .composerAddText, .composerRemoveText) {
 	align-self: flex-start;
+}
+
+/* Keyboard focus ring. The checkbox needs the longer selector to outrank crwd-ui.css. */
+.composerMediaTool:focus-visible,
+.composerChipRemove:focus-visible,
+.composerConfirmClose:focus-visible,
+.composerForm .crwdField .composerCoverPick input:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
 }
 
 /* ---------- Post to: Board / Profile Only ---------- */
@@ -123,14 +137,6 @@
 .composerAddMedia.isDisabled {
 	opacity: 0.45;
 	pointer-events: none;
-}
-
-.composerMediaNote {
-	margin: 0;
-	font-family: "Space Mono", monospace;
-	font-size: 12px;
-	line-height: 1.4;
-	color: #FF6262;
 }
 
 .composerMediaList {
@@ -279,7 +285,7 @@
 }
 
 /* Caption box: smaller than the main fields */
-:is(.crwdModal, .crwdInline) .crwdField textarea.composerCaption {
+.composerForm .crwdField textarea.composerCaption {
 	min-height: 58px;
 	padding: 8px 10px;
 	font-size: 16px; /* 16px+ stops iOS from zooming in */
@@ -317,12 +323,6 @@
 	color: #FF6262;
 }
 
-.composerMediaTool:focus-visible,
-.composerChipRemove:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: 2px;
-}
-
 /* Drag handle: as tall as two tool buttons, six dots drawn with gradients (no icon file) */
 .composerDragHandle {
 	height: 68px;
@@ -340,13 +340,10 @@
 }
 
 /* While dragging: the picked-up tile floats above the others, which slide out of its way */
-.composerMediaList.isSorting {
+.composerMediaList.isSorting,
+.composerMediaList.isSorting .composerDragHandle {
 	-webkit-user-select: none;
 	user-select: none;
-	cursor: grabbing;
-}
-
-.composerMediaList.isSorting .composerDragHandle {
 	cursor: grabbing;
 }
 
@@ -424,40 +421,54 @@
 
 /* ---------- Cover Shot ---------- */
 
-/* The "Display cover shot again…" checkbox */
+/* The "Repeat cover shot in post" checkbox: same look as .profileCheck in profile.css
+   (copied here because the Board doesn't load profile.css) */
 .composerCoverPick {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
-	gap: 6px;
+	align-self: flex-start;
+	gap: 10px;
 	margin-top: 4px;
-	font-family: "Space Mono", monospace;
-	font-size: 12px;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 14px;
 	color: #FFF;
 	cursor: pointer;
+	-webkit-user-select: none;
 	user-select: none;
 }
 
 /* Outranks crwd-ui.css's ".crwdField input" (full-width text box styles) */
-:is(.crwdModal, .crwdInline) .crwdField .composerCoverPick input {
+.composerForm .crwdField .composerCoverPick input {
+	appearance: none;
+	position: relative;
 	flex-shrink: 0;
-	width: 18px;
-	height: 18px;
+	width: 20px;
+	height: 20px;
 	margin: 0;
 	padding: 0;
-	border: none;
-	background: none;
-	accent-color: #62CBB8;
-	cursor: pointer;
+	border: 1px solid #ADADAD;
+	border-radius: 6px;
+	background: transparent;
+	cursor: inherit; /* follows the label: pointer, or default while disabled */
+	transition: background-color 150ms ease, border-color 150ms ease;
 }
 
-.composerCoverPick input:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: 2px;
+.composerForm .crwdField .composerCoverPick input:checked {
+	background: #62CBB8;
+	border-color: #62CBB8;
 }
 
-.composerCoverPick:has(input:checked) {
-	color: #62CBB8;
-	font-weight: 700;
+/* Check mark */
+.composerCoverPick input:checked::after {
+	content: "";
+	position: absolute;
+	left: 6px;
+	top: 2px;
+	width: 4px;
+	height: 10px;
+	border: solid #101010;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
 }
 
 /* Greyed out while "No Cover Shot" is selected */
@@ -468,7 +479,9 @@
 
 /* ---------- Tags ---------- */
 
-.composerTagsHint {
+/* Hints that sit close under a headline (Tags, and the form's own title) */
+.composerTagsHint,
+.composerReviewNote {
 	margin: -8px 0 0;
 }
 
@@ -582,10 +595,6 @@
 	grid-template-columns: 1fr 1fr;
 }
 
-.composerReviewNote {
-	margin: -8px 0 0; /* sits close under the form's headline */
-}
-
 /* ---------- Overlays over the form: "Discard post?" and the video player ---------- */
 
 /* Dims the whole post form; the box sits centered on the screen above it */
@@ -639,11 +648,6 @@
 	height: 20px;
 }
 
-.composerConfirmClose:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: 2px;
-}
-
 .composerConfirmTitle {
 	margin: 0 36px 8px 0; /* clear of the ✕ */
 	font-family: "Bebas Neue", sans-serif;
@@ -692,7 +696,7 @@
 	display: none;
 }
 
-.composerConfirm.composerPlayer .composerPlayerNote {
+.composerPlayer .composerPlayerNote {
 	margin: 0;
 	text-align: center;
 }
@@ -724,6 +728,10 @@
 
 	.composerMediaPlayButton:hover .composerMediaPlay {
 		background: rgba(98, 203, 184, 0.85);
+	}
+
+	.composerForm .crwdField .composerCoverPick input:not(:checked):not(:disabled):hover {
+		border-color: #62CBB8;
 	}
 
 	.composerChipRemove:hover {

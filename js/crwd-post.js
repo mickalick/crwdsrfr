@@ -320,8 +320,29 @@
 		if (commentsView && commentsView.heading) commentsView.heading.focus({ preventScroll: true });
 	}
 
-	function pauseVideos() {
-		modal.querySelectorAll('video').forEach((v) => v.pause());
+	// Pauses every video in the post, except the one passed in (if any)
+	function pauseVideos(except) {
+		modal.querySelectorAll('video').forEach((v) => { if (v !== except) v.pause(); });
+	}
+
+	// Pauses a video once it's been scrolled (mostly) out of view. It keeps its place and
+	// doesn't restart by itself when scrolled back to.
+	const VIDEO_MIN_VISIBLE = 0.25; // less than this much of the video showing = scrolled past
+	const seenVideos = new WeakSet(); // only videos that have been in view can be "scrolled past"
+	const videoWatcher = new IntersectionObserver((entries) => {
+		entries.forEach(({ target: video, intersectionRatio }) => {
+			if (intersectionRatio >= VIDEO_MIN_VISIBLE) { seenVideos.add(video); return; }
+			// Still being watched: picture-in-picture, or the iPhone's own full-screen player
+			const watching = document.pictureInPictureElement === video
+				|| video.webkitPresentationMode === 'picture-in-picture'
+				|| video.webkitDisplayingFullscreen;
+			if (seenVideos.has(video) && !watching) video.pause();
+		});
+	}, { threshold: [0, VIDEO_MIN_VISIBLE] });
+
+	function watchVideos() {
+		videoWatcher.disconnect(); // forget the previous post's videos
+		modal.querySelectorAll('video').forEach((v) => videoWatcher.observe(v));
 	}
 
 	function setHash(hash) {
@@ -386,6 +407,7 @@
 		renderFooter(item);
 
 		els.scroller.scrollTop = 0;
+		watchVideos();
 	}
 
 	function show(newIndex) {
@@ -475,6 +497,10 @@
 		modal.addEventListener('click', (e) => {
 			if (e.target.closest('[data-postclose]')) close();
 		});
+
+		// One video at a time: starting one pauses the rest
+		// (capture phase, because "play" events don't bubble)
+		modal.addEventListener('play', (e) => pauseVideos(e.target), true);
 
 		els.moreButton.addEventListener('click', (e) => {
 			if (els.menu.hidden) openMenu(e.detail === 0); else closeMenu();
