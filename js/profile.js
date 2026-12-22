@@ -1862,7 +1862,7 @@
 
 		ui.openDialog(function (body, kit) {
 			// Start on the title, so phones don't pop the keyboard up on open
-			const heading = kit.title('Add <em>shows</em>');
+			const heading = kit.title('Add to <em>History</em>');
 			heading.tabIndex = -1;
 			heading.setAttribute('data-autofocus', '');
 			body.appendChild(heading);
@@ -1946,7 +1946,7 @@
 	// listed underneath (newest first). already: how many are saved, for the limit.
 	function historyEditor(kit, already) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
-		wrap.appendChild(kit.el('span', 'crwdHint', 'Any show you\'ve been to. It doesn\'t need to be on CRWD SRFR.'));
+		wrap.appendChild(kit.el('span', 'crwdHint', 'Add any shows you\'ve surfed to your profile -  it\'s ok if it wasn\'t on CRWD SRFR.'));
 
 		const fields = kit.el('div', 'profileHistoryFields');
 		const acts = kit.field({ label: 'Act(s)', name: 'history_acts', maxLength: LIMITS.historyActs, placeholder: 'Who played?' });
@@ -1956,7 +1956,7 @@
 		// Act(s) on its own line, then Date + Venue side by side
 		acts.wrap.classList.add('profileHistoryActsField');
 		fields.append(acts.wrap, date.wrap, venue.wrap);
-		const add = addButton(kit, 'Add to History');
+		const add = addButton(kit, 'Add Show');
 		const problem = kit.el('span', 'profileFieldProblem'); // "Add the act(s) first."
 		problem.setAttribute('role', 'alert');
 		const count = kit.el('span', 'crwdHint profileShowsCount'); // "2 new shows"

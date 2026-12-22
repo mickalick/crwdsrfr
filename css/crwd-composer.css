@@ -25,8 +25,8 @@
 	mask: url('../images/icons/newPost.svg') center / contain no-repeat;
 }
 
-/* "(optional)" after a label, or after the Tags headline */
-.composerOptional {
+/* "(required)" after the Title label */
+.composerRequired {
 	color: #ADADAD;
 	font-weight: 400;
 }
