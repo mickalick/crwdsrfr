@@ -132,7 +132,7 @@
 					<!-- Pro only: sits across the bottom edge of the hero -->
 					<div id="profileAnthem" class="profile-anthem profileAnthem" hidden></div>
 
-					<!-- Blurb + facts on the left, Posts/Hyped/About tabs on the right; stacked on small screens -->
+					<!-- Blurb + facts on the left, Posts/Hyped/History/More tabs on the right; stacked on small screens -->
 					<div class="profileLayout">
 						<aside class="profileAbout" aria-label="Profile details">
 							<p id="profileBlurb" class="profileBlurb"></p>
@@ -144,7 +144,8 @@
 							<div class="profileTabs" role="tablist" aria-label="Profile sections">
 								<button type="button" role="tab" id="profileTabPosts" class="profileTab" aria-selected="true" aria-controls="profilePanelPosts">Posts</button>
 								<button type="button" role="tab" id="profileTabHyped" class="profileTab" aria-selected="false" aria-controls="profilePanelHyped" tabindex="-1">Hyped</button>
-								<button type="button" role="tab" id="profileTabAbout" class="profileTab" aria-selected="false" aria-controls="profilePanelAbout" tabindex="-1">About</button>
+								<button type="button" role="tab" id="profileTabHistory" class="profileTab" aria-selected="false" aria-controls="profilePanelHistory" tabindex="-1">History</button>
+								<button type="button" role="tab" id="profileTabMore" class="profileTab" aria-selected="false" aria-controls="profilePanelMore" tabindex="-1">More</button>
 							</div>
 
 							<div id="profilePanelPosts" class="profilePanel" role="tabpanel" aria-labelledby="profileTabPosts">
@@ -171,9 +172,14 @@
 								<ul id="profileHyped" class="profileHyped"></ul>
 							</div>
 
-							<!-- Bio, Best/Worst/First, Top 5 Artists, custom prompts, Show History (profile.js fills it in) -->
-							<div id="profilePanelAbout" class="profilePanel" role="tabpanel" aria-labelledby="profileTabAbout" hidden>
-								<div id="profileAboutTab" class="profileAboutTab"></div>
+							<!-- Shows they've been to (profile.js fills it in) -->
+							<div id="profilePanelHistory" class="profilePanel" role="tabpanel" aria-labelledby="profileTabHistory" hidden>
+								<div id="profileHistoryTab" class="profileHistoryTab"></div>
+							</div>
+
+							<!-- Preset and custom prompts (profile.js fills it in) -->
+							<div id="profilePanelMore" class="profilePanel" role="tabpanel" aria-labelledby="profileTabMore" hidden>
+								<div id="profileMoreTab" class="profileMoreTab"></div>
 							</div>
 						</div>
 					</div>

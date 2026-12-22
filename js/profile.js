@@ -16,9 +16,20 @@
 	const ui = window.CrwdUI;
 
 	const DATA = { events: '/data/events.json', acts: '/data/acts.json', venues: '/data/venues.json' };
-	const LIMITS = { displayName: 40, status: 140, bio: 300, area: 40, linkLabel: 40, links: 3, message: 2000, reportDetails: 1000,
-		// About tab extras (the database checks the same limits)
-		bwf: 300, artist: 80, prompts: 5, prompt: 100, answer: 500, history: 500, historyActs: 200, historyVenue: 80 };
+	const LIMITS = { displayName: 40, status: 140, area: 40, linkLabel: 40, links: 3, message: 2000, reportDetails: 1000,
+		// More + History tabs (the database checks the same limits)
+		artist: 80, prompts: 5, prompt: 100, answer: 500, history: 500, historyActs: 200, historyVenue: 80 };
+
+	// Preset prompts, in the order the Edit Profile dropdown lists them. Each can be added once; the titles can't be edited.
+	// Saved in about.prompts as { type, prompt: title, answer }. Don't change a type once it's live: saved prompts use it.
+	// (The title can change: it's always read from here.) top5's answer is one artist per line; a blank line keeps that rank empty.
+	const PRESETS = [
+		{ type: 'bwf', title: 'Best, Worst, First Shows', placeholder: 'Your best show, your worst show, and your first show!' },
+		{ type: 'top5', title: 'Top 5 Artists' },
+		{ type: 'bucket', title: 'Bucket List Shows', placeholder: 'Who do you still need to see live?' },
+		{ type: 'repeat', title: 'Currently on Repeat', placeholder: 'What can\'t you stop listening to?' }
+	];
+	const CUSTOM = 'custom'; // "Custom Prompt": you write the title too, and can add as many as fit
 	const REPORT_REASONS = [
 		['spam', 'Spam or fake account'],
 		['harassment', 'Harassment or bullying'],
@@ -36,9 +47,9 @@
 		edit: $('profileEdit'), hype: $('profileHype'), hypeLabel: $('profileHypeLabel'), newPost: $('profileNewPost'),
 		more: $('profileMore'), moreButton: $('profileMoreButton'), moreMenu: $('profileMoreMenu'),
 		anthem: $('profileAnthem'), blurb: $('profileBlurb'), stats: $('profileStats'), links: $('profileLinks'),
-		tabPosts: $('profileTabPosts'), tabHyped: $('profileTabHyped'), tabAbout: $('profileTabAbout'),
-		panelPosts: $('profilePanelPosts'), panelHyped: $('profilePanelHyped'), panelAbout: $('profilePanelAbout'),
-		posts: $('profilePosts'), hyped: $('profileHyped'), aboutTab: $('profileAboutTab')
+		tabPosts: $('profileTabPosts'), tabHyped: $('profileTabHyped'), tabHistory: $('profileTabHistory'), tabMore: $('profileTabMore'),
+		panelPosts: $('profilePanelPosts'), panelHyped: $('profilePanelHyped'), panelHistory: $('profilePanelHistory'), panelMore: $('profilePanelMore'),
+		posts: $('profilePosts'), hyped: $('profileHyped'), historyTab: $('profileHistoryTab'), moreTab: $('profileMoreTab')
 	};
 
 	// Current page state
@@ -297,7 +308,8 @@
 		els.hero.classList.toggle('hasAnthem', !els.anthem.hidden);
 
 		renderAbout();
-		renderAboutTab();
+		renderHistoryTab();
+		renderMoreTab();
 		selectTab('posts');
 		loadPosts();
 	}
@@ -375,9 +387,45 @@
 	}
 
 	// ------------------------------------------------------------------
-	// About tab: Bio, Best/Worst/First, Top 5 Artists, custom prompts, Show History
-	// Everything here is optional; a section only shows when it has something in it.
+	// History tab (shows they've been to) and More tab (prompts)
 	// ------------------------------------------------------------------
+
+	function presetFor(type) {
+		return PRESETS.find(function (p) { return p.type === type; }) || null;
+	}
+
+	// A profile's prompts, in order: [{ type, prompt, answer }]. Works on public_profiles rows and your own full row.
+	// Profiles saved before the More tab kept Bio, Best/Worst/First and Top 5 Artists in their own fields: those come
+	// first, as prompts. They move over for good the next time that person saves Edit Profile.
+	function profilePrompts(row) {
+		const a = row.about && typeof row.about === 'object' ? row.about : {};
+		const out = [];
+		const has = function (type) { return out.some(function (p) { return p.type === type; }); };
+		const add = function (type, prompt, answer) {
+			const preset = presetFor(type);
+			out.push({ type: preset ? type : CUSTOM, prompt: preset ? preset.title : prompt, answer: answer });
+		};
+
+		if (row.bio) add(CUSTOM, 'Bio', row.bio);
+		if (a.bwf) add('bwf', null, String(a.bwf));
+		const top = Array.isArray(a.top_artists) ? a.top_artists.map(function (n) { return String(n || '').trim(); }) : [];
+		if (top.some(Boolean)) add('top5', null, top.join('\n'));
+
+		(Array.isArray(a.prompts) ? a.prompts : []).forEach(function (p) {
+			if (!p || !p.prompt || !p.answer) return;
+			let type = p.type;
+			if (!type) {
+				// An older custom prompt with the same title as a preset becomes that preset.
+				// (Not Top 5: free text doesn't always split into five names.)
+				const title = String(p.prompt).trim().toLowerCase();
+				const match = PRESETS.find(function (x) { return x.type !== 'top5' && x.title.toLowerCase() === title; });
+				type = match ? match.type : CUSTOM;
+			}
+			if (type !== CUSTOM && has(type)) type = CUSTOM; // each preset only once
+			add(type, String(p.prompt), String(p.answer));
+		});
+		return out;
+	}
 
 	// Show History, newest first; entries without a date go last (in the order they were added)
 	function sortHistory(list) {
@@ -395,59 +443,62 @@
 		return d.month + ' ' + parts[2] + ', ' + parts[0];
 	}
 
-	function renderAboutTab() {
+	// A titled card on the History / More tab
+	function tabBlock(box, title) {
+		const section = el('section', 'profileAboutBlock');
+		section.appendChild(el('h2', 'profileAboutHeading', title));
+		box.appendChild(section);
+		return section;
+	}
+
+	function renderHistoryTab() {
 		const v = viewed;
 		const a = v.about && typeof v.about === 'object' ? v.about : {};
-		const box = els.aboutTab;
+		const box = els.historyTab;
 		box.replaceChildren();
 
-		function block(title) {
-			const section = el('section', 'profileAboutBlock');
-			section.appendChild(el('h2', 'profileAboutHeading', title));
-			box.appendChild(section);
-			return section;
+		const shows = sortHistory((Array.isArray(a.history) ? a.history : []).filter(function (h) { return h && h.acts; }));
+		if (!shows.length) {
+			emptyMessage(box, isOwner
+				? 'You haven\'t added any shows yet. Add the shows you\'ve been to from Edit Profile.'
+				: at(v.username) + ' hasn\'t added any shows yet.');
+			return;
 		}
+		const ul = el('ul', 'profileHistory');
+		shows.forEach(function (h) {
+			const li = el('li', 'profileHistoryItem');
+			li.appendChild(el('span', 'profileHistoryActs', h.acts));
+			const meta = [historyDate(h.date), h.venue].filter(Boolean).join(' · ');
+			if (meta) li.appendChild(el('span', 'profileHistoryMeta', meta));
+			ul.appendChild(li);
+		});
+		tabBlock(box, 'Show History (' + shows.length.toLocaleString() + ')').appendChild(ul);
+	}
 
-		if (v.bio) block('Bio').appendChild(el('p', 'profileAboutText', v.bio));
+	function renderMoreTab() {
+		const box = els.moreTab;
+		box.replaceChildren();
 
-		if (a.bwf) block('Best, Worst, First').appendChild(el('p', 'profileAboutText', a.bwf));
-
-		// Ranks keep their numbers even when one is left blank
-		const top = (Array.isArray(a.top_artists) ? a.top_artists : []).map(function (name, i) {
-			return { rank: i + 1, name: String(name || '').trim() };
-		}).filter(function (x) { return x.name; });
-		if (top.length) {
+		profilePrompts(viewed).forEach(function (p) {
+			const section = tabBlock(box, p.prompt);
+			if (p.type !== 'top5') { section.appendChild(el('p', 'profileAboutText', p.answer)); return; }
+			// Ranks keep their numbers even when one is left blank
 			const ol = el('ol', 'profileTopArtists');
-			top.forEach(function (x) {
+			p.answer.split('\n').slice(0, 5).forEach(function (line, i) {
+				const name = line.trim();
+				if (!name) return;
 				const li = el('li');
-				li.value = x.rank;
-				li.append(el('span', 'profileTopRank', String(x.rank)), el('span', null, x.name));
+				li.value = i + 1;
+				li.append(el('span', 'profileTopRank', String(i + 1)), el('span', null, name));
 				ol.appendChild(li);
 			});
-			block('Top 5 Artists').appendChild(ol);
-		}
-
-		(Array.isArray(a.prompts) ? a.prompts : []).forEach(function (p) {
-			if (p && p.prompt && p.answer) block(p.prompt).appendChild(el('p', 'profileAboutText', p.answer));
+			section.appendChild(ol);
 		});
-
-		const shows = sortHistory((Array.isArray(a.history) ? a.history : []).filter(function (h) { return h && h.acts; }));
-		if (shows.length) {
-			const ul = el('ul', 'profileHistory');
-			shows.forEach(function (h) {
-				const li = el('li', 'profileHistoryItem');
-				li.appendChild(el('span', 'profileHistoryActs', h.acts));
-				const meta = [historyDate(h.date), h.venue].filter(Boolean).join(' · ');
-				if (meta) li.appendChild(el('span', 'profileHistoryMeta', meta));
-				ul.appendChild(li);
-			});
-			block('Show History (' + shows.length.toLocaleString() + ')').appendChild(ul);
-		}
 
 		if (!box.children.length) {
 			emptyMessage(box, isOwner
-				? 'You haven\'t added anything yet. Add a short bio, your best/worst/first shows, top 5 artists, and more.'
-				: at(v.username) + ' hasn\'t added anything here yet.');
+				? 'You haven\'t added any prompts yet. Add your top 5 artists, bucket list shows, and more from Edit Profile.'
+				: at(viewed.username) + ' hasn\'t added anything here yet.');
 		}
 	}
 
@@ -455,10 +506,12 @@
 	// Tabs + filters
 	// ------------------------------------------------------------------
 
-	const TABS = ['posts', 'hyped', 'about'];
-	function tabParts(name) {
-		return name === 'posts' ? [els.tabPosts, els.panelPosts] : name === 'hyped' ? [els.tabHyped, els.panelHyped] : [els.tabAbout, els.panelAbout];
-	}
+	const TABS = ['posts', 'hyped', 'history', 'more'];
+	const TAB_PARTS = {
+		posts: [els.tabPosts, els.panelPosts], hyped: [els.tabHyped, els.panelHyped],
+		history: [els.tabHistory, els.panelHistory], more: [els.tabMore, els.panelMore]
+	};
+	function tabParts(name) { return TAB_PARTS[name]; }
 
 	function selectTab(name) {
 		TABS.forEach(function (t) {
@@ -1394,41 +1447,139 @@
 		return { wrap: wrap, rows: rows };
 	}
 
-	// Custom prompts: "Add Prompt" adds a Prompt + Answer pair below it; pairs can be moved or removed
+	// Edit Profile section: the heading is a button that shows/hides the fields under it (like the Lineup page's).
+	// Every section starts open. Adds the heading + body to the form and returns the body to put fields in.
+	function formSection(kit, form, key, title) {
+		const heading = kit.el('h3', 'crwdSection profileSection');
+		const toggle = kit.el('button', 'profileSectionToggle');
+		toggle.type = 'button';
+		toggle.setAttribute('aria-expanded', 'true');
+		toggle.setAttribute('aria-controls', 'profileSection-' + key);
+		const chevron = kit.el('span', 'profileSectionChevron');
+		chevron.setAttribute('aria-hidden', 'true');
+		toggle.append(kit.el('span', null, title), chevron);
+		heading.appendChild(toggle);
+		const body = kit.el('div', 'profileSectionBody');
+		body.id = 'profileSection-' + key;
+		toggle.addEventListener('click', function () {
+			const open = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			body.hidden = !open;
+		});
+		form.append(heading, body);
+		return body;
+	}
+
+	// Focus a field that needs fixing, opening its section first if it's closed
+	function focusField(field) {
+		const body = field.closest('.profileSectionBody');
+		if (body && body.hidden) body.previousElementSibling.querySelector('.profileSectionToggle').click();
+		field.focus();
+	}
+
+	// Prompts: a dropdown of what can be added + "Add Prompt"; added ones are listed below and can be moved or removed.
+	// A preset leaves the dropdown while it's in the list. Custom Prompt always stays. Up to 5 in all.
 	function promptsEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profilePrompts');
-		wrap.appendChild(kit.el('span', 'crwdLabel', 'Custom Prompts'));
-		wrap.appendChild(kit.el('span', 'crwdHint', 'Write your own question and answer it. Up to ' + LIMITS.prompts + '.'));
-		const list = kit.el('ol', 'profilePromptList');
+		const label = kit.el('label', 'crwdLabel', 'Prompts');
+		label.htmlFor = 'profilePromptPick';
+		wrap.appendChild(label);
+		wrap.appendChild(kit.el('span', 'crwdHint', 'Pick a prompt to add to your profile, or write your own. Up to ' + LIMITS.prompts + '.'));
+
+		const row = kit.el('div', 'profilePromptAdd');
+		const pick = document.createElement('select');
+		pick.id = 'profilePromptPick';
 		const add = addButton(kit, 'Add Prompt');
-		wrap.append(add, list);
+		row.append(pick, add);
+		const count = kit.el('span', 'crwdHint profilePromptCount');
+		count.setAttribute('role', 'status');
+		const list = kit.el('ol', 'profilePromptList');
+		wrap.append(row, count, list);
 
 		let nextId = 1;
-		const items = (Array.isArray(existing) ? existing : []).slice(0, LIMITS.prompts).map(function (p) {
-			return { id: nextId++, prompt: String((p && p.prompt) || ''), answer: String((p && p.answer) || '') };
-		});
+		function newItem(type, prompt, answer) {
+			const item = { id: nextId++, type: type, prompt: prompt, answer: answer };
+			if (type === 'top5') {
+				item.artists = answer.split('\n').slice(0, 5);
+				while (item.artists.length < 5) item.artists.push('');
+			}
+			return item;
+		}
+		// Not cut to the limit: someone whose older Bio, Best/Worst/First and Top 5 put them over it
+		// sees everything and chooses what to remove (Save asks them to)
+		const items = existing.map(function (p) { return newItem(p.type, p.prompt, p.answer); });
+
+		function updatePicker() {
+			const before = pick.value;
+			pick.replaceChildren();
+			PRESETS.forEach(function (p) {
+				if (!items.some(function (x) { return x.type === p.type; })) pick.appendChild(new Option(p.title, p.type));
+			});
+			pick.appendChild(new Option('Custom Prompt', CUSTOM));
+			pick.value = before;
+			if (pick.selectedIndex < 0) pick.selectedIndex = 0; // that one was just added: on to the next
+			const full = items.length >= LIMITS.prompts;
+			pick.disabled = full;
+			setDisabled(add, full);
+			const over = items.length - LIMITS.prompts;
+			count.textContent = over > 0
+				? 'You have ' + items.length + ' prompts. Remove ' + over + ' to save your profile.'
+				: items.length ? items.length + ' of ' + LIMITS.prompts + ' added' : '';
+			if (over > 0) count.dataset.state = 'bad'; else delete count.dataset.state;
+		}
+
+		function customFields(item, n) {
+			const prompt = kit.field({ label: 'Prompt', name: 'prompt', maxLength: LIMITS.prompt, value: item.prompt, placeholder: 'Go-to spots, favorite venues, etc.' });
+			prompt.input.addEventListener('input', function () { item.prompt = prompt.input.value; });
+			const answer = answerField(item, 'Answer');
+			answer.querySelector('textarea').setAttribute('aria-label', 'Answer to prompt ' + n);
+			return [prompt.wrap, answer];
+		}
+
+		function answerField(item, title, placeholder) {
+			const answer = textArea(kit, { label: title, name: 'answer', max: LIMITS.answer, value: item.answer, placeholder: placeholder });
+			answer.input.rows = 2;
+			answer.input.addEventListener('input', function () { item.answer = answer.input.value; });
+			return answer.wrap;
+		}
+
+		function topFields(item, title) {
+			const box = kit.el('div', 'crwdField profileTopFields');
+			box.appendChild(kit.el('span', 'crwdLabel', title));
+			const ol = kit.el('ol', 'profileTopInputs');
+			item.artists.forEach(function (name, i) {
+				const li = kit.el('li');
+				const input = document.createElement('input');
+				input.type = 'text';
+				input.name = 'top_artist_' + (i + 1);
+				input.maxLength = LIMITS.artist;
+				input.value = name;
+				input.setAttribute('aria-label', 'Number ' + (i + 1) + ' artist');
+				input.addEventListener('input', function () { item.artists[i] = input.value; });
+				li.append(kit.el('span', 'profileTopRank', String(i + 1)), input);
+				ol.appendChild(li);
+			});
+			box.appendChild(ol);
+			return box;
+		}
 
 		function render(focusId, focusAction) {
 			list.replaceChildren();
 			items.forEach(function (item, i) {
 				const n = i + 1;
-				const li = kit.el('li', 'profilePromptItem');
+				const preset = presetFor(item.type);
+				const li = kit.el('li', 'profilePromptItem' + (preset ? ' isPreset' : ''));
 				li.dataset.id = item.id;
 				const fields = kit.el('div', 'profilePromptFields');
-				const prompt = kit.field({ label: 'Prompt', name: 'prompt', maxLength: LIMITS.prompt, value: item.prompt, placeholder: 'Go-to spots, bucket list shows, etc.' });
-				prompt.input.dataset.action = 'prompt';
-				prompt.input.addEventListener('input', function () { item.prompt = prompt.input.value; });
-				const answer = textArea(kit, { label: 'Answer', name: 'answer', max: LIMITS.answer, value: item.answer });
-				answer.input.rows = 2;
-				answer.input.dataset.action = 'answer';
-				answer.input.setAttribute('aria-label', 'Answer to prompt ' + n);
-				answer.input.addEventListener('input', function () { item.answer = answer.input.value; });
-				fields.append(prompt.wrap, answer.wrap);
+				if (!preset) fields.append.apply(fields, customFields(item, n));
+				else if (item.type === 'top5') fields.appendChild(topFields(item, preset.title));
+				else fields.appendChild(answerField(item, preset.title, preset.placeholder));
 
+				const name = preset ? preset.title : 'prompt ' + n;
 				const tools = kit.el('div', 'composerMediaTools');
-				const up = toolButton(kit, 'up', 'Move prompt ' + n + ' up');
-				const down = toolButton(kit, 'down', 'Move prompt ' + n + ' down');
-				const remove = toolButton(kit, 'remove', 'Remove prompt ' + n);
+				const up = toolButton(kit, 'up', 'Move ' + name + ' up');
+				const down = toolButton(kit, 'down', 'Move ' + name + ' down');
+				const remove = toolButton(kit, 'remove', 'Remove ' + name);
 				up.disabled = i === 0;
 				down.disabled = i === items.length - 1;
 				tools.append(up, down, remove);
@@ -1437,12 +1588,12 @@
 				list.appendChild(li);
 			});
 			list.hidden = !items.length;
-			setDisabled(add, items.length >= LIMITS.prompts);
+			updatePicker();
 
-			// Keep the keyboard on the same item after a move/remove/add
+			// Keep the keyboard on the same item after a move/remove/add ('field' = its first text box)
 			if (focusId != null) {
 				const li = list.querySelector('[data-id="' + focusId + '"]');
-				let target = li && li.querySelector('[data-action="' + focusAction + '"]:not(:disabled)');
+				let target = li && li.querySelector(focusAction === 'field' ? 'input, textarea' : '[data-action="' + focusAction + '"]:not(:disabled)');
 				if (!target && li) target = li.querySelector('button[data-action]:not(:disabled)'); // e.g. moved to the top: ↑ is off, so ↓
 				(target || add).focus();
 			}
@@ -1464,18 +1615,45 @@
 		});
 		add.addEventListener('click', function () {
 			if (items.length >= LIMITS.prompts) return;
-			const item = { id: nextId++, prompt: '', answer: '' };
+			const item = newItem(pick.value, '', '');
 			items.push(item);
-			render(item.id, 'prompt');
+			render(item.id, 'field');
 		});
+
+		// What to save: { prompts }, or { error, field } when something needs fixing. Blank prompts are dropped.
+		function collect() {
+			const prompts = [];
+			for (const item of items) {
+				const preset = presetFor(item.type);
+				let answer = item.answer.trim();
+				if (item.type === 'top5') {
+					const names = item.artists.map(function (n) { return n.trim(); });
+					while (names.length && !names[names.length - 1]) names.pop(); // blanks in between keep their rank
+					answer = names.join('\n');
+				}
+				const title = preset ? preset.title : item.prompt.trim();
+				if (!answer && (preset || !title)) continue;
+				if (!title || !answer) {
+					return { error: 'Each custom prompt needs both a prompt and an answer.',
+						field: list.querySelector('[data-id="' + item.id + '"] ' + (title ? 'textarea' : 'input')) };
+				}
+				prompts.push({ type: item.type, prompt: title, answer: answer });
+			}
+			const over = prompts.length - LIMITS.prompts;
+			if (over > 0) {
+				return { error: 'You can have up to ' + LIMITS.prompts + ' prompts. Remove ' + over + ' to save.',
+					field: list.querySelector('button[data-action="remove"]') };
+			}
+			return { prompts: prompts };
+		}
+
 		render();
-		return { wrap: wrap, items: items };
+		return { wrap: wrap, collect: collect };
 	}
 
 	// Show History: Act(s) / Date / Venue + "Add to History"; entries list underneath, newest first
 	function historyEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
-		wrap.appendChild(kit.el('span', 'crwdLabel', 'Show History'));
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Any show you\'ve been to. It doesn\'t need to be on CRWD SRFR.'));
 
 		const fields = kit.el('div', 'profileHistoryFields');
@@ -1982,8 +2160,8 @@
 
 			const proOnly = isPro ? null : 'Available with Max.';
 
-			// --- Profile (same order as the page: pictures, name, anthem, blurb, facts, links)
-			form.appendChild(kit.el('h3', 'crwdSection', 'Profile'));
+			// --- Header (pictures, name, anthem)
+			const headerSection = formSection(kit, form, 'header', 'Header');
 			const avatar = imagePicker(kit, { label: 'Profile picture', currentUrl: core.avatarUrl(me.avatar_path), shape: 'circle' });
 			const hero = imagePicker(kit, { label: 'Header image', currentUrl: publicUrl('profile-heroes', me.hero_path), shape: 'wide',
 				disabled: !isPro, hint: proOnly });
@@ -2006,8 +2184,12 @@
 			const artist = kit.field({ label: 'Artist', name: 'anthem_artist', maxLength: 37, value: parts.slice(1).join(' — ') });
 			anthemRow.append(song.wrap, artist.wrap);
 
+			headerSection.append(pictures, colorsList, dname.wrap, anthemLink.wrap, anthemRow);
+
+			// --- About (the panel beside the tabs: blurb, area, joined, hype count, links)
+			const aboutSection = formSection(kit, form, 'about', 'About');
 			// Blurb (saved in the "status" column) — shows at the top of the panel beside the tabs
-			// A text box like Bio, so line breaks can be typed
+			// A text box, so line breaks can be typed
 			const blurb = textArea(kit, { label: 'Blurb', name: 'status', max: LIMITS.status,
 				value: me.status || '', placeholder: 'A little about yourself, a favorite quote, whatever you\'re feeling!' });
 
@@ -2022,58 +2204,30 @@
 			const showJoined = checkbox(kit, 'Share when you joined (Est. ' + monthYear(me.created_at) + ') on your profile', me.show_joined);
 			const showCount = checkbox(kit, 'Share your hype count on your profile', me.show_follower_count);
 
-			// Divider (same line as the section headings, without a title) between the anthem and the side-panel fields
-			const divider = kit.el('div', 'crwdSection profileSectionDivider');
-			divider.setAttribute('role', 'separator');
-			form.append(pictures, colorsList, dname.wrap, anthemLink.wrap, anthemRow, divider, blurb.wrap,
-				areaField.wrap, checkboxList(kit, [showArea, showJoined, showCount]), linksField.wrap);
+			aboutSection.append(blurb.wrap, areaField.wrap, checkboxList(kit, [showArea, showJoined, showCount]), linksField.wrap);
 
 			// --- Posts
-			form.appendChild(kit.el('h3', 'crwdSection', 'Posts'));
+			const postsSection = formSection(kit, form, 'posts', 'Posts');
 			const showPosts = checkbox(kit, 'Share your post history on your profile', me.show_posts);
 			const postsList = checkboxList(kit, [showPosts]);
 			postsList.appendChild(kit.el('span', 'crwdHint profileCheckHint', 'Any approved Board posts will still show up there.'));
-			form.append(postsList);
+			postsSection.append(postsList);
 
 			// --- Hypes
-			form.appendChild(kit.el('h3', 'crwdSection', 'Hypes'));
+			const hypesSection = formSection(kit, form, 'hypes', 'Hypes');
 			const showHypedShows = checkbox(kit, 'Share shows you\'ve hyped on your profile', me.show_hyped_shows);
 			const showHypedActs = checkbox(kit, 'Share acts you\'ve hyped on your profile', me.show_hyped_acts);
 			const showHypedVenues = checkbox(kit, 'Share venues you\'ve hyped on your profile', me.show_hyped_venues);
-			form.append(checkboxList(kit, [showHypedShows, showHypedActs, showHypedVenues]));
+			hypesSection.append(checkboxList(kit, [showHypedShows, showHypedActs, showHypedVenues]));
 
-			// --- About (the About tab: bio, best/worst/first, top 5, prompts, show history) — all optional
-			const aboutHead = kit.el('h3', 'crwdSection', 'About');
-			aboutHead.appendChild(kit.el('span', 'profileOptional', '(optional)'));
-			form.appendChild(aboutHead);
+			// --- History (the History tab: shows they've been to)
 			const about = me.about && typeof me.about === 'object' ? me.about : {};
-			const bio = textArea(kit, { label: 'Bio', name: 'bio', max: LIMITS.bio, value: me.bio || '',
-				placeholder: 'What do you want others to know about you?' });
-
-			const bwf = textArea(kit, { label: 'Best, Worst, First', name: 'about_bwf', max: LIMITS.bwf, value: about.bwf || '',
-				placeholder: 'Your best show, your worst show, and your first show!' });
-
-			const topWrap = kit.el('div', 'crwdField profileTopFields');
-			topWrap.appendChild(kit.el('span', 'crwdLabel', 'Top 5 Artists'));
-			const topList = kit.el('ol', 'profileTopInputs');
-			const topInputs = [];
-			for (let i = 0; i < 5; i++) {
-				const li = kit.el('li');
-				const input = document.createElement('input');
-				input.type = 'text';
-				input.name = 'top_artist_' + (i + 1);
-				input.maxLength = LIMITS.artist;
-				input.value = (Array.isArray(about.top_artists) && about.top_artists[i]) || '';
-				input.setAttribute('aria-label', 'Number ' + (i + 1) + ' artist');
-				li.append(kit.el('span', 'profileTopRank', String(i + 1)), input);
-				topList.appendChild(li);
-				topInputs.push(input);
-			}
-			topWrap.appendChild(topList);
-
-			const prompts = promptsEditor(kit, about.prompts);
 			const historyField = historyEditor(kit, about.history);
-			form.append(bio.wrap, bwf.wrap, topWrap, prompts.wrap, historyField.wrap);
+			formSection(kit, form, 'history', 'History').append(historyField.wrap);
+
+			// --- More (the More tab: preset + custom prompts)
+			const prompts = promptsEditor(kit, profilePrompts(me));
+			formSection(kit, form, 'more', 'More').append(prompts.wrap);
 
 			// Save (and any error) stay pinned to the bottom of the modal while the form scrolls
 			const err = kit.errorBox();
@@ -2090,7 +2244,7 @@
 				const patch = {
 					display_name: dname.input.value.trim() || null,
 					status: blurb.input.value.trim() || null, // "Blurb" on the site
-					bio: bio.input.value.trim() || null,
+					bio: null, // now a prompt on the More tab (profilePrompts brings an older one along)
 					area: areaField.input.value.trim() || null,
 					show_area: showArea.input.checked,
 					show_joined: showJoined.input.checked,
@@ -2100,13 +2254,12 @@
 					show_hyped_acts: showHypedActs.input.checked,
 					show_hyped_venues: showHypedVenues.input.checked
 				};
-				if (patch.bio && patch.bio.length > LIMITS.bio) { kit.showError(err, 'Your bio can be up to ' + LIMITS.bio + ' characters.'); bio.input.focus(); return; }
 
 				// Anthem + links (open to everyone)
 				const link = anthemLink.input.value.trim();
 				if (link && !anthemEmbed(link)) {
 					kit.showError(err, 'That anthem link isn\'t one we can play. Use a song link from Spotify, YouTube, SoundCloud or Apple Music.');
-					anthemLink.input.focus();
+					focusField(anthemLink.input);
 					return;
 				}
 				const s = song.input.value.trim(), a = artist.input.value.trim();
@@ -2118,34 +2271,20 @@
 					const label = r.label.value.trim();
 					let url = r.url.value.trim();
 					if (!label && !url) continue;
-					if (!label || !url) { kit.showError(err, 'Each link needs both a label and a URL.'); (label ? r.url : r.label).focus(); return; }
+					if (!label || !url) { kit.showError(err, 'Each link needs both a label and a URL.'); focusField(label ? r.url : r.label); return; }
 					if (!/^[a-z]+:\/\//i.test(url)) url = 'https://' + url; // "instagram.com/me" → https://instagram.com/me
 					let ok = false;
 					try { ok = new URL(url).protocol === 'https:'; } catch (ex) { ok = false; }
-					if (!ok) { kit.showError(err, 'Links need to be full https:// web addresses.'); r.url.focus(); return; }
+					if (!ok) { kit.showError(err, 'Links need to be full https:// web addresses.'); focusField(r.url); return; }
 					links.push({ label: label, url: url });
 				}
 				patch.links = links;
 
-				// About tab extras: only what's filled in gets saved
+				// More + History tabs: only what's filled in gets saved
 				const aboutPatch = {};
-				if (bwf.input.value.trim()) aboutPatch.bwf = bwf.input.value.trim();
-				const topArtists = topInputs.map(function (input) { return input.value.trim(); });
-				while (topArtists.length && !topArtists[topArtists.length - 1]) topArtists.pop(); // blanks in between keep their rank
-				if (topArtists.length) aboutPatch.top_artists = topArtists;
-				const promptList = [];
-				for (const item of prompts.items) {
-					const q = item.prompt.trim(), ans = item.answer.trim();
-					if (!q && !ans) continue;
-					if (!q || !ans) {
-						kit.showError(err, 'Each prompt needs both a prompt and an answer.');
-						const li = prompts.wrap.querySelector('[data-id="' + item.id + '"]');
-						if (li) li.querySelector(q ? 'textarea' : 'input').focus();
-						return;
-					}
-					promptList.push({ prompt: q, answer: ans });
-				}
-				if (promptList.length) aboutPatch.prompts = promptList;
+				const more = prompts.collect();
+				if (more.error) { kit.showError(err, more.error); focusField(more.field); return; }
+				if (more.prompts.length) aboutPatch.prompts = more.prompts;
 				historyField.commit(); // a show typed in but not added yet still counts
 				if (historyField.entries.length) aboutPatch.history = sortHistory(historyField.entries);
 				patch.about = aboutPatch;

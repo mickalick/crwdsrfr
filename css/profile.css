@@ -782,9 +782,10 @@
 }
 
 
-/* ---------------- About tab ---------------- */
+/* ---------------- History + More tabs (.profileAboutBlock = one titled card) ---------------- */
 
-.profileAboutTab {
+.profileHistoryTab,
+.profileMoreTab {
 	display: flex;
 	flex-direction: column;
 	gap: 16px;
@@ -1289,10 +1290,47 @@ button.profileImagePreview:focus-visible {
 	pointer-events: none;
 }
 
-/* "(optional)" after a label */
-.profileOptional {
-	color: #ADADAD;
-	font-weight: 400;
+/* Sections: each heading (.crwdSection) is a button that shows/hides its fields, like the Lineup page's */
+.profileSectionToggle {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 0;
+	background: none;
+	border: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-align: left;
+	cursor: pointer;
+}
+
+.profileSectionChevron {
+	width: 9px;
+	height: 9px;
+	margin-top: -4px;
+	border: solid #F9F976;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 150ms ease;
+}
+
+.profileSectionToggle[aria-expanded="true"] .profileSectionChevron {
+	margin-top: 4px;
+	transform: rotate(-135deg);
+}
+
+/* Same spacing between fields as the form itself (.crwdForm) */
+.profileSectionBody {
+	display: flex;
+	flex-direction: column;
+	gap: 20px;
+	min-width: 0;
+}
+
+.profileSectionBody[hidden] {
+	display: none;
 }
 
 /* "Add Link" / "Add Prompt" / "Add to History" */
@@ -1343,7 +1381,57 @@ button.profileImagePreview:focus-visible {
 	gap: 12px;
 }
 
-/* Custom prompts: same card + ↑ ↓ ✕ tools as the New Post form's shots */
+/* Prompts: dropdown + "Add Prompt" on one line */
+.profilePromptAdd {
+	display: flex;
+	align-items: stretch;
+	gap: 10px;
+}
+
+:is(.crwdModal, .crwdInline) .profilePromptAdd select {
+	flex: 1;
+	width: auto;
+	min-width: 0;
+}
+
+:is(.crwdModal, .crwdInline) .profilePromptAdd select:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+
+.profilePromptAdd .profileAddButton {
+	flex-shrink: 0;
+	align-self: stretch;
+}
+
+.profilePromptCount:empty {
+	display: none;
+}
+
+/* ↑ / ↓ on the prompt cards (crwd-composer.css dropped these when shots switched to a drag handle) */
+.profilePromptItem .composerArrow {
+	width: 9px;
+	height: 9px;
+	border: solid currentColor;
+	border-width: 2px 0 0 2px;
+	transition: none;
+}
+
+.profilePromptItem .composerArrow.isUp {
+	transform: translateY(2px) rotate(45deg);
+}
+
+.profilePromptItem .composerArrow.isDown {
+	transform: translateY(-2px) rotate(-135deg);
+}
+
+/* A preset's title (can't be edited) */
+.profilePromptItem.isPreset .crwdLabel {
+	font-size: 16px;
+	font-weight: 700;
+}
+
+/* Prompts: same card + ↑ ↓ ✕ tools as the New Post form's shots */
 .profilePromptList {
 	display: flex;
 	flex-direction: column;
@@ -1369,6 +1457,10 @@ button.profileImagePreview:focus-visible {
 	flex-direction: column;
 	gap: 10px;
 	min-width: 0;
+}
+
+.profilePromptList[hidden] {
+	display: none;
 }
 
 :is(.crwdModal, .crwdInline) .profilePromptFields textarea {
@@ -1596,12 +1688,6 @@ button.profileImagePreview:focus-visible {
 
 /* ---------------- Responsive ---------------- */
 
-/* Untitled divider in Edit Profile (between the anthem and the side-panel fields) */
-:is(.crwdModal, .crwdInline) .crwdSection.profileSectionDivider {
-	margin: 4px 0 -8px;
-	padding-top: 0;
-}
-
 /* Edit Profile: Save stays pinned to the bottom of the modal while the form scrolls.
    The negative margins stretch it to the panel's edges (panel padding: 36px sides, 32px bottom). */
 .profileEditFooter {
@@ -1675,11 +1761,14 @@ button.profileImagePreview:focus-visible {
 		font-size: 15px;
 	}
 
+	/* Four tabs: spread across the row, close enough to fit the narrowest phones */
 	.profileTabs {
-		gap: 24px;
+		justify-content: space-between;
+		gap: 0;
 	}
 
 	.profileTab {
+		padding: 0 4px 10px;
 		font-size: 28px;
 	}
 
@@ -1709,6 +1798,16 @@ button.profileImagePreview:focus-visible {
 
 	.profileHistoryFields {
 		grid-template-columns: 1fr;
+	}
+
+	/* Prompts: the dropdown gets its own line, Add Prompt under it */
+	.profilePromptAdd {
+		flex-direction: column;
+	}
+
+	:is(.crwdModal, .crwdInline) .profilePromptAdd select {
+		flex: none;
+		width: 100%;
 	}
 
 	/* Phone panel padding is 22px sides, 24px bottom */
