@@ -626,7 +626,7 @@
 		input.type = 'text';
 		input.id = 'composerActInput';
 		input.autocomplete = 'off';
-		input.placeholder = 'Search or type an act';
+		input.placeholder = 'Search or add an act';
 		input.setAttribute('role', 'combobox');
 		input.setAttribute('aria-autocomplete', 'list');
 		input.setAttribute('aria-expanded', 'false');
@@ -662,7 +662,7 @@
 			chips.hidden = actTags.length === 0;
 			const full = actTags.length >= LIMITS.acts;
 			input.disabled = full;
-			input.placeholder = full ? 'That\'s the most acts you can add' : 'Search or type an act';
+			input.placeholder = full ? 'That\'s the most acts you can add' : 'Search or add an act';
 			if (opts.onChange) opts.onChange();
 		}
 
@@ -798,7 +798,7 @@
 		input.name = 'venue';
 		input.autocomplete = 'off';
 		input.maxLength = LIMITS.venueName;
-		input.placeholder = 'Search or type a venue';
+		input.placeholder = 'Search or add a venue';
 		input.setAttribute('role', 'combobox');
 		input.setAttribute('aria-autocomplete', 'list');
 		input.setAttribute('aria-expanded', 'false');
