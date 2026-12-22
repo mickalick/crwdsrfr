@@ -63,10 +63,13 @@
 		return b;
 	}
 
-	// Adds a muted "(optional)" after a field's label
-	function markOptional(wrap) {
+	// Adds a muted "(required)" after a field's label
+	function markRequired(wrap) {
 		const label = wrap.querySelector('.crwdLabel');
-		label.append(' ', el('span', 'composerOptional', '(optional)'));
+		if (!label) return;
+		const tag = el('span', 'composerRequired', '(required)');
+		tag.setAttribute('aria-hidden', 'true'); // screen readers already announce the input as required
+		label.append(' ', tag);
 	}
 
 	function formatSize(bytes) {
@@ -668,6 +671,7 @@
 			const title = kit.field({ label: 'Title', name: 'title', maxLength: LIMITS.title,
 				placeholder: 'What\'s the post about?' });
 			title.input.required = true;
+			markRequired(title.wrap);
 			addCounter(title.wrap, title.input, LIMITS.title);
 
 			// --- Opening
@@ -697,7 +701,6 @@
 			mediaNote.hidden = true;
 			// Limits hint, then the Add button + its note, all above the shots, so the list grows downward from them
 			mediaWrap.append(mediaLabel, mediaHint, addLabel, mediaNote, mediaList, dragHelp, dragStatus);
-			markOptional(mediaWrap);
 
 			// --- Cover shot: its own section once there's at least one shot.
 			// Shown at the top of the post and on its thumbnail; the checkbox decides whether
@@ -716,7 +719,6 @@
 			repeat.checked = false;
 			repeatLabel.append(repeat, el('span', null, 'Repeat cover shot in post'));
 			coverWrap.append(coverLabel, coverHint, coverSelect, repeatLabel);
-			markOptional(coverWrap);
 			coverWrap.hidden = true;
 
 			coverSelect.addEventListener('change', function () {
@@ -741,9 +743,8 @@
 			// --- Closing
 			const closer = optionalText(kit, { label: 'Closing', name: 'closer', hint: 'Displays below your shots.' });
 
-			// --- Tags: acts, venue, show date
+			// --- Tags: acts, show date, venue
 			const tagsHead = el('h3', 'crwdSection', 'Tags');
-			tagsHead.appendChild(el('span', 'composerOptional', '(optional)')); // every field in Tags is optional
 			const tagsHint = el('p', 'crwdHint composerTagsHint', 'Tag any details for what this post is about.');
 			const actsField = actPicker();
 			const venueWrap = el('label', 'crwdField');
@@ -757,7 +758,7 @@
 			const date = kit.field({ label: 'Show date', name: 'show_date', type: 'date' });
 			date.input.classList.add('composerDate');
 			const tagRow = el('div', 'crwdFieldRow composerTagRow');
-			tagRow.append(venueWrap, date.wrap);
+			tagRow.append(date.wrap, venueWrap);
 
 			const note = el('p', 'crwdHint composerReviewNote', 'All posts are reviewed before going live.');
 			const err = kit.errorBox();
@@ -826,7 +827,7 @@
 					caption.className = 'composerCaption';
 					caption.rows = 2;
 					caption.maxLength = LIMITS.caption;
-					caption.placeholder = 'Caption (optional)';
+					caption.placeholder = 'Caption';
 					caption.setAttribute('aria-label', 'Caption for ' + kind.toLowerCase() + ' ' + (i + 1));
 					caption.value = m.caption;
 					caption.addEventListener('input', function () { m.caption = caption.value; });
@@ -1590,7 +1591,7 @@
 				const o = opener.input.value.trim();
 				const c = closer.input.value.trim();
 				if (!t) { kit.showError(err, 'Give your post a title.'); title.input.focus(); return; }
-				if (!media.length && !o) { kit.showError(err, 'Add an opening or at least one shot.'); opener.focus(); return; }
+				const hadMedia = media.length > 0; // only the title is required, but added shots shouldn't vanish unnoticed (below)
 
 				// A too-big video has to be shrunk (or removed) first
 				function waitingToShrink() {
@@ -1613,14 +1614,14 @@
 				await Promise.all(media.map(function (m) { return m.ready; }));
 				if (media.some(function (m) { return m.status === 'big'; })) { // turned out too big while waiting
 					busy = false; form.classList.remove('isBusy'); renderMedia();
-					kit.setBusy(submit, false, 'Post');
+					kit.setBusy(submit, false, 'Create Post');
 					waitingToShrink();
 					return;
 				}
-				if (!media.length && !o) {
+				if (hadMedia && !media.length) { // every added file turned out unusable: say so instead of posting without them
 					busy = false; form.classList.remove('isBusy'); renderMedia();
-					kit.setBusy(submit, false, 'Post');
-					kit.showError(err, 'None of those files could be used. Add an opening or a different shot.');
+					kit.setBusy(submit, false, 'Create Post');
+					kit.showError(err, 'None of those files could be used. Add a different shot, or press Create Post again to post without one.');
 					return;
 				}
 
@@ -1704,7 +1705,7 @@
 					busy = false;
 					form.classList.remove('isBusy');
 					renderMedia();
-					kit.setBusy(submit, false, 'Post');
+					kit.setBusy(submit, false, 'Create Post');
 					kit.showError(err, ex.message);
 				}
 			});
@@ -1753,20 +1754,6 @@
 		wrap.insertBefore(counter, wrap.querySelector('.crwdHint'));
 	}
 
-	function textArea(kit, opts) {
-		const wrap = el('label', 'crwdField');
-		wrap.appendChild(el('span', 'crwdLabel', opts.label));
-		const ta = document.createElement('textarea');
-		ta.name = opts.name;
-		ta.maxLength = opts.max;
-		ta.rows = opts.rows || 4;
-		if (opts.placeholder) ta.placeholder = opts.placeholder;
-		wrap.appendChild(ta);
-		if (opts.hint) wrap.appendChild(el('span', 'crwdHint', opts.hint));
-		addCounter(wrap, ta, opts.max);
-		return { wrap: wrap, input: ta };
-	}
-
 	// Opening / Closing, laid out like Shots: the label (always), then either the hint and an
 	// "Add …" button, or the text box (the hint becomes its placeholder) with "Remove …" under it.
 	// Remove clears the text and folds it back to the button.
@@ -1787,7 +1774,6 @@
 		input.addEventListener('input', count);
 		const remove = button('crwdLinkButton composerRemoveText', 'Remove ' + opts.label);
 		wrap.append(label, hint, add, input, counter, remove);
-		markOptional(wrap);
 
 		function show(on, focus) {
 			hint.hidden = on;
@@ -1807,8 +1793,7 @@
 		show(false);
 		return {
 			wrap: wrap,
-			input: input,
-			focus: function () { (input.hidden ? add : input).focus(); }
+			input: input
 		};
 	}
 
