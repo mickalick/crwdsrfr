@@ -125,7 +125,7 @@
     "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
     "weekday": 5,
     "nth": null,
-    "time": "17:30",
+    "time": "18:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -157,7 +157,7 @@
     "title": "Pianist Don Phillips (Main Lounge)",
     "weekday": 1,
     "nth": null,
-    "time": "21:00",
+    "time": "20:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -167,7 +167,7 @@
     "title": "Pianist Don Phillips (Main Lounge)",
     "weekday": 2,
     "nth": null,
-    "time": "21:00",
+    "time": "20:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -177,7 +177,7 @@
     "title": "Pianist Don Phillips (Main Lounge)",
     "weekday": 3,
     "nth": null,
-    "time": "21:00",
+    "time": "20:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -187,27 +187,7 @@
     "title": "Pianist Don Phillips (Main Lounge)",
     "weekday": 4,
     "nth": null,
-    "time": "21:00",
-    "startDate": "2026-08-10",
-    "endDate": null
-  },
-  {
-    "id": "velvet-don-phillips-thu-hh",
-    "venueId": "velvet-tango-room",
-    "title": "Pianist Don Phillips (Main Lounge)",
-    "weekday": 4,
-    "nth": null,
-    "time": "17:00",
-    "startDate": "2026-08-10",
-    "endDate": null
-  },
-  {
-    "id": "velvet-don-phillips-fri-main",
-    "venueId": "velvet-tango-room",
-    "title": "Pianist Don Phillips (Main Lounge)",
-    "weekday": 5,
-    "nth": null,
-    "time": "21:00",
+    "time": "20:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -218,16 +198,6 @@
     "weekday": 5,
     "nth": null,
     "time": "19:00",
-    "startDate": "2026-08-10",
-    "endDate": null
-  },
-  {
-    "id": "velvet-don-phillips-sat-main",
-    "venueId": "velvet-tango-room",
-    "title": "Pianist Don Phillips (Main Lounge)",
-    "weekday": 6,
-    "nth": null,
-    "time": "21:00",
     "startDate": "2026-08-10",
     "endDate": null
   },
@@ -504,7 +474,45 @@
     "time": "20:00",
     "startDate": "2026-11-08",
     "endDate": null
+  },
+
+
+
+
+
+
+
+  {
+    "id": "chagrin-tavern-open-mic",
+    "venueId": "chagrin-tavern",
+    "title": "Open Mic Night",
+    "weekday": 2,
+    "nth": null,
+    "time": "18:00",
+    "startDate": "2026-12-22",
+    "endDate": null
+  },
+  {
+    "id": "chagrin-tavern-singo",
+    "venueId": "chagrin-tavern",
+    "title": "SINGO",
+    "weekday": 3,
+    "nth": null,
+    "time": "19:00",
+    "startDate": "2026-12-23",
+    "endDate": null
+  },
+  {
+    "id": "chagrin-tavern-trivia",
+    "venueId": "chagrin-tavern",
+    "title": "TRIVIA",
+    "weekday": 4,
+    "nth": null,
+    "time": "19:00",
+    "startDate": "2026-12-24",
+    "endDate": null
   }
+
 
 
 ]

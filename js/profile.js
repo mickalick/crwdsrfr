@@ -1440,7 +1440,7 @@
 		const song = kit.field({ label: 'Title', name: 'anthem_song', maxLength: 60, value: parts[0] || '' });
 		const artist = kit.field({ label: 'Artist', name: 'anthem_artist', maxLength: 37, value: parts.slice(1).join(' — ') });
 		titleRow.append(song.wrap, artist.wrap);
-		const remove = kit.el('button', 'crwdLinkButton profileImageRemove', 'Remove'); // same as the profile picture's
+		const remove = kit.el('button', 'crwdLinkButton profileImageRemove', 'Remove Anthem'); // same as the profile picture's
 		remove.type = 'button';
 		remove.setAttribute('aria-label', 'Remove anthem');
 		fields.append(link.wrap, titleRow, remove);
@@ -1541,7 +1541,7 @@
 		const label = kit.el('label', 'crwdLabel', 'Prompts');
 		label.htmlFor = 'profilePromptPick';
 		wrap.appendChild(label);
-		wrap.appendChild(kit.el('span', 'crwdHint', 'Add up to ' + LIMITS.prompts + ' profile prompts to help others get to know you better. Choose from a preset, or write a custom prompt!'));
+		wrap.appendChild(kit.el('span', 'crwdHint', 'Add up to ' + LIMITS.prompts + ' profile prompts to help others get to know you better. Choose from a preset, or write a custom prompt.'));
 
 		const row = kit.el('div', 'profilePromptAdd');
 		const pick = document.createElement('select');
