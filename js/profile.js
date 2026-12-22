@@ -1538,6 +1538,7 @@
 	// A preset leaves the dropdown while it's in the list. Custom Prompt always stays. Up to 5 in all.
 	function promptsEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profilePrompts');
+		const label = kit.el('label', 'crwdLabel', 'More');
 		label.htmlFor = 'profilePromptPick';
 		wrap.appendChild(label);
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Add up to ' + LIMITS.prompts + ' profile prompts to help others get to know you better. Choose from a preset, or write a custom prompt!'));

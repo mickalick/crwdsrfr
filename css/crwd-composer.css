@@ -583,6 +583,24 @@
 	color: #101010;
 }
 
+/* Safari sizes date inputs its own way and ignores width: 100%; make them match the other fields.
+   (.profileDateInput is the Add Shows modal's, in profile.js) */
+.crwdModal .crwdField input:is(.composerDate, .profileDateInput) {
+	-webkit-appearance: none;
+	appearance: none;
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+	min-height: 52px; /* iPhone Safari collapses an empty date field */
+	margin: 0;
+}
+
+/* iPhone Safari centers the date; line it up with the other fields' text */
+input:is(.composerDate, .profileDateInput)::-webkit-date-and-time-value {
+	text-align: left;
+}
+
 /* Native date picker icon is dark by default; make it readable on the dark field */
 .composerDate::-webkit-calendar-picker-indicator {
 	filter: invert(1);
