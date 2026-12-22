@@ -181,6 +181,8 @@
 			const venue = el('a', null, media().resolveVenueName(item.venueId, opts.context.venueLookup || {}));
 			venue.href = '/venues/' + encodeURIComponent(item.venueId) + '/';
 			els.details.appendChild(detailRow('Venue', venue));
+		} else if (item.venueName) {
+			els.details.appendChild(detailRow('Venue', item.venueName)); // typed in: just the name, no page to link to
 		}
 
 		if (item.date) els.details.appendChild(detailRow('Date', media().formatDateDisplay(item.date)));

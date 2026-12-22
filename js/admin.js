@@ -24,7 +24,7 @@
 	const byId = (id) => document.getElementById(id);
 
 	const POST_COLUMNS = 'id, legacy_id, author_id, destination, status, post_type, title, opener, media, closer, hero, '
-		+ 'venue_id, show_date, act_ids, act_names, credit, created_at, reviewed_at';
+		+ 'venue_id, venue_name, show_date, act_ids, act_names, credit, created_at, reviewed_at';
 	const REVIEWED_LIMIT = 20;
 
 	const TABS = ['posts', 'reports'];

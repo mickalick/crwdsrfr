@@ -18,7 +18,7 @@
 	const DATA = { events: '/data/events.json', acts: '/data/acts.json', venues: '/data/venues.json' };
 	const LIMITS = { displayName: 40, status: 140, area: 40, linkLabel: 40, links: 3, message: 2000, reportDetails: 1000,
 		// More + History tabs (the database checks the same limits)
-		artist: 80, prompts: 5, prompt: 100, answer: 500, history: 500, historyActs: 200, historyVenue: 80 };
+		artist: 80, prompts: 5, prompt: 100, answer: 500, history: 500, historyActs: 200 };
 
 	// Preset prompts, in the order the Edit Profile dropdown lists them. Each can be added once; the titles can't be edited.
 	// Saved in about.prompts as { type, prompt: title, answer }. Don't change a type once it's live: saved prompts use it.
@@ -459,7 +459,7 @@
 		const list = els.historyTab;
 		const shows = sortHistory((Array.isArray(a.history) ? a.history : []).filter(function (h) { return h && h.acts; }));
 
-		els.addShows.hidden = !isOwner || !(window.CrwdComposer && window.CrwdComposer.actPicker);
+		els.addShows.hidden = !isOwner || !(window.CrwdComposer && window.CrwdComposer.venuePicker);
 		els.historyCount.textContent = shows.length ? plural(shows.length, 'show') : '';
 		els.historyBar.hidden = !isOwner && !shows.length;
 
@@ -558,7 +558,7 @@
 		// Database rules decide what's visible: everyone sees approved board posts,
 		// approved profile posts if the owner shows them, and owners see all of their own.
 		const { data, error } = await core.sb.from('posts')
-			.select('id, legacy_id, author_id, destination, post_type, title, opener, media, closer, hero, venue_id, show_date, act_ids, act_names, credit, status, created_at')
+			.select('id, legacy_id, author_id, destination, post_type, title, opener, media, closer, hero, venue_id, venue_name, show_date, act_ids, act_names, credit, status, created_at')
 			.eq('author_id', forProfile)
 			.order('created_at', { ascending: false })
 			.limit(60);
@@ -1857,11 +1857,13 @@
 
 	// "Add Shows" on the History tab
 	async function openShowsDialog() {
-		let about, actsList;
+		let about, actsList, venueLookup;
 		els.addShows.disabled = true;
-		// Without the acts list (it didn't load), any act can still be typed in
-		const loadActs = window.BoardMedia ? window.BoardMedia.fetchActsList().catch(function () { return []; }) : [];
-		try { [about, actsList] = await Promise.all([latestAbout(), loadActs]); } catch (ex) { alert(ex.message); return; } finally { els.addShows.disabled = false; }
+		// If the acts or venues list doesn't load, any name can still be typed in
+		const bm = window.BoardMedia;
+		const loadActs = bm ? bm.fetchActsList().catch(function () { return []; }) : [];
+		const loadVenues = bm ? bm.fetchVenueLookup().catch(function () { return {}; }) : {};
+		try { [about, actsList, venueLookup] = await Promise.all([latestAbout(), loadActs, loadVenues]); } catch (ex) { alert(ex.message); return; } finally { els.addShows.disabled = false; }
 
 		ui.openDialog(function (body, kit) {
 			// Start on the title, so phones don't pop the keyboard up on open
@@ -1871,7 +1873,7 @@
 			body.appendChild(heading);
 			const form = kit.el('form', 'crwdForm');
 			form.noValidate = true;
-			const editor = historyEditor(kit, savedShows(about).length, actsList);
+			const editor = historyEditor(kit, savedShows(about).length, actsList, venueLookup);
 			const err = kit.errorBox();
 			const btn = kit.submitButton('Save');
 			const footer = kit.el('div', 'profileEditFooter'); // pinned, like Edit Profile's
@@ -1947,8 +1949,8 @@
 
 	// The Add Shows form: Act(s) / Date / Venue + "Add to History". Only the shows added while it's open are
 	// listed underneath (newest first). already: how many are saved, for the limit.
-	// Act(s) is the New Post form's Acts field; the pills are saved as one line: "IDLES, Turnstile".
-	function historyEditor(kit, already, actsList) {
+	// Act(s) and Venue are the New Post form's fields; the act pills are saved as one line: "IDLES, Turnstile".
+	function historyEditor(kit, already, actsList, venueLookup) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Add any shows you\'ve surfed to your profile -  it\'s ok if it wasn\'t on CRWD SRFR.'));
 
@@ -1960,7 +1962,7 @@
 			onChange: function () { problem.textContent = ''; } });
 		const date = kit.field({ label: 'Date', name: 'history_date', type: 'date' });
 		date.input.classList.add('profileDateInput');
-		const venue = kit.field({ label: 'Venue', name: 'history_venue', maxLength: LIMITS.historyVenue, placeholder: 'Where?' });
+		const venue = window.CrwdComposer.venuePicker({ venueLookup: venueLookup });
 		// Act(s) on its own line, then Date + Venue side by side
 		acts.wrap.classList.add('profileHistoryActsField');
 		fields.append(acts.wrap, date.wrap, venue.wrap);
@@ -2007,7 +2009,7 @@
 		// or false (with a note) when it can't be added.
 		function commit() {
 			acts.commit(); // an act typed in but not made a pill yet still counts
-			const a = acts.tags.map(function (t) { return t.name; }).join(', '), v = venue.input.value.trim(), d = date.input.value;
+			const a = acts.tags.map(function (t) { return t.name; }).join(', '), v = venue.value(), d = date.input.value;
 			if (!a && !v && !d) return true;
 			if (!a) { problem.textContent = 'Add the act(s) first.'; acts.focus(); return false; }
 			if (a.length > LIMITS.historyActs) {
@@ -2016,11 +2018,12 @@
 			}
 			if (already + entries.length >= LIMITS.history) { problem.textContent = 'That\'s the most shows your history can hold.'; return false; }
 			const e = { acts: a };
-			if (v) e.venue = v;
+			if (v) e.venue = v.name; // spelled like the site's list when it's on it
 			if (d) e.date = d; // already YYYY-MM-DD
 			entries.push(e);
 			acts.clear();
-			venue.input.value = date.input.value = '';
+			venue.clear();
+			date.input.value = '';
 			problem.textContent = '';
 			render();
 			return e;

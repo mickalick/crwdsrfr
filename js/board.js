@@ -8,7 +8,7 @@
 //   discussion — text only, no media
 // and these fields (see the schema for the rules):
 //   { id, title, opener?, media: [{ src, type, caption?, thumb?, cover? }], closer?,
-//     hero? (cover photo at the top), venue_id?, show_date?, act_ids[], credit?, legacy_id? }
+//     hero? (cover photo at the top), venue_id? or venue_name? (typed in), show_date?, act_ids[], credit?, legacy_id? }
 //
 // Media `src` is either a file in the post-media storage bucket ("<user id>/…") or one
 // of the site's own Board files ("/board/…", for posts imported from board-media.json).
@@ -35,7 +35,7 @@
 	const GENRES_URL = '/data/genres.json';
 	const BATCH_SIZE = 15;
 	const FILTER_STORAGE_KEY = 'crwdsrfr_board_filters';
-	const POST_COLUMNS = 'id, legacy_id, author_id, post_type, title, opener, media, closer, hero, venue_id, show_date, act_ids, act_names, credit, created_at';
+	const POST_COLUMNS = 'id, legacy_id, author_id, post_type, title, opener, media, closer, hero, venue_id, venue_name, show_date, act_ids, act_names, credit, created_at';
 
 	const TYPE_LABELS = {
 		"music-hall": "Music Hall",
@@ -171,6 +171,7 @@
 			// "Display cover shot again with other added shots" (New Post form)
 			heroRepeat: !!(row.hero && row.hero.repeat === true),
 			venueId: row.venue_id || null,
+			venueName: row.venue_name || null, // a venue typed in that isn't on the Venues page (never both)
 			date: row.show_date || null,
 			actIds: row.act_ids || [],
 			actNames: row.act_names || [], // acts typed in that aren't on the Acts page
@@ -517,6 +518,7 @@
 				const venue = venueLookup[item.venueId];
 				return item.title.toLowerCase().includes(term)
 					|| (venue && venue.name && venue.name.toLowerCase().includes(term))
+					|| (item.venueName && item.venueName.toLowerCase().includes(term))
 					|| (item.author && item.author.username.includes(term))
 					|| (item.credit && item.credit.toLowerCase().includes(term))
 					|| item.acts.some((act) => act.name.toLowerCase().includes(term));

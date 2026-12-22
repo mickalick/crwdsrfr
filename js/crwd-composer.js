@@ -6,7 +6,8 @@
      onPosted: function (row) { … }      // after the post is saved (it starts as pending)
    });
 
-   CrwdComposer.actPicker(opts) → the Acts field on its own (the profile's Add Shows modal uses it)
+   CrwdComposer.actPicker(opts), .venuePicker(opts) → the Acts and Venue fields on their own
+   (the profile's Add Shows modal uses them)
 
    Needs: crwd-core.js, crwd-ui.js (the modal), board.js (BoardMedia: acts + venues lists).
    Styles: css/crwd-composer.css
@@ -46,7 +47,7 @@
 	const SAFE_AVC_PROFILES = ['42', '4d', '58', '64']; // H.264 Baseline, Main, Extended, High: 8-bit, plays everywhere
 	const INSPECT_TIMEOUT_MS = 20000; // reading a video's details (incl. loading the tools) takes longer → treated as unreadable
 	const CONVERT_STALL_MS = 30000;   // a conversion with no progress for this long is stopped (it uploads for review)
-	const LIMITS = { title: 120, text: 4000, caption: 1000, acts: 10, actName: 80 };
+	const LIMITS = { title: 120, text: 4000, caption: 1000, acts: 10, actName: 80, venueName: 80 };
 
 	const core = window.CrwdCore;
 	const ui = window.CrwdUI;
@@ -774,6 +775,144 @@
 	}
 
 	// ------------------------------------------------------------------
+	// Venue field: one venue, picked from the site's list or typed in. Opening it shows every venue and
+	// typing narrows them; whatever's left in the box counts, whether or not it's on the list.
+	// Shared with the Add Shows modal (profile.js).
+	//   opts: { venueLookup: BoardMedia.fetchVenueLookup()'s }
+	//   → { wrap, input, value(), clear() }   value(): null, or { id: venues.json id or null, name }
+	// ------------------------------------------------------------------
+
+	function venuePicker(opts) {
+		const lookup = opts.venueLookup || {};
+		const noThe = function (n) { return String(n).trim().replace(/\s+/g, ' ').replace(/^the\s+/i, ''); };
+		const venues = Object.keys(lookup).map(function (id) { return { id: id, name: lookup[id].name || id }; })
+			.sort(function (a, b) { return noThe(a.name).localeCompare(noThe(b.name)); });
+
+		const wrap = el('div', 'crwdField composerVenue');
+		const label = el('label', 'crwdLabel', 'Venue');
+		label.htmlFor = 'composerVenueInput';
+		const box = el('div', 'composerCombo');
+		const input = document.createElement('input');
+		input.type = 'text';
+		input.id = 'composerVenueInput';
+		input.name = 'venue';
+		input.autocomplete = 'off';
+		input.maxLength = LIMITS.venueName;
+		input.placeholder = 'Search or type a venue';
+		input.setAttribute('role', 'combobox');
+		input.setAttribute('aria-autocomplete', 'list');
+		input.setAttribute('aria-expanded', 'false');
+		input.setAttribute('aria-controls', 'composerVenueOptions');
+		const list = el('ul', 'composerComboList');
+		list.id = 'composerVenueOptions';
+		list.setAttribute('role', 'listbox');
+		list.setAttribute('aria-label', 'Venues');
+		list.hidden = true;
+		box.append(input, list);
+		wrap.append(label, box);
+
+		let matches = []; // names to put in the box
+		let active = -1;
+
+		// The listed venue this exact name belongs to, if any ("Grog Shop" = "The Grog Shop")
+		function known(name) {
+			const q = noThe(name).toLowerCase();
+			return venues.find(function (v) { return noThe(v.name).toLowerCase() === q; }) || null;
+		}
+
+		function typedText() { return input.value.trim().replace(/\s+/g, ' '); }
+
+		function value() {
+			const typed = typedText();
+			if (!typed) return null;
+			const v = known(typed);
+			return v ? { id: v.id, name: v.name } : { id: null, name: typed };
+		}
+
+		function close() {
+			list.hidden = true;
+			input.setAttribute('aria-expanded', 'false');
+			input.removeAttribute('aria-activedescendant');
+			active = -1;
+		}
+
+		function highlight(i) {
+			active = i;
+			Array.from(list.children).forEach(function (o, j) {
+				o.classList.toggle('isActive', j === i);
+				o.setAttribute('aria-selected', j === i ? 'true' : 'false');
+			});
+			if (i < 0) { input.removeAttribute('aria-activedescendant'); return; }
+			input.setAttribute('aria-activedescendant', list.children[i].id);
+			list.children[i].scrollIntoView({ block: 'nearest' });
+		}
+
+		// narrow: only the venues matching what's typed, plus "Add …" when it isn't one of them
+		function open(narrow) {
+			const typed = narrow ? typedText() : '';
+			const q = typed.toLowerCase();
+			const starts = [], contains = [];
+			venues.forEach(function (v) {
+				const name = v.name.toLowerCase();
+				if (!q || name.indexOf(q) === 0 || noThe(name).indexOf(q) === 0) starts.push(v.name);
+				else if (name.indexOf(q) !== -1) contains.push(v.name);
+			});
+			matches = starts.concat(contains);
+			const custom = q && !known(typed);
+			if (custom) matches.push(typed);
+
+			list.replaceChildren();
+			matches.forEach(function (name, i) {
+				const isNew = custom && i === matches.length - 1;
+				const o = el('li', 'composerComboOption' + (isNew ? ' isNew' : ''));
+				if (isNew) o.append('Add ', el('strong', null, '"' + name + '"'));
+				else o.textContent = name;
+				o.id = 'composerVenueOption' + i;
+				o.setAttribute('role', 'option');
+				o.setAttribute('aria-selected', 'false');
+				o.addEventListener('click', function () { pick(name); });
+				list.appendChild(o);
+			});
+			list.hidden = !matches.length;
+			input.setAttribute('aria-expanded', matches.length ? 'true' : 'false');
+			list.scrollTop = 0;
+			highlight(q && matches.length ? 0 : -1);
+			if (matches.length) list.scrollIntoView({ block: 'nearest' }); // it can open past the bottom of the modal
+		}
+
+		function pick(name) {
+			input.value = name;
+			close();
+		}
+
+		list.addEventListener('mousedown', function (e) { e.preventDefault(); }); // keeps focus in the input
+		input.addEventListener('focus', function () { open(false); });
+		input.addEventListener('click', function () { if (list.hidden) open(false); });
+		input.addEventListener('input', function () { open(true); });
+		input.addEventListener('blur', function () { setTimeout(function () { if (document.activeElement !== input) close(); }, 150); });
+		input.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter') {
+				e.preventDefault(); // never submits the form from here
+				if (list.hidden) return;
+				if (active > -1) { pick(matches[active]); e.stopImmediatePropagation(); } // just picks (Add Shows also listens for Enter)
+				else close();
+			} else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+				e.preventDefault();
+				if (list.hidden) open(false);
+				if (!matches.length) return;
+				const step = e.key === 'ArrowDown' ? 1 : -1;
+				highlight(active < 0 && step < 0 ? matches.length - 1 : (active + step + matches.length) % matches.length);
+			} else if (e.key === 'Escape' && !list.hidden) {
+				e.preventDefault();
+				e.stopPropagation(); // close the list, not the whole form
+				close();
+			}
+		});
+
+		return { wrap: wrap, input: input, value: value, clear: function () { input.value = ''; close(); } };
+	}
+
+	// ------------------------------------------------------------------
 	// The form
 	// ------------------------------------------------------------------
 
@@ -789,10 +928,6 @@
 		const [actsList, venueLookup] = BM
 			? await Promise.all([BM.fetchActsList(), BM.fetchVenueLookup()])
 			: [[], {}];
-		const sortName = function (n) { return String(n).replace(/^the\s+/i, ''); };
-		const venues = Object.keys(venueLookup).map(function (id) { return { id: id, name: venueLookup[id].name || id }; })
-			.sort(function (a, b) { return sortName(a.name).localeCompare(sortName(b.name)); });
-
 		open_ = true;
 		const media = [];        // { id, file, status: 'working'|'ready', prepared, previewUrl, caption }
 		let busy = false;
@@ -916,18 +1051,11 @@
 			const tagsHint = el('p', 'crwdHint composerTagsHint', 'Tag any details for what this post is about.');
 			const actsField = actPicker({ actsList: actsList });
 			const actTags = actsField.tags; // live list: { id, name }, id is null for acts not on the Acts page
-			const venueWrap = el('label', 'crwdField');
-			venueWrap.appendChild(el('span', 'crwdLabel', 'Venue'));
-			const venueSelect = document.createElement('select');
-			venueSelect.name = 'venue_id';
-			venueSelect.className = 'composerSelect';
-			venueSelect.appendChild(new Option('No venue', ''));
-			venues.forEach(function (v) { venueSelect.appendChild(new Option(v.name, v.id)); });
-			venueWrap.appendChild(venueSelect);
+			const venueField = venuePicker({ venueLookup: venueLookup });
 			const date = kit.field({ label: 'Show date', name: 'show_date', type: 'date' });
 			date.input.classList.add('composerDate');
 			const tagRow = el('div', 'crwdFieldRow composerTagRow');
-			tagRow.append(date.wrap, venueWrap);
+			tagRow.append(date.wrap, venueField.wrap);
 
 			const note = el('p', 'crwdHint composerReviewNote', 'All posts are reviewed before going live.');
 			const err = kit.errorBox();
@@ -1514,7 +1642,7 @@
 
 			function hasWork() {
 				return !!(title.input.value.trim() || opener.input.value.trim() || closer.input.value.trim()
-					|| media.length || actTags.length || venueSelect.value || date.input.value);
+					|| media.length || actTags.length || venueField.value() || date.input.value);
 			}
 
 			// "Discard post?" sits on its own overlay above the whole post form, centered on
@@ -1690,6 +1818,7 @@
 					}
 
 					kit.setBusy(submit, true, 'Posting…');
+					const venue = venueField.value();
 					const row = {
 						destination: destination(),
 						post_type: items.length === 0 ? 'discussion' : items.length === 1 ? 'shot' : 'gallery',
@@ -1699,11 +1828,12 @@
 						// same files as that item; nothing extra uploads. repeat: also shown among the other shots
 						hero: cover ? Object.assign(cover, { repeat: repeat.checked }) : null,
 						closer: c || null,
-						venue_id: venueSelect.value || null,
+						venue_id: venue ? venue.id : null,
 						show_date: date.input.value || null, // already YYYY-MM-DD; never goes through Date
 						act_ids: actTags.filter(function (t) { return t.id; }).map(function (t) { return t.id; }),
 						act_names: actTags.filter(function (t) { return !t.id; }).map(function (t) { return t.name; })
 					};
+					if (venue && !venue.id) row.venue_name = venue.name; // typed in, not on the site's list
 					const { data, error } = await core.sb.from('posts').insert(row).select().single();
 					if (error) throw new Error(error.message && /too_many_media/.test(error.message)
 						? 'Posts can have up to ' + MAX_MEDIA + ' shots.'
@@ -1812,5 +1942,5 @@
 		};
 	}
 
-	window.CrwdComposer = { open: open, actPicker: actPicker, MAX_MEDIA: MAX_MEDIA };
+	window.CrwdComposer = { open: open, actPicker: actPicker, venuePicker: venuePicker, MAX_MEDIA: MAX_MEDIA };
 })();
