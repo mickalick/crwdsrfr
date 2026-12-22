@@ -49,7 +49,7 @@
 		anthem: $('profileAnthem'), blurb: $('profileBlurb'), stats: $('profileStats'), links: $('profileLinks'),
 		tabPosts: $('profileTabPosts'), tabHyped: $('profileTabHyped'), tabHistory: $('profileTabHistory'), tabMore: $('profileTabMore'),
 		panelPosts: $('profilePanelPosts'), panelHyped: $('profilePanelHyped'), panelHistory: $('profilePanelHistory'), panelMore: $('profilePanelMore'),
-		posts: $('profilePosts'), hyped: $('profileHyped'), historyTab: $('profileHistoryTab'), moreTab: $('profileMoreTab')
+		posts: $('profilePosts'), hyped: $('profileHyped'), historyTab: $('profileHistoryTab'), historyBar: $('profileHistoryBar'), historyCount: $('profileHistoryCount'), addShows: $('profileAddShows'), moreTab: $('profileMoreTab')
 	};
 
 	// Current page state
@@ -443,7 +443,7 @@
 		return d.month + ' ' + parts[2] + ', ' + parts[0];
 	}
 
-	// A titled card on the History / More tab
+	// A titled card on the More tab
 	function tabBlock(box, title) {
 		const section = el('section', 'profileAboutBlock');
 		section.appendChild(el('h2', 'profileAboutHeading', title));
@@ -451,28 +451,40 @@
 		return section;
 	}
 
+	// "12 shows" + Add Shows (owner), then one tile per show, like the Hyped tab's venues.
+	// The owner's tiles have a ✕ instead of the hype button.
 	function renderHistoryTab() {
 		const v = viewed;
 		const a = v.about && typeof v.about === 'object' ? v.about : {};
-		const box = els.historyTab;
-		box.replaceChildren();
-
+		const list = els.historyTab;
 		const shows = sortHistory((Array.isArray(a.history) ? a.history : []).filter(function (h) { return h && h.acts; }));
+
+		els.addShows.hidden = !isOwner;
+		els.historyCount.textContent = shows.length ? plural(shows.length, 'show') : '';
+		els.historyBar.hidden = !isOwner && !shows.length;
+
+		// Sharing turned off in Edit Profile: the database leaves the shows out for everyone else
+		const notShared = v.history_visible === false;
 		if (!shows.length) {
-			emptyMessage(box, isOwner
-				? 'You haven\'t added any shows yet. Add the shows you\'ve been to from Edit Profile.'
+			emptyMessage(list, isOwner ? 'You haven\'t added any shows yet. Use Add Shows to list the ones you\'ve been to.'
+				: notShared ? at(v.username) + ' keeps their show history private.'
 				: at(v.username) + ' hasn\'t added any shows yet.');
-			return;
+		} else {
+			list.replaceChildren();
+			shows.forEach(function (h) { list.appendChild(historyTile(h)); });
 		}
-		const ul = el('ul', 'profileHistory');
-		shows.forEach(function (h) {
-			const li = el('li', 'profileHistoryItem');
-			li.appendChild(el('span', 'profileHistoryActs', h.acts));
-			const meta = [historyDate(h.date), h.venue].filter(Boolean).join(' · ');
-			if (meta) li.appendChild(el('span', 'profileHistoryMeta', meta));
-			ul.appendChild(li);
-		});
-		tabBlock(box, 'Show History (' + shows.length.toLocaleString() + ')').appendChild(ul);
+		if (isOwner && notShared) list.prepend(el('li', 'profileHypedPrivate', 'You are not currently sharing your show history.'));
+	}
+
+	function historyTile(h) {
+		const li = hypedRow({ title: h.acts, meta: [historyDate(h.date), h.venue].filter(Boolean).join(' · ') || null });
+		li.classList.add('isShow');
+		if (!isOwner) return li;
+		li.classList.add('hasAction');
+		const remove = removeButton('Remove ' + h.acts + (h.date ? ', ' + historyDate(h.date) : '') + ' from your history');
+		remove.addEventListener('click', function () { openRemoveShowDialog(h, li); });
+		li.appendChild(remove);
+		return li;
 	}
 
 	function renderMoreTab() {
@@ -1382,13 +1394,23 @@
 		wrap.querySelector('.crwdLabel').append(' ', kit.el('span', 'crwdProBadge', 'MAX'));
 	}
 
-	// Small ✕ / ↑ / ↓ buttons — same look as the New Post form's shot tools (crwd-composer.css)
-	function toolButton(kit, kind, ariaLabel) {
-		const b = kit.el('button', 'composerMediaTool' + (kind === 'remove' ? ' isDanger' : ''));
+	// Small ✕ button — same look as the New Post form's shot tools (crwd-composer.css)
+	function removeButton(ariaLabel) {
+		const b = el('button', 'composerMediaTool isDanger');
 		b.type = 'button';
-		b.dataset.action = kind;
+		b.dataset.action = 'remove';
 		b.setAttribute('aria-label', ariaLabel);
-		b.appendChild(kit.el('span', kind === 'remove' ? 'composerRemove' : 'composerArrow ' + (kind === 'up' ? 'isUp' : 'isDown')));
+		b.appendChild(el('span', 'composerRemove'));
+		return b;
+	}
+
+	// Drag handle — the New Post form's (crwd-composer.css)
+	function dragHandle(kit, ariaLabel) {
+		const b = kit.el('button', 'composerMediaTool composerDragHandle');
+		b.type = 'button';
+		b.dataset.action = 'drag';
+		b.setAttribute('aria-label', ariaLabel);
+		b.appendChild(kit.el('span', 'composerGrip'));
 		return b;
 	}
 
@@ -1401,6 +1423,41 @@
 	function setDisabled(button, off) {
 		button.disabled = off;
 		button.classList.toggle('isDisabled', off);
+	}
+
+	// Anthem: label + hint and an "Add Anthem" button, which swaps for the Link / Title / Artist fields.
+	// Remove empties them and brings the button back (nothing is saved until Save). Starts open if they have one.
+	function anthemEditor(kit, row) {
+		const wrap = kit.el('div', 'crwdField profileAnthemEditor');
+		wrap.append(kit.el('span', 'crwdLabel', 'Anthem'), kit.el('span', 'crwdHint', 'Add a song for visitors to play on your profile.'));
+		const add = addButton(kit, 'Add Anthem');
+
+		const fields = kit.el('div', 'profileAnthemFields');
+		const parts = (row.anthem_title || '').split(/\s+[—–-]\s+/);
+		const link = kit.field({ label: 'Anthem (Link)', name: 'anthem_url', type: 'url', value: row.anthem_url || '',
+			placeholder: 'Spotify, YouTube, SoundCloud or Apple Music URL' });
+		const titleRow = kit.el('div', 'crwdFieldRow profileAnthemRow'); // Song + Artist, equal widths
+		const song = kit.field({ label: 'Anthem Title', name: 'anthem_song', maxLength: 60, value: parts[0] || '' });
+		const artist = kit.field({ label: 'Artist', name: 'anthem_artist', maxLength: 37, value: parts.slice(1).join(' — ') });
+		titleRow.append(song.wrap, artist.wrap);
+		const remove = kit.el('button', 'crwdLinkButton profileImageRemove', 'Remove'); // same as the profile picture's
+		remove.type = 'button';
+		remove.setAttribute('aria-label', 'Remove anthem');
+		fields.append(link.wrap, titleRow, remove);
+		wrap.append(add, fields);
+
+		function show(open) {
+			fields.hidden = !open;
+			add.hidden = open;
+		}
+		add.addEventListener('click', function () { show(true); link.input.focus(); });
+		remove.addEventListener('click', function () {
+			link.input.value = song.input.value = artist.input.value = '';
+			show(false);
+			add.focus();
+		});
+		show(!!row.anthem_url);
+		return { wrap: wrap, link: link.input, song: song.input, artist: artist.input };
 	}
 
 	// Links: "Links" label + hint, an "Add Link" button, then the added rows (Link + Label + ✕). Up to 3.
@@ -1424,7 +1481,7 @@
 			const row = kit.el('div', 'profileLinkRow');
 			const url = kit.field({ label: 'Link', name: 'link_url', type: 'url', value: link.url || '', placeholder: 'https://...' });
 			const label = kit.field({ label: 'Label', name: 'link_label', maxLength: LIMITS.linkLabel, value: link.label || '', placeholder: 'Title for Link' });
-			const remove = toolButton(kit, 'remove', 'Remove link');
+			const remove = removeButton('Remove link');
 			row.append(url.wrap, label.wrap, remove);
 			const r = { url: url.input, label: label.input, urlLabel: url.wrap.querySelector('.crwdLabel'), remove: remove };
 			remove.addEventListener('click', function () {
@@ -1477,7 +1534,7 @@
 		field.focus();
 	}
 
-	// Prompts: a dropdown of what can be added + "Add Prompt"; added ones are listed below and can be moved or removed.
+	// Prompts: a dropdown of what can be added + "Add Prompt"; added ones are listed below and can be dragged into order or removed.
 	// A preset leaves the dropdown while it's in the list. Custom Prompt always stays. Up to 5 in all.
 	function promptsEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profilePrompts');
@@ -1494,7 +1551,11 @@
 		const count = kit.el('span', 'crwdHint profilePromptCount');
 		count.setAttribute('role', 'status');
 		const list = kit.el('ol', 'profilePromptList');
-		wrap.append(row, count, list);
+		const dragHelp = kit.el('span', 'composerSrOnly', 'Drag to reorder, or use the up and down arrow keys.');
+		dragHelp.id = 'profilePromptDragHelp';
+		const moved = kit.el('span', 'composerSrOnly'); // "Moved to position 2 of 4"
+		moved.setAttribute('role', 'status');
+		wrap.append(row, count, list, dragHelp, moved);
 
 		let nextId = 1;
 		function newItem(type, prompt, answer) {
@@ -1577,12 +1638,11 @@
 
 				const name = preset ? preset.title : 'prompt ' + n;
 				const tools = kit.el('div', 'composerMediaTools');
-				const up = toolButton(kit, 'up', 'Move ' + name + ' up');
-				const down = toolButton(kit, 'down', 'Move ' + name + ' down');
-				const remove = toolButton(kit, 'remove', 'Remove ' + name);
-				up.disabled = i === 0;
-				down.disabled = i === items.length - 1;
-				tools.append(up, down, remove);
+				// Drag handle (mouse + touch); arrow keys move it too. Only shown when there's something to reorder.
+				const drag = dragHandle(kit, 'Move ' + name);
+				drag.setAttribute('aria-describedby', dragHelp.id);
+				drag.hidden = items.length < 2;
+				tools.append(drag, removeButton('Remove ' + name));
 
 				li.append(fields, tools);
 				list.appendChild(li);
@@ -1593,10 +1653,130 @@
 			// Keep the keyboard on the same item after a move/remove/add ('field' = its first text box)
 			if (focusId != null) {
 				const li = list.querySelector('[data-id="' + focusId + '"]');
-				let target = li && li.querySelector(focusAction === 'field' ? 'input, textarea' : '[data-action="' + focusAction + '"]:not(:disabled)');
-				if (!target && li) target = li.querySelector('button[data-action]:not(:disabled)'); // e.g. moved to the top: ↑ is off, so ↓
+				const target = li && li.querySelector(focusAction === 'field' ? 'input, textarea' : '[data-action="' + focusAction + '"]');
 				(target || add).focus();
 			}
+		}
+
+		// ---------- reordering: drag the handle, or arrow keys on it (same as the New Post form's shots) ----------
+
+		let sorting = null; // the drag in progress
+
+		function movedTo(id) {
+			const text = 'Prompt moved to position ' + (items.findIndex(function (x) { return x.id === id; }) + 1) + ' of ' + items.length + '.';
+			moved.textContent = '';
+			setTimeout(function () { moved.textContent = text; }, 50); // re-announce the same words too
+		}
+
+		list.addEventListener('keydown', function (e) {
+			const handle = e.target.closest('.composerDragHandle');
+			if (!handle || sorting || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
+			e.preventDefault();
+			const id = Number(handle.closest('.profilePromptItem').dataset.id);
+			const i = items.findIndex(function (x) { return x.id === id; });
+			const to = e.key === 'ArrowUp' ? i - 1 : i + 1;
+			if (to < 0 || to >= items.length) return;
+			items.splice(to, 0, items.splice(i, 1)[0]);
+			render(id, 'drag');
+			movedTo(id);
+		});
+
+		list.addEventListener('pointerdown', function (e) {
+			const handle = e.target.closest('.composerDragHandle');
+			const box = list.closest('.crwdModalPanel');
+			if (!handle || !box || sorting || e.button > 0) return;
+			e.preventDefault(); // no text selection / page scroll while dragging
+			handle.focus({ preventScroll: true });
+			const li = handle.closest('.profilePromptItem');
+			sorting = { li: li, id: Number(li.dataset.id), pointerId: e.pointerId, startY: e.clientY, y: e.clientY,
+				box: box, footer: box.querySelector('.profileEditFooter'), startScroll: box.scrollTop, frame: 0 };
+			try { handle.setPointerCapture(e.pointerId); } catch (ex) { /* the pointer's already gone */ }
+			li.classList.add('isDragging');
+			list.classList.add('isSorting');
+			window.addEventListener('keydown', dragKey, true);
+			sorting.frame = requestAnimationFrame(edgeScroll);
+		});
+
+		list.addEventListener('pointermove', function (e) {
+			if (!sorting || e.pointerId !== sorting.pointerId) return;
+			sorting.y = e.clientY;
+			follow();
+		});
+		list.addEventListener('pointerup', function (e) { if (sorting && e.pointerId === sorting.pointerId) endDrag(true); });
+		list.addEventListener('pointercancel', function (e) { if (sorting && e.pointerId === sorting.pointerId) endDrag(false); });
+		list.addEventListener('lostpointercapture', function (e) { if (sorting && e.pointerId === sorting.pointerId) endDrag(true); });
+
+		// Escape puts the card back. Capture phase, so it doesn't also close Edit Profile
+		function dragKey(e) {
+			e.preventDefault();
+			e.stopImmediatePropagation();
+			if (e.key === 'Escape') endDrag(false);
+		}
+
+		// Keeps the dragged card under the pointer, and swaps it past any neighbor whose middle its edge crosses
+		// (shots compare middle to middle, but these cards are much taller: that would take a very long drag)
+		function follow() {
+			const d = sorting, li = d.li;
+			// The card's middle stays inside the list, so the window can't keep scrolling past the end
+			function offset() {
+				const mid = li.offsetTop + li.offsetHeight / 2;
+				const by = d.y - d.startY + (d.box.scrollTop - d.startScroll);
+				return Math.min(list.offsetTop + list.offsetHeight - mid, Math.max(list.offsetTop - mid, by));
+			}
+			function middle(n) { return n.offsetTop + n.offsetHeight / 2; }
+			for (let guard = 0; guard < items.length; guard++) {
+				const top = li.offsetTop + offset(), bottom = top + li.offsetHeight;
+				const next = li.nextElementSibling, prev = li.previousElementSibling;
+				let other = null;
+				if (next && bottom > middle(next)) other = next;
+				else if (prev && top < middle(prev)) other = prev;
+				if (!other) break;
+				const before = li.offsetTop, otherBefore = other.offsetTop;
+				// Always move the neighbor, never the dragged card: moving it would drop the pointer capture
+				if (other === next) list.insertBefore(next, li); else list.insertBefore(prev, li.nextSibling);
+				d.startY += li.offsetTop - before; // the card's slot moved; keep it under the pointer
+				// slide the neighbor into its new spot instead of jumping
+				other.style.transition = 'none';
+				other.style.transform = 'translateY(' + (otherBefore - other.offsetTop) + 'px)';
+				other.getBoundingClientRect();
+				other.style.transition = '';
+				other.style.transform = '';
+			}
+			li.style.transform = 'translateY(' + offset() + 'px)';
+		}
+
+		// Scrolls the modal while the pointer is held near its top, or near the pinned Save button at the bottom
+		function edgeScroll() {
+			if (!sorting) return;
+			const d = sorting;
+			const top = d.box.getBoundingClientRect().top;
+			const bottom = d.footer ? d.footer.getBoundingClientRect().top : d.box.getBoundingClientRect().bottom;
+			const zone = 56;
+			let step = 0;
+			if (d.y < top + zone) step = -Math.ceil((top + zone - d.y) / 4);
+			else if (d.y > bottom - zone) step = Math.ceil((d.y - (bottom - zone)) / 4);
+			// Up only until the first card shows (the rest of Edit Profile is above it)
+			if (step < 0 && list.getBoundingClientRect().top > top + zone) step = 0;
+			if (step) {
+				const was = d.box.scrollTop;
+				d.box.scrollTop = was + step;
+				if (d.box.scrollTop !== was) follow();
+			}
+			d.frame = requestAnimationFrame(edgeScroll);
+		}
+
+		function endDrag(keep) {
+			const d = sorting;
+			if (!d) return;
+			sorting = null;
+			cancelAnimationFrame(d.frame);
+			window.removeEventListener('keydown', dragKey, true);
+			list.classList.remove('isSorting');
+			const order = Array.from(list.children).map(function (li) { return Number(li.dataset.id); });
+			const before = items.map(function (x) { return x.id; }).join();
+			if (keep) items.sort(function (a, b) { return order.indexOf(a.id) - order.indexOf(b.id); });
+			render(d.id, 'drag'); // fresh cards in the saved order (a cancel puts them back)
+			if (keep && order.join() !== before) movedTo(d.id);
 		}
 
 		list.addEventListener('click', function (e) {
@@ -1604,9 +1784,7 @@
 			if (!b) return;
 			const id = Number(b.closest('.profilePromptItem').dataset.id);
 			const i = items.findIndex(function (x) { return x.id === id; });
-			if (b.dataset.action === 'up' && i > 0) { items.splice(i - 1, 0, items.splice(i, 1)[0]); render(id, 'up'); }
-			else if (b.dataset.action === 'down' && i < items.length - 1) { items.splice(i + 1, 0, items.splice(i, 1)[0]); render(id, 'down'); }
-			else if (b.dataset.action === 'remove') {
+			if (b.dataset.action === 'remove') {
 				items.splice(i, 1);
 				const next = items[i] || items[i - 1];
 				render(next ? next.id : null, 'remove');
@@ -1651,7 +1829,110 @@
 		return { wrap: wrap, collect: collect };
 	}
 
-	// Show History: Act(s) / Date / Venue + "Add to History"; entries list underneath, newest first
+	// Your About data as it is in the database right now, so a save here never undoes shows added
+	// somewhere else in the meantime (another tab, the calendar)
+	async function latestAbout() {
+		const { data, error } = await core.sb.from('profiles').select('about').eq('id', core.user.id).maybeSingle();
+		if (error || !data) {
+			if (error) console.error('[profile]', error);
+			throw new Error('We couldn\'t reach your profile. Please try again.');
+		}
+		return data.about && typeof data.about === 'object' ? data.about : {};
+	}
+
+	// Saves a new show list (everything else in About stays as it is) and redraws the History tab
+	async function saveHistory(about, shows) {
+		const next = Object.assign({}, about);
+		if (shows.length) next.history = sortHistory(shows); else delete next.history;
+		await core.updateProfile({ about: next });
+		viewed.about = next;
+		renderHistoryTab();
+	}
+
+	// "Add Shows" on the History tab
+	async function openShowsDialog() {
+		let about;
+		els.addShows.disabled = true;
+		try { about = await latestAbout(); } catch (ex) { alert(ex.message); return; } finally { els.addShows.disabled = false; }
+
+		ui.openDialog(function (body, kit) {
+			// Start on the title, so phones don't pop the keyboard up on open
+			const heading = kit.title('Add <em>shows</em>');
+			heading.tabIndex = -1;
+			heading.setAttribute('data-autofocus', '');
+			body.appendChild(heading);
+			const form = kit.el('form', 'crwdForm');
+			form.noValidate = true;
+			const editor = historyEditor(kit, about.history);
+			const err = kit.errorBox();
+			const btn = kit.submitButton('Save');
+			const footer = kit.el('div', 'profileEditFooter'); // pinned, like Edit Profile's
+			footer.append(err, btn);
+			form.append(editor.wrap, footer);
+			body.appendChild(form);
+
+			form.addEventListener('submit', async function (e) {
+				e.preventDefault();
+				kit.showError(err, '');
+				if (!editor.commit()) return; // a show typed in but not added yet still counts
+				kit.setBusy(btn, true, 'Saving…');
+				try {
+					await saveHistory(await latestAbout(), editor.entries);
+				} catch (ex) {
+					kit.setBusy(btn, false, 'Save');
+					kit.showError(err, ex.message);
+					return;
+				}
+				kit.close();
+			});
+		}, { size: 'wide' });
+	}
+
+	// ✕ on a show's tile
+	function openRemoveShowDialog(show, tile) {
+		ui.openDialog(function (body, kit) {
+			body.appendChild(kit.title('Remove this <em>show</em>?'));
+			const text = kit.el('p', 'crwdModalText');
+			const meta = [historyDate(show.date), show.venue].filter(Boolean).join(' · ');
+			text.append(kit.el('strong', null, show.acts), (meta ? ' (' + meta + ')' : '') + ' will be removed from your show history.');
+			body.appendChild(text);
+			const err = kit.errorBox();
+			const btn = kit.el('button', 'crwdButton isDanger', 'Remove show');
+			btn.type = 'button';
+			const cancel = kit.el('p', 'crwdModalSwitch');
+			const cancelBtn = kit.el('button', 'crwdLinkButton', 'Keep it');
+			cancelBtn.type = 'button';
+			cancelBtn.setAttribute('data-autofocus', ''); // the safe choice gets focus
+			cancelBtn.addEventListener('click', kit.close);
+			cancel.appendChild(cancelBtn);
+			body.append(err, btn, cancel);
+
+			btn.addEventListener('click', async function () {
+				kit.showError(err, '');
+				kit.setBusy(btn, true, 'Removing…');
+				const place = Array.from(els.historyTab.querySelectorAll('.isShow')).indexOf(tile);
+				try {
+					const about = await latestAbout();
+					const shows = Array.isArray(about.history) ? about.history.slice() : [];
+					const i = shows.findIndex(function (h) {
+						return ['acts', 'date', 'venue', 'event_id'].every(function (k) { return (h[k] || '') === (show[k] || ''); });
+					});
+					if (i !== -1) shows.splice(i, 1); // (-1: already removed somewhere else; just catch up)
+					await saveHistory(about, shows);
+				} catch (ex) {
+					kit.setBusy(btn, false, 'Remove show');
+					kit.showError(err, ex.message);
+					return;
+				}
+				kit.close();
+				// Keep the keyboard in place: the ✕ that moved into this spot, else the one above, else Add Shows
+				const left = els.historyTab.querySelectorAll('.isShow .composerMediaTool');
+				(left[place] || left[place - 1] || els.addShows).focus();
+			});
+		});
+	}
+
+	// The Add Shows form: Act(s) / Date / Venue + "Add to History"; entries list underneath, newest first
 	function historyEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Any show you\'ve been to. It doesn\'t need to be on CRWD SRFR.'));
@@ -1693,7 +1974,7 @@
 				text.appendChild(kit.el('span', 'profileHistoryActs', h.acts));
 				const meta = [historyDate(h.date), h.venue].filter(Boolean).join(' · ');
 				if (meta) text.appendChild(kit.el('span', 'profileHistoryMeta', meta));
-				const remove = toolButton(kit, 'remove', 'Remove ' + h.acts + (h.date ? ', ' + historyDate(h.date) : '') + ' from your history');
+				const remove = removeButton('Remove ' + h.acts + (h.date ? ', ' + historyDate(h.date) : '') + ' from your history');
 				remove.addEventListener('click', function () {
 					const at = Array.from(list.children).indexOf(li); // its place in the (sorted) list
 					entries.splice(entries.indexOf(h), 1);
@@ -1711,14 +1992,16 @@
 			count.textContent = entries.length ? plural(entries.length, 'Show') : 'No shows added yet';
 		}
 
-		// Adds what's in the fields; returns false (with a note) when Act(s) is empty
+		// Adds what's in the fields. Returns the new entry, true when the fields are empty (nothing to add),
+		// or false (with a note) when it can't be added.
 		function commit() {
-			const a = acts.input.value.trim();
-			if (!a) return false;
+			const a = acts.input.value.trim(), v = venue.input.value.trim(), d = date.input.value;
+			if (!a && !v && !d) return true;
+			if (!a) { problem.textContent = 'Add the act(s) first.'; acts.input.focus(); return false; }
 			if (entries.length >= LIMITS.history) { problem.textContent = 'That\'s the most shows your history can hold.'; return false; }
 			const e = { acts: a };
-			if (venue.input.value.trim()) e.venue = venue.input.value.trim();
-			if (date.input.value) e.date = date.input.value; // already YYYY-MM-DD
+			if (v) e.venue = v;
+			if (d) e.date = d; // already YYYY-MM-DD
 			entries.push(e);
 			acts.input.value = venue.input.value = date.input.value = '';
 			problem.textContent = '';
@@ -2160,13 +2443,13 @@
 
 			const proOnly = isPro ? null : 'Available with Max.';
 
-			// --- Header (pictures, name, anthem)
-			const headerSection = formSection(kit, form, 'header', 'Header');
+			// --- Cover (pictures, name, anthem)
+			const coverSection = formSection(kit, form, 'cover', 'Cover');
 			const avatar = imagePicker(kit, { label: 'Profile picture', currentUrl: core.avatarUrl(me.avatar_path), shape: 'circle' });
-			const hero = imagePicker(kit, { label: 'Header image', currentUrl: publicUrl('profile-heroes', me.hero_path), shape: 'wide',
+			const hero = imagePicker(kit, { label: 'Background Image', currentUrl: publicUrl('profile-heroes', me.hero_path), shape: 'wide',
 				disabled: !isPro, hint: proOnly });
 			markPro(kit, hero.wrap);
-			// Profile picture + header image side by side
+			// Profile picture + background image side by side
 			const pictures = kit.el('div', 'profileImagePickers');
 			pictures.append(avatar.wrap, hero.wrap);
 			// Placeholder for a future Max setting (not saved yet)
@@ -2176,15 +2459,8 @@
 			const dname = kit.field({ label: 'Display Name', name: 'display_name', maxLength: LIMITS.displayName,
 				value: me.display_name || '', placeholder: 'Optional', hint: 'For your profile only - everywhere else uses @' + me.username + '.' });
 
-			const parts = (me.anthem_title || '').split(/\s+[—–-]\s+/);
-			const anthemLink = kit.field({ label: 'Anthem (Link)', name: 'anthem_url', type: 'url', value: me.anthem_url || '',
-				placeholder: 'Spotify, YouTube, SoundCloud or Apple Music URL' });
-			const anthemRow = kit.el('div', 'crwdFieldRow profileAnthemRow'); // Song + Artist, equal widths
-			const song = kit.field({ label: 'Anthem Title', name: 'anthem_song', maxLength: 60, value: parts[0] || '' });
-			const artist = kit.field({ label: 'Artist', name: 'anthem_artist', maxLength: 37, value: parts.slice(1).join(' — ') });
-			anthemRow.append(song.wrap, artist.wrap);
-
-			headerSection.append(pictures, colorsList, dname.wrap, anthemLink.wrap, anthemRow);
+			const anthem = anthemEditor(kit, me);
+			coverSection.append(pictures, colorsList, dname.wrap, anthem.wrap);
 
 			// --- About (the panel beside the tabs: blurb, area, joined, hype count, links)
 			const aboutSection = formSection(kit, form, 'about', 'About');
@@ -2220,10 +2496,11 @@
 			const showHypedVenues = checkbox(kit, 'Share venues you\'ve hyped on your profile', me.show_hyped_venues);
 			hypesSection.append(checkboxList(kit, [showHypedShows, showHypedActs, showHypedVenues]));
 
-			// --- History (the History tab: shows they've been to)
-			const about = me.about && typeof me.about === 'object' ? me.about : {};
-			const historyField = historyEditor(kit, about.history);
-			formSection(kit, form, 'history', 'History').append(historyField.wrap);
+			// --- History: only whether to share it (shows are added and removed on the History tab)
+			// history_visible comes from public_profiles; without it (database not updated yet) the section is left out
+			const showHistory = 'history_visible' in viewed
+				? checkbox(kit, 'Share your show history on your profile', viewed.history_visible) : null;
+			if (showHistory) formSection(kit, form, 'history', 'History').append(checkboxList(kit, [showHistory]));
 
 			// --- More (the More tab: preset + custom prompts)
 			const prompts = promptsEditor(kit, profilePrompts(me));
@@ -2254,15 +2531,16 @@
 					show_hyped_acts: showHypedActs.input.checked,
 					show_hyped_venues: showHypedVenues.input.checked
 				};
+				if (showHistory) patch.show_history = showHistory.input.checked;
 
 				// Anthem + links (open to everyone)
-				const link = anthemLink.input.value.trim();
+				const link = anthem.link.value.trim();
 				if (link && !anthemEmbed(link)) {
 					kit.showError(err, 'That anthem link isn\'t one we can play. Use a song link from Spotify, YouTube, SoundCloud or Apple Music.');
-					focusField(anthemLink.input);
+					focusField(anthem.link);
 					return;
 				}
-				const s = song.input.value.trim(), a = artist.input.value.trim();
+				const s = anthem.song.value.trim(), a = anthem.artist.value.trim();
 				patch.anthem_url = link || null;
 				patch.anthem_title = link ? ([s, a].filter(Boolean).join(' — ') || null) : null;
 
@@ -2280,18 +2558,18 @@
 				}
 				patch.links = links;
 
-				// More + History tabs: only what's filled in gets saved
+				// More tab: only what's filled in gets saved
 				const aboutPatch = {};
 				const more = prompts.collect();
 				if (more.error) { kit.showError(err, more.error); focusField(more.field); return; }
 				if (more.prompts.length) aboutPatch.prompts = more.prompts;
-				historyField.commit(); // a show typed in but not added yet still counts
-				if (historyField.entries.length) aboutPatch.history = sortHistory(historyField.entries);
 				patch.about = aboutPatch;
 
 				kit.setBusy(btn, true, 'Saving…');
 				const oldAvatar = me.avatar_path, oldHero = me.hero_path;
 				try {
+					const history = (await latestAbout()).history; // edited on the History tab: keep it as it is
+					if (history) aboutPatch.history = history;
 					if (avatar.state.file) {
 						patch.avatar_path = await uploadImage('avatars', 'avatar', await resizeImage(avatar.state.file, { square: true, max: 512 }));
 					} else if (avatar.state.removed) {
@@ -2336,6 +2614,7 @@
 			}
 		});
 	});
+	els.addShows.addEventListener('click', openShowsDialog);
 	els.hype.addEventListener('click', toggleHype);
 
 	els.moreButton.addEventListener('click', function (e) {

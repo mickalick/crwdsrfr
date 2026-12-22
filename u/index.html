@@ -174,7 +174,13 @@
 
 							<!-- Shows they've been to (profile.js fills it in) -->
 							<div id="profilePanelHistory" class="profilePanel" role="tabpanel" aria-labelledby="profileTabHistory" hidden>
-								<div id="profileHistoryTab" class="profileHistoryTab"></div>
+								<div id="profileHistoryBar" class="profilePostsBar">
+									<span id="profileHistoryCount" class="profileHistoryCount"></span>
+									<button type="button" id="profileAddShows" class="profileButton profileNewPost" hidden>
+										<span class="icon iconAddShow" aria-hidden="true"></span><span>Add Shows</span>
+									</button>
+								</div>
+								<ul id="profileHistoryTab" class="profileHyped"></ul>
 							</div>
 
 							<!-- Preset and custom prompts (profile.js fills it in) -->

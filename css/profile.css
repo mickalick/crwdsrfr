@@ -782,9 +782,8 @@
 }
 
 
-/* ---------------- History + More tabs (.profileAboutBlock = one titled card) ---------------- */
+/* ---------------- More tab (.profileAboutBlock = one titled card) ---------------- */
 
-.profileHistoryTab,
 .profileMoreTab {
 	display: flex;
 	flex-direction: column;
@@ -844,26 +843,7 @@
 	text-align: center;
 }
 
-/* Show History */
-.profileHistory {
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.profileHistoryItem {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	padding: 10px 0;
-	border-top: 1px solid #2a2a2a;
-}
-
-.profileHistoryItem:first-child {
-	padding-top: 0;
-	border-top: none;
-}
-
+/* Show History entries in the Add Shows modal */
 .profileHistoryActs {
 	font-size: 16px;
 	font-weight: 600;
@@ -1002,6 +982,25 @@
 	list-style: none;
 }
 
+/* History tab: "12 shows" on the left, Add Shows (owner) on the right; the bar is the Posts tab's */
+.profileHistoryCount {
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	color: #ADADAD;
+}
+
+/* A plus: the clear.svg ✕, turned */
+.icon.iconAddShow {
+	background-color: currentColor;
+	-webkit-mask: url('../images/icons/clear.svg') center / 80% no-repeat;
+	mask: url('../images/icons/clear.svg') center / 80% no-repeat;
+	transform: rotate(45deg);
+}
+
+.profileHypedItem.isShow .composerMediaTool {
+	flex-shrink: 0;
+}
+
 .profileHypedItem.isPast .profileHypedLink {
 	opacity: 0.6;
 }
@@ -1063,7 +1062,7 @@
 
 /* ---------------- Edit Profile dialog extras ---------------- */
 
-/* Profile picture + header image side by side; each is label → thumbnail → buttons */
+/* Profile picture + background image side by side; each is label → thumbnail → buttons */
 .profileImagePickers {
 	display: flex;
 	flex-wrap: wrap;
@@ -1082,7 +1081,7 @@
 	gap: 8px;
 }
 
-/* "Remove" under each picture's Change button: red, underlined on hover */
+/* "Remove" under each picture's Change button, and under the anthem fields: red, underlined on hover */
 .crwdLinkButton.profileImageRemove {
 	color: #FF6262;
 	font-size: 14px;
@@ -1090,6 +1089,25 @@
 }
 
 .crwdLinkButton.profileImageRemove[hidden] {
+	display: none;
+}
+
+/* Anthem: "Add Anthem" swaps for the fields + Remove */
+.profileAnthemFields {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 16px;
+	margin-top: 6px;
+}
+
+.profileAnthemFields .profileImageRemove {
+	align-self: flex-start;
+}
+
+.profileAnthemFields[hidden],
+.profilePromptItem .composerMediaTool[hidden],
+.profileAddButton[hidden] {
 	display: none;
 }
 
@@ -1408,30 +1426,13 @@ button.profileImagePreview:focus-visible {
 	display: none;
 }
 
-/* ↑ / ↓ on the prompt cards (crwd-composer.css dropped these when shots switched to a drag handle) */
-.profilePromptItem .composerArrow {
-	width: 9px;
-	height: 9px;
-	border: solid currentColor;
-	border-width: 2px 0 0 2px;
-	transition: none;
-}
-
-.profilePromptItem .composerArrow.isUp {
-	transform: translateY(2px) rotate(45deg);
-}
-
-.profilePromptItem .composerArrow.isDown {
-	transform: translateY(-2px) rotate(-135deg);
-}
-
 /* A preset's title (can't be edited) */
 .profilePromptItem.isPreset .crwdLabel {
 	font-size: 16px;
 	font-weight: 700;
 }
 
-/* Prompts: same card + ↑ ↓ ✕ tools as the New Post form's shots */
+/* Prompts: same card + drag handle and ✕ as the New Post form's shots */
 .profilePromptList {
 	display: flex;
 	flex-direction: column;
@@ -1450,6 +1451,27 @@ button.profileImagePreview:focus-visible {
 	background: #101010;
 	border: 1px solid #333;
 	border-radius: 9px;
+	transition: transform 160ms ease;
+}
+
+/* While dragging: the picked-up card floats above the others, which slide out of its way
+   (same as the New Post form's shots) */
+.profilePromptList.isSorting {
+	-webkit-user-select: none;
+	user-select: none;
+	cursor: grabbing;
+}
+
+.profilePromptList.isSorting .composerDragHandle {
+	cursor: grabbing;
+}
+
+.profilePromptItem.isDragging {
+	position: relative;
+	z-index: 1; /* below the pinned Save footer (2) */
+	transition: none;
+	border-color: #F9F976;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
 }
 
 .profilePromptFields {
@@ -1672,7 +1694,7 @@ button.profileImagePreview:focus-visible {
 	}
 
 	a.profileHypedLink:hover,
-	.profileHypedItem.hasAction:hover,
+	.profileHypedItem.hasAction:not(.isShow):hover,
 	.profileHypedPastSummary:hover {
 		border-color: #62CBB8;
 	}
@@ -1711,6 +1733,12 @@ button.profileImagePreview:focus-visible {
 /* Keep fields the keyboard moves to from hiding behind the footer */
 .crwdModalPanel:has(.profileEditFooter) {
 	scroll-padding-bottom: 120px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.profilePromptItem {
+		transition: none;
+	}
 }
 
 @media screen and (max-width: 774px) {
