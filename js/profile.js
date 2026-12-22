@@ -1060,7 +1060,7 @@
 			const d = showDate(e.date);
 			return withItemUnhype(hypedRow({
 				title: e.title,
-				meta: [venue && venue.name, d && d.label].filter(Boolean).join(' · '),
+				meta: (venue && venue.name) || null,
 				date: d,
 				href: '/?show=' + encodeURIComponent(e.id), // opens the calendar on that day, scrolled to the show
 				external: false,
@@ -1538,24 +1538,26 @@
 	// A preset leaves the dropdown while it's in the list. Custom Prompt always stays. Up to 5 in all.
 	function promptsEditor(kit, existing) {
 		const wrap = kit.el('div', 'crwdField profilePrompts');
-		const label = kit.el('label', 'crwdLabel', 'Prompts');
 		label.htmlFor = 'profilePromptPick';
 		wrap.appendChild(label);
-		wrap.appendChild(kit.el('span', 'crwdHint', 'Pick a prompt to add to your profile, or write your own. Up to ' + LIMITS.prompts + '.'));
+		wrap.appendChild(kit.el('span', 'crwdHint', 'Add up to ' + LIMITS.prompts + ' profile prompts to help others get to know you better. Choose from a preset, or write a custom prompt!'));
 
 		const row = kit.el('div', 'profilePromptAdd');
 		const pick = document.createElement('select');
 		pick.id = 'profilePromptPick';
 		const add = addButton(kit, 'Add Prompt');
 		row.append(pick, add);
+		const problem = kit.el('span', 'profileFieldProblem'); // "Select a prompt to add first."
+		problem.setAttribute('role', 'alert');
 		const count = kit.el('span', 'crwdHint profilePromptCount');
 		count.setAttribute('role', 'status');
+
 		const list = kit.el('ol', 'profilePromptList');
 		const dragHelp = kit.el('span', 'composerSrOnly', 'Drag to reorder, or use the up and down arrow keys.');
 		dragHelp.id = 'profilePromptDragHelp';
 		const moved = kit.el('span', 'composerSrOnly'); // "Moved to position 2 of 4"
 		moved.setAttribute('role', 'status');
-		wrap.append(row, count, list, dragHelp, moved);
+		wrap.append(row, problem, count, list, dragHelp, moved);
 
 		let nextId = 1;
 		function newItem(type, prompt, answer) {
@@ -1571,14 +1573,11 @@
 		const items = existing.map(function (p) { return newItem(p.type, p.prompt, p.answer); });
 
 		function updatePicker() {
-			const before = pick.value;
-			pick.replaceChildren();
+			pick.replaceChildren(new Option('Select a Prompt', '')); // back to this after every add
 			PRESETS.forEach(function (p) {
 				if (!items.some(function (x) { return x.type === p.type; })) pick.appendChild(new Option(p.title, p.type));
 			});
 			pick.appendChild(new Option('Custom Prompt', CUSTOM));
-			pick.value = before;
-			if (pick.selectedIndex < 0) pick.selectedIndex = 0; // that one was just added: on to the next
 			const full = items.length >= LIMITS.prompts;
 			pick.disabled = full;
 			setDisabled(add, full);
@@ -1648,6 +1647,7 @@
 				list.appendChild(li);
 			});
 			list.hidden = !items.length;
+			problem.textContent = '';
 			updatePicker();
 
 			// Keep the keyboard on the same item after a move/remove/add ('field' = its first text box)
@@ -1793,10 +1793,13 @@
 		});
 		add.addEventListener('click', function () {
 			if (items.length >= LIMITS.prompts) return;
+			if (!pick.value) { problem.textContent = 'Select a prompt to add first.'; pick.focus(); return; }
 			const item = newItem(pick.value, '', '');
 			items.push(item);
 			render(item.id, 'field');
 		});
+
+		pick.addEventListener('change', function () { problem.textContent = ''; });
 
 		// What to save: { prompts }, or { error, field } when something needs fixing. Blank prompts are dropped.
 		function collect() {
@@ -1840,6 +1843,8 @@
 		return data.about && typeof data.about === 'object' ? data.about : {};
 	}
 
+	function savedShows(about) { return Array.isArray(about.history) ? about.history : []; }
+
 	// Saves a new show list (everything else in About stays as it is) and redraws the History tab
 	async function saveHistory(about, shows) {
 		const next = Object.assign({}, about);
@@ -1863,21 +1868,26 @@
 			body.appendChild(heading);
 			const form = kit.el('form', 'crwdForm');
 			form.noValidate = true;
-			const editor = historyEditor(kit, about.history);
+			const editor = historyEditor(kit, savedShows(about).length);
 			const err = kit.errorBox();
 			const btn = kit.submitButton('Save');
 			const footer = kit.el('div', 'profileEditFooter'); // pinned, like Edit Profile's
 			footer.append(err, btn);
 			form.append(editor.wrap, footer);
 			body.appendChild(form);
+			form.addEventListener('input', function () { kit.showError(err, ''); });
 
 			form.addEventListener('submit', async function (e) {
 				e.preventDefault();
 				kit.showError(err, '');
 				if (!editor.commit()) return; // a show typed in but not added yet still counts
+				if (!editor.entries.length) { kit.showError(err, 'Add a show first.'); editor.focus(); return; }
 				kit.setBusy(btn, true, 'Saving…');
 				try {
-					await saveHistory(await latestAbout(), editor.entries);
+					const latest = await latestAbout();
+					const all = savedShows(latest).concat(editor.entries);
+					if (all.length > LIMITS.history) throw new Error('Your history can hold up to ' + LIMITS.history + ' shows. Remove ' + (all.length - LIMITS.history) + ' to save.');
+					await saveHistory(latest, all);
 				} catch (ex) {
 					kit.setBusy(btn, false, 'Save');
 					kit.showError(err, ex.message);
@@ -1891,10 +1901,10 @@
 	// ✕ on a show's tile
 	function openRemoveShowDialog(show, tile) {
 		ui.openDialog(function (body, kit) {
-			body.appendChild(kit.title('Remove this <em>show</em>?'));
+			body.appendChild(kit.title('Are you sure?'));
 			const text = kit.el('p', 'crwdModalText');
 			const meta = [historyDate(show.date), show.venue].filter(Boolean).join(' · ');
-			text.append(kit.el('strong', null, show.acts), (meta ? ' (' + meta + ')' : '') + ' will be removed from your show history.');
+			text.append(kit.el('strong', null, show.acts), (meta ? ' (' + meta + ')' : '') + ' will be removed from your show history. This cannot be undone.');
 			body.appendChild(text);
 			const err = kit.errorBox();
 			const btn = kit.el('button', 'crwdButton isDanger', 'Remove show');
@@ -1913,7 +1923,7 @@
 				const place = Array.from(els.historyTab.querySelectorAll('.isShow')).indexOf(tile);
 				try {
 					const about = await latestAbout();
-					const shows = Array.isArray(about.history) ? about.history.slice() : [];
+					const shows = savedShows(about).slice();
 					const i = shows.findIndex(function (h) {
 						return ['acts', 'date', 'venue', 'event_id'].every(function (k) { return (h[k] || '') === (show[k] || ''); });
 					});
@@ -1932,8 +1942,9 @@
 		});
 	}
 
-	// The Add Shows form: Act(s) / Date / Venue + "Add to History"; entries list underneath, newest first
-	function historyEditor(kit, existing) {
+	// The Add Shows form: Act(s) / Date / Venue + "Add to History". Only the shows added while it's open are
+	// listed underneath (newest first). already: how many are saved, for the limit.
+	function historyEditor(kit, already) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Any show you\'ve been to. It doesn\'t need to be on CRWD SRFR.'));
 
@@ -1946,20 +1957,14 @@
 		acts.wrap.classList.add('profileHistoryActsField');
 		fields.append(acts.wrap, date.wrap, venue.wrap);
 		const add = addButton(kit, 'Add to History');
-		const problem = kit.el('span', 'profileHistoryProblem'); // "Add the act(s) first."
+		const problem = kit.el('span', 'profileFieldProblem'); // "Add the act(s) first."
 		problem.setAttribute('role', 'alert');
-		const count = kit.el('span', 'crwdHint profileHistoryCount'); // "10 Shows" / "No shows added yet"
+		const count = kit.el('span', 'crwdHint profileShowsCount'); // "2 new shows"
 		count.setAttribute('role', 'status');
 		const list = kit.el('ul', 'profileHistoryEditList');
 		wrap.append(fields, add, problem, count, list);
 
-		const entries = (Array.isArray(existing) ? existing : []).filter(function (h) { return h && h.acts; }).map(function (h) {
-			const e = { acts: String(h.acts) };
-			if (h.venue) e.venue = String(h.venue);
-			if (h.date) e.date = String(h.date);
-			if (h.event_id) e.event_id = String(h.event_id); // added from the calendar's Show History: keep the link to the show
-			return e;
-		});
+		const entries = [];
 
 		let tiles = new Map(); // entry → its tile, for focusing a newly added show
 
@@ -1974,7 +1979,7 @@
 				text.appendChild(kit.el('span', 'profileHistoryActs', h.acts));
 				const meta = [historyDate(h.date), h.venue].filter(Boolean).join(' · ');
 				if (meta) text.appendChild(kit.el('span', 'profileHistoryMeta', meta));
-				const remove = removeButton('Remove ' + h.acts + (h.date ? ', ' + historyDate(h.date) : '') + ' from your history');
+				const remove = removeButton('Remove ' + h.acts + (h.date ? ', ' + historyDate(h.date) : ''));
 				remove.addEventListener('click', function () {
 					const at = Array.from(list.children).indexOf(li); // its place in the (sorted) list
 					entries.splice(entries.indexOf(h), 1);
@@ -1988,8 +1993,8 @@
 				list.appendChild(li);
 			});
 			list.hidden = !entries.length;
-			setDisabled(add, entries.length >= LIMITS.history);
-			count.textContent = entries.length ? plural(entries.length, 'Show') : 'No shows added yet';
+			setDisabled(add, already + entries.length >= LIMITS.history);
+			count.textContent = entries.length ? plural(entries.length, 'new show') : '';
 		}
 
 		// Adds what's in the fields. Returns the new entry, true when the fields are empty (nothing to add),
@@ -1998,7 +2003,7 @@
 			const a = acts.input.value.trim(), v = venue.input.value.trim(), d = date.input.value;
 			if (!a && !v && !d) return true;
 			if (!a) { problem.textContent = 'Add the act(s) first.'; acts.input.focus(); return false; }
-			if (entries.length >= LIMITS.history) { problem.textContent = 'That\'s the most shows your history can hold.'; return false; }
+			if (already + entries.length >= LIMITS.history) { problem.textContent = 'That\'s the most shows your history can hold.'; return false; }
 			const e = { acts: a };
 			if (v) e.venue = v;
 			if (d) e.date = d; // already YYYY-MM-DD
@@ -2029,7 +2034,7 @@
 			});
 		});
 		render();
-		return { wrap: wrap, entries: entries, commit: commit };
+		return { wrap: wrap, entries: entries, commit: commit, focus: function () { acts.input.focus(); } };
 	}
 
 	function imagePicker(kit, opts) {
@@ -2480,7 +2485,7 @@
 			const showJoined = checkbox(kit, 'Share when you joined (Est. ' + monthYear(me.created_at) + ') on your profile', me.show_joined);
 			const showCount = checkbox(kit, 'Share your hype count on your profile', me.show_follower_count);
 
-			aboutSection.append(blurb.wrap, areaField.wrap, checkboxList(kit, [showArea, showJoined, showCount]), linksField.wrap);
+			aboutSection.append(blurb.wrap, areaField.wrap, linksField.wrap, checkboxList(kit, [showArea, showJoined, showCount]));
 
 			// --- Posts
 			const postsSection = formSection(kit, form, 'posts', 'Posts');

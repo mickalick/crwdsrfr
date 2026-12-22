@@ -1309,6 +1309,10 @@ button.profileImagePreview:focus-visible {
 }
 
 /* Sections: each heading (.crwdSection) is a button that shows/hides its fields, like the Lineup page's */
+.crwdModal .crwdSection.profileSection {
+	color: #F9F976;
+}
+
 .profileSectionToggle {
 	display: flex;
 	align-items: center;
@@ -1422,7 +1426,9 @@ button.profileImagePreview:focus-visible {
 	align-self: stretch;
 }
 
-.profilePromptCount:empty {
+.profilePromptCount:empty,
+.profileShowsCount:empty,
+.profileHistoryEditList[hidden] {
 	display: none;
 }
 
@@ -1504,13 +1510,13 @@ button.profileImagePreview:focus-visible {
 	grid-column: 1 / -1;
 }
 
-/* "Add the act(s) first." — same look as the form's error text */
-.profileHistoryProblem {
+/* "Add the act(s) first." / "Select a prompt to add first." — same look as the form's error text */
+.profileFieldProblem {
 	color: #FF6262;
 	font-size: 14px;
 }
 
-.profileHistoryProblem:empty {
+.profileFieldProblem:empty {
 	display: none;
 }
 
