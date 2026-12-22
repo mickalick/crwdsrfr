@@ -6,6 +6,8 @@
      onPosted: function (row) { … }      // after the post is saved (it starts as pending)
    });
 
+   CrwdComposer.actPicker(opts) → the Acts field on its own (the profile's Add Shows modal uses it)
+
    Needs: crwd-core.js, crwd-ui.js (the modal), board.js (BoardMedia: acts + venues lists).
    Styles: css/crwd-composer.css
 
@@ -601,6 +603,177 @@
 	}
 
 	// ------------------------------------------------------------------
+	// Acts field: search the Acts page's list or add a name that isn't on it; each one becomes a
+	// pill (with a ✕) under the hint. Shared with the Add Shows modal (profile.js).
+	//   opts: { actsList: BoardMedia.fetchActsList()'s, label: 'Acts', onChange() }
+	//   → { wrap, tags: [{ id: acts.json key or null, name }], commit(), clear(), focus() }
+	// ------------------------------------------------------------------
+
+	function actPicker(opts) {
+		const acts = (opts.actsList || []).map(function (a) {
+			const aliases = (Array.isArray(a.aliases) ? a.aliases : []).map(function (x) { return String(x).toLowerCase(); });
+			return { id: a.slug, name: a.name || a.slug, aliases: aliases, search: [a.name || a.slug].concat(aliases).join(' ').toLowerCase() };
+		}).sort(function (a, b) { return a.name.localeCompare(b.name); });
+		const actTags = [];      // { id, name } — id is null for acts not on the Acts page
+		const wrap = el('div', 'crwdField composerActs');
+		const label = el('label', 'crwdLabel', opts.label || 'Acts');
+		label.htmlFor = 'composerActInput';
+		const chips = el('ul', 'composerActChips');
+		chips.setAttribute('aria-label', 'Tagged acts');
+		const box = el('div', 'composerCombo');
+		const input = document.createElement('input');
+		input.type = 'text';
+		input.id = 'composerActInput';
+		input.autocomplete = 'off';
+		input.placeholder = 'Search or type an act';
+		input.setAttribute('role', 'combobox');
+		input.setAttribute('aria-autocomplete', 'list');
+		input.setAttribute('aria-expanded', 'false');
+		input.setAttribute('aria-controls', 'composerActOptions');
+		const list = el('ul', 'composerComboList');
+		list.id = 'composerActOptions';
+		list.setAttribute('role', 'listbox');
+		list.hidden = true;
+		box.append(input, list);
+		const hint = el('span', 'crwdHint', 'Up to ' + LIMITS.acts + '. Choose from the Acts list, or add an Act name.');
+		wrap.append(label, box, hint, chips);
+
+		let matches = [];        // [{ act }] from the Acts page, or [{ name }] to add as typed
+		let active = -1;
+
+		function tagKey(t) { return t.id || 'name:' + t.name.toLowerCase(); }
+
+		function renderChips() {
+			chips.replaceChildren();
+			actTags.forEach(function (t) {
+				const li = el('li', 'composerActChip');
+				li.appendChild(el('span', null, t.name));
+				const x = button('composerChipRemove', null, 'Remove ' + t.name);
+				x.appendChild(el('span', 'composerRemove'));
+				x.addEventListener('click', function () {
+					actTags.splice(actTags.indexOf(t), 1);
+					renderChips();
+					input.focus();
+				});
+				li.appendChild(x);
+				chips.appendChild(li);
+			});
+			chips.hidden = actTags.length === 0;
+			const full = actTags.length >= LIMITS.acts;
+			input.disabled = full;
+			input.placeholder = full ? 'That\'s the most acts you can add' : 'Search or type an act';
+			if (opts.onChange) opts.onChange();
+		}
+
+		function close() {
+			list.hidden = true;
+			input.setAttribute('aria-expanded', 'false');
+			input.removeAttribute('aria-activedescendant');
+			active = -1;
+		}
+
+		function highlight(i) {
+			active = i;
+			list.querySelectorAll('[role=option]').forEach(function (o, j) {
+				o.classList.toggle('isActive', j === i);
+				o.setAttribute('aria-selected', j === i ? 'true' : 'false');
+			});
+			if (i >= 0) {
+				const o = list.querySelectorAll('[role=option]')[i];
+				input.setAttribute('aria-activedescendant', o.id);
+				o.scrollIntoView({ block: 'nearest' });
+			} else {
+				input.removeAttribute('aria-activedescendant');
+			}
+		}
+
+		// The act on the Acts page this exact name (or alias) belongs to, if any
+		function knownAct(name) {
+			const q = name.trim().toLowerCase();
+			return acts.find(function (a) { return a.name.toLowerCase() === q || a.aliases.indexOf(q) !== -1; }) || null;
+		}
+
+		function search() {
+			const typed = input.value.trim().replace(/\s+/g, ' ');
+			const q = typed.toLowerCase();
+			if (!q) { close(); return; }
+			const taken = actTags.map(tagKey);
+			const starts = [], contains = [];
+			acts.forEach(function (a) {
+				if (taken.indexOf(a.id) !== -1) return;
+				if (a.name.toLowerCase().indexOf(q) === 0) starts.push(a);
+				else if (a.search.indexOf(q) !== -1) contains.push(a);
+			});
+			matches = starts.concat(contains).slice(0, 8).map(function (a) { return { act: a }; });
+			// Not on the Acts page (or not spelled the same): offer to add it as typed
+			if (!knownAct(typed) && taken.indexOf('name:' + q) === -1) matches.push({ name: typed.slice(0, LIMITS.actName) });
+
+			list.replaceChildren();
+			matches.forEach(function (m, i) {
+				const o = el('li', 'composerComboOption' + (m.act ? '' : ' isNew'));
+				if (m.act) o.textContent = m.act.name;
+				else o.append('Add ', el('strong', null, '"' + m.name + '"'));
+				o.id = 'composerActOption' + i;
+				o.setAttribute('role', 'option');
+				o.setAttribute('aria-selected', 'false');
+				// mousedown, not click: keeps focus in the input
+				o.addEventListener('mousedown', function (e) { e.preventDefault(); pick(m); });
+				list.appendChild(o);
+			});
+			if (!matches.length) list.appendChild(el('li', 'composerComboEmpty', 'Already tagged'));
+			list.hidden = false;
+			input.setAttribute('aria-expanded', 'true');
+			highlight(matches.length ? 0 : -1);
+		}
+
+		function pick(m) {
+			if (actTags.length < LIMITS.acts) {
+				const tag = m.act ? { id: m.act.id, name: m.act.name } : { id: null, name: m.name };
+				if (actTags.map(tagKey).indexOf(tagKey(tag)) === -1) actTags.push(tag);
+			}
+			input.value = '';
+			close();
+			renderChips();
+			if (!input.disabled) input.focus();
+		}
+
+		// Text left in the box when the form is submitted still counts as a tag
+		function commit() {
+			const typed = input.value.trim().replace(/\s+/g, ' ');
+			if (!typed) return;
+			const act = knownAct(typed);
+			pick(act ? { act: act } : { name: typed.slice(0, LIMITS.actName) });
+		}
+
+		input.addEventListener('input', search);
+		input.addEventListener('blur', function () { setTimeout(close, 100); });
+		input.addEventListener('keydown', function (e) {
+			if (e.key === 'Enter') {
+				e.preventDefault(); // never submits the form from here
+				if (!list.hidden && matches[active]) pick(matches[active]);
+				else commit();
+				return;
+			}
+			if (list.hidden) {
+				if (e.key === 'ArrowDown' && input.value.trim()) { search(); e.preventDefault(); }
+				return;
+			}
+			if (e.key === 'ArrowDown') { e.preventDefault(); if (matches.length) highlight((active + 1) % matches.length); }
+			else if (e.key === 'ArrowUp') { e.preventDefault(); if (matches.length) highlight((active - 1 + matches.length) % matches.length); }
+			else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } // close the list, not the whole form
+		});
+
+		renderChips();
+		return {
+			wrap: wrap,
+			tags: actTags,
+			commit: commit,
+			clear: function () { actTags.length = 0; input.value = ''; close(); renderChips(); },
+			focus: function () { input.focus(); }
+		};
+	}
+
+	// ------------------------------------------------------------------
 	// The form
 	// ------------------------------------------------------------------
 
@@ -616,17 +789,12 @@
 		const [actsList, venueLookup] = BM
 			? await Promise.all([BM.fetchActsList(), BM.fetchVenueLookup()])
 			: [[], {}];
-		const acts = actsList.map(function (a) {
-			const aliases = (Array.isArray(a.aliases) ? a.aliases : []).map(function (x) { return String(x).toLowerCase(); });
-			return { id: a.slug, name: a.name || a.slug, aliases: aliases, search: [a.name || a.slug].concat(aliases).join(' ').toLowerCase() };
-		}).sort(function (a, b) { return a.name.localeCompare(b.name); });
 		const sortName = function (n) { return String(n).replace(/^the\s+/i, ''); };
 		const venues = Object.keys(venueLookup).map(function (id) { return { id: id, name: venueLookup[id].name || id }; })
 			.sort(function (a, b) { return sortName(a.name).localeCompare(sortName(b.name)); });
 
 		open_ = true;
 		const media = [];        // { id, file, status: 'working'|'ready', prepared, previewUrl, caption }
-		const actTags = [];      // { id: acts.json key, name } — id is null for acts not on the Acts page
 		let busy = false;
 		let posted = false;
 		let nextId = 1;
@@ -746,7 +914,8 @@
 			// --- Tags: acts, show date, venue
 			const tagsHead = el('h3', 'crwdSection', 'Tags');
 			const tagsHint = el('p', 'crwdHint composerTagsHint', 'Tag any details for what this post is about.');
-			const actsField = actPicker();
+			const actsField = actPicker({ actsList: actsList });
+			const actTags = actsField.tags; // live list: { id, name }, id is null for acts not on the Acts page
 			const venueWrap = el('label', 'crwdField');
 			venueWrap.appendChild(el('span', 'crwdLabel', 'Venue'));
 			const venueSelect = document.createElement('select');
@@ -1341,160 +1510,6 @@
 
 			renderMedia();
 
-			// ---------- act picker ----------
-
-			function actPicker() {
-				const wrap = el('div', 'crwdField composerActs');
-				const label = el('label', 'crwdLabel', 'Acts');
-				label.htmlFor = 'composerActInput';
-				const chips = el('ul', 'composerActChips');
-				chips.setAttribute('aria-label', 'Tagged acts');
-				const box = el('div', 'composerCombo');
-				const input = document.createElement('input');
-				input.type = 'text';
-				input.id = 'composerActInput';
-				input.autocomplete = 'off';
-				input.placeholder = 'Search or type an act';
-				input.setAttribute('role', 'combobox');
-				input.setAttribute('aria-autocomplete', 'list');
-				input.setAttribute('aria-expanded', 'false');
-				input.setAttribute('aria-controls', 'composerActOptions');
-				const list = el('ul', 'composerComboList');
-				list.id = 'composerActOptions';
-				list.setAttribute('role', 'listbox');
-				list.hidden = true;
-				box.append(input, list);
-				const hint = el('span', 'crwdHint', 'Up to ' + LIMITS.acts + '. Choose from the Acts list, or add an Act name.');
-				wrap.append(label, chips, box, hint);
-
-				let matches = [];        // [{ act }] from the Acts page, or [{ name }] to add as typed
-				let active = -1;
-
-				function tagKey(t) { return t.id || 'name:' + t.name.toLowerCase(); }
-
-				function renderChips() {
-					chips.replaceChildren();
-					actTags.forEach(function (t) {
-						const li = el('li', 'composerActChip');
-						li.appendChild(el('span', null, t.name));
-						const x = button('composerChipRemove', null, 'Remove ' + t.name);
-						x.appendChild(el('span', 'composerRemove'));
-						x.addEventListener('click', function () {
-							actTags.splice(actTags.indexOf(t), 1);
-							renderChips();
-							input.focus();
-						});
-						li.appendChild(x);
-						chips.appendChild(li);
-					});
-					chips.hidden = actTags.length === 0;
-					const full = actTags.length >= LIMITS.acts;
-					input.disabled = full;
-					input.placeholder = full ? 'That\'s the most acts per post' : 'Search or type an act';
-				}
-
-				function close() {
-					list.hidden = true;
-					input.setAttribute('aria-expanded', 'false');
-					input.removeAttribute('aria-activedescendant');
-					active = -1;
-				}
-
-				function highlight(i) {
-					active = i;
-					list.querySelectorAll('[role=option]').forEach(function (o, j) {
-						o.classList.toggle('isActive', j === i);
-						o.setAttribute('aria-selected', j === i ? 'true' : 'false');
-					});
-					if (i >= 0) {
-						const o = list.querySelectorAll('[role=option]')[i];
-						input.setAttribute('aria-activedescendant', o.id);
-						o.scrollIntoView({ block: 'nearest' });
-					} else {
-						input.removeAttribute('aria-activedescendant');
-					}
-				}
-
-				// The act on the Acts page this exact name (or alias) belongs to, if any
-				function knownAct(name) {
-					const q = name.trim().toLowerCase();
-					return acts.find(function (a) { return a.name.toLowerCase() === q || a.aliases.indexOf(q) !== -1; }) || null;
-				}
-
-				function search() {
-					const typed = input.value.trim().replace(/\s+/g, ' ');
-					const q = typed.toLowerCase();
-					if (!q) { close(); return; }
-					const taken = actTags.map(tagKey);
-					const starts = [], contains = [];
-					acts.forEach(function (a) {
-						if (taken.indexOf(a.id) !== -1) return;
-						if (a.name.toLowerCase().indexOf(q) === 0) starts.push(a);
-						else if (a.search.indexOf(q) !== -1) contains.push(a);
-					});
-					matches = starts.concat(contains).slice(0, 8).map(function (a) { return { act: a }; });
-					// Not on the Acts page (or not spelled the same): offer to add it as typed
-					if (!knownAct(typed) && taken.indexOf('name:' + q) === -1) matches.push({ name: typed.slice(0, LIMITS.actName) });
-
-					list.replaceChildren();
-					matches.forEach(function (m, i) {
-						const o = el('li', 'composerComboOption' + (m.act ? '' : ' isNew'));
-						if (m.act) o.textContent = m.act.name;
-						else o.append('Add ', el('strong', null, '"' + m.name + '"'));
-						o.id = 'composerActOption' + i;
-						o.setAttribute('role', 'option');
-						o.setAttribute('aria-selected', 'false');
-						// mousedown, not click: keeps focus in the input
-						o.addEventListener('mousedown', function (e) { e.preventDefault(); pick(m); });
-						list.appendChild(o);
-					});
-					if (!matches.length) list.appendChild(el('li', 'composerComboEmpty', 'Already tagged'));
-					list.hidden = false;
-					input.setAttribute('aria-expanded', 'true');
-					highlight(matches.length ? 0 : -1);
-				}
-
-				function pick(m) {
-					if (actTags.length < LIMITS.acts) {
-						const tag = m.act ? { id: m.act.id, name: m.act.name } : { id: null, name: m.name };
-						if (actTags.map(tagKey).indexOf(tagKey(tag)) === -1) actTags.push(tag);
-					}
-					input.value = '';
-					close();
-					renderChips();
-					if (!input.disabled) input.focus();
-				}
-
-				// Text left in the box when Post is pressed still counts as a tag
-				function commit() {
-					const typed = input.value.trim().replace(/\s+/g, ' ');
-					if (!typed) return;
-					const act = knownAct(typed);
-					pick(act ? { act: act } : { name: typed.slice(0, LIMITS.actName) });
-				}
-
-				input.addEventListener('input', search);
-				input.addEventListener('blur', function () { setTimeout(close, 100); });
-				input.addEventListener('keydown', function (e) {
-					if (e.key === 'Enter') {
-						e.preventDefault(); // never submits the form from here
-						if (!list.hidden && matches[active]) pick(matches[active]);
-						else commit();
-						return;
-					}
-					if (list.hidden) {
-						if (e.key === 'ArrowDown' && input.value.trim()) { search(); e.preventDefault(); }
-						return;
-					}
-					if (e.key === 'ArrowDown') { e.preventDefault(); if (matches.length) highlight((active + 1) % matches.length); }
-					else if (e.key === 'ArrowUp') { e.preventDefault(); if (matches.length) highlight((active - 1 + matches.length) % matches.length); }
-					else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } // close the list, not the whole form
-				});
-
-				renderChips();
-				return { wrap: wrap, commit: commit };
-			}
-
 			// ---------- leaving with unsaved work ----------
 
 			function hasWork() {
@@ -1797,5 +1812,5 @@
 		};
 	}
 
-	window.CrwdComposer = { open: open, MAX_MEDIA: MAX_MEDIA };
+	window.CrwdComposer = { open: open, actPicker: actPicker, MAX_MEDIA: MAX_MEDIA };
 })();

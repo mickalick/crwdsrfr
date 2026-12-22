@@ -2,8 +2,8 @@
    css/crwd-composer.css — the New Post form (js/crwd-composer.js)
    Lives inside the shared account modal, so inputs, labels, hints and
    buttons come from crwd-ui.css; only the composer's own pieces are here.
-   (profile.js borrows a few: .composerMediaTool, .composerRemove and the
-   .composerCombo dropdown.)
+   (profile.js borrows a few: .composerMediaTool, .composerRemove, the
+   .composerCombo dropdown and the whole Acts field.)
    ===================================================================== */
 
 /* Anything hidden in the form stays hidden, whatever display a rule gives it.
@@ -492,6 +492,11 @@
 	margin: 0;
 	padding: 0;
 	list-style: none;
+}
+
+/* (the Add Shows modal isn't a .composerForm, so the rule at the top doesn't cover it) */
+.composerActChips[hidden] {
+	display: none;
 }
 
 .composerActChip {

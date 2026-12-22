@@ -459,7 +459,7 @@
 		const list = els.historyTab;
 		const shows = sortHistory((Array.isArray(a.history) ? a.history : []).filter(function (h) { return h && h.acts; }));
 
-		els.addShows.hidden = !isOwner;
+		els.addShows.hidden = !isOwner || !(window.CrwdComposer && window.CrwdComposer.actPicker);
 		els.historyCount.textContent = shows.length ? plural(shows.length, 'show') : '';
 		els.historyBar.hidden = !isOwner && !shows.length;
 
@@ -1857,9 +1857,11 @@
 
 	// "Add Shows" on the History tab
 	async function openShowsDialog() {
-		let about;
+		let about, actsList;
 		els.addShows.disabled = true;
-		try { about = await latestAbout(); } catch (ex) { alert(ex.message); return; } finally { els.addShows.disabled = false; }
+		// Without the acts list (it didn't load), any act can still be typed in
+		const loadActs = window.BoardMedia ? window.BoardMedia.fetchActsList().catch(function () { return []; }) : [];
+		try { [about, actsList] = await Promise.all([latestAbout(), loadActs]); } catch (ex) { alert(ex.message); return; } finally { els.addShows.disabled = false; }
 
 		ui.openDialog(function (body, kit) {
 			// Start on the title, so phones don't pop the keyboard up on open
@@ -1869,7 +1871,7 @@
 			body.appendChild(heading);
 			const form = kit.el('form', 'crwdForm');
 			form.noValidate = true;
-			const editor = historyEditor(kit, savedShows(about).length);
+			const editor = historyEditor(kit, savedShows(about).length, actsList);
 			const err = kit.errorBox();
 			const btn = kit.submitButton('Save');
 			const footer = kit.el('div', 'profileEditFooter'); // pinned, like Edit Profile's
@@ -1945,12 +1947,17 @@
 
 	// The Add Shows form: Act(s) / Date / Venue + "Add to History". Only the shows added while it's open are
 	// listed underneath (newest first). already: how many are saved, for the limit.
-	function historyEditor(kit, already) {
+	// Act(s) is the New Post form's Acts field; the pills are saved as one line: "IDLES, Turnstile".
+	function historyEditor(kit, already, actsList) {
 		const wrap = kit.el('div', 'crwdField profileHistoryEditor');
 		wrap.appendChild(kit.el('span', 'crwdHint', 'Add any shows you\'ve surfed to your profile -  it\'s ok if it wasn\'t on CRWD SRFR.'));
 
+		const problem = kit.el('span', 'profileFieldProblem'); // "Add the act(s) first."
+		problem.setAttribute('role', 'alert');
+
 		const fields = kit.el('div', 'profileHistoryFields');
-		const acts = kit.field({ label: 'Act(s)', name: 'history_acts', maxLength: LIMITS.historyActs, placeholder: 'Who played?' });
+		const acts = window.CrwdComposer.actPicker({ label: 'Act(s)', actsList: actsList,
+			onChange: function () { problem.textContent = ''; } });
 		const date = kit.field({ label: 'Date', name: 'history_date', type: 'date' });
 		date.input.classList.add('profileDateInput');
 		const venue = kit.field({ label: 'Venue', name: 'history_venue', maxLength: LIMITS.historyVenue, placeholder: 'Where?' });
@@ -1958,8 +1965,6 @@
 		acts.wrap.classList.add('profileHistoryActsField');
 		fields.append(acts.wrap, date.wrap, venue.wrap);
 		const add = addButton(kit, 'Add Show');
-		const problem = kit.el('span', 'profileFieldProblem'); // "Add the act(s) first."
-		problem.setAttribute('role', 'alert');
 		const count = kit.el('span', 'crwdHint profileShowsCount'); // "2 new shows"
 		count.setAttribute('role', 'status');
 		const list = kit.el('ul', 'profileHistoryEditList');
@@ -1988,7 +1993,7 @@
 					// Focus the tile that moved into its place, else the one above; the Act(s) field once the list is empty
 					const next = list.children[at] || list.children[at - 1];
 					if (next) next.focus();
-					else acts.input.focus();
+					else acts.focus();
 				});
 				li.append(text, remove);
 				list.appendChild(li);
@@ -2001,23 +2006,29 @@
 		// Adds what's in the fields. Returns the new entry, true when the fields are empty (nothing to add),
 		// or false (with a note) when it can't be added.
 		function commit() {
-			const a = acts.input.value.trim(), v = venue.input.value.trim(), d = date.input.value;
+			acts.commit(); // an act typed in but not made a pill yet still counts
+			const a = acts.tags.map(function (t) { return t.name; }).join(', '), v = venue.input.value.trim(), d = date.input.value;
 			if (!a && !v && !d) return true;
-			if (!a) { problem.textContent = 'Add the act(s) first.'; acts.input.focus(); return false; }
+			if (!a) { problem.textContent = 'Add the act(s) first.'; acts.focus(); return false; }
+			if (a.length > LIMITS.historyActs) {
+				problem.textContent = 'Those act names are too long to save as one show (up to ' + LIMITS.historyActs + ' characters in all). Remove one or more.';
+				return false;
+			}
 			if (already + entries.length >= LIMITS.history) { problem.textContent = 'That\'s the most shows your history can hold.'; return false; }
 			const e = { acts: a };
 			if (v) e.venue = v;
 			if (d) e.date = d; // already YYYY-MM-DD
 			entries.push(e);
-			acts.input.value = venue.input.value = date.input.value = '';
+			acts.clear();
+			venue.input.value = date.input.value = '';
 			problem.textContent = '';
 			render();
 			return e;
 		}
 
 		add.addEventListener('click', function () {
-			if (!acts.input.value.trim()) { problem.textContent = 'Add the act(s) first.'; acts.input.focus(); return; }
 			const added = commit();
+			if (added === true) { problem.textContent = 'Add the act(s) first.'; acts.focus(); return; } // nothing filled in
 			// Focus the new show's tile (the list is sorted, so it may not be at the top)
 			const tile = added && tiles.get(added);
 			if (tile) {
@@ -2025,9 +2036,9 @@
 				tile.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 			}
 		});
-		acts.input.addEventListener('input', function () { if (acts.input.value.trim()) problem.textContent = ''; });
-		// Enter in these fields adds the show instead of saving the whole form
-		[acts.input, date.input, venue.input].forEach(function (input) {
+		acts.wrap.addEventListener('input', function () { problem.textContent = ''; });
+		// Enter in these fields adds the show instead of saving the whole form (in Act(s) it adds the act)
+		[date.input, venue.input].forEach(function (input) {
 			input.addEventListener('keydown', function (e) {
 				if (e.key !== 'Enter') return;
 				e.preventDefault();
@@ -2035,7 +2046,7 @@
 			});
 		});
 		render();
-		return { wrap: wrap, entries: entries, commit: commit, focus: function () { acts.input.focus(); } };
+		return { wrap: wrap, entries: entries, commit: commit, focus: acts.focus };
 	}
 
 	function imagePicker(kit, opts) {
