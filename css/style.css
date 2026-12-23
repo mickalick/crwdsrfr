@@ -2105,9 +2105,13 @@ body:not(.isHistory) #historySortMethod {
 		margin-left: 20px;
 		margin-top: 8px;
 	}
+
+	#current h3 {
+		font-size: 18px;
+	}
 }
 
-@media screen and (max-width:390px){
+@media screen and (max-width:398px){
 	#current h3 {
 		font-size: 14px;
 	}
