@@ -408,7 +408,6 @@
 	--vm-main: #62CBB8;
 	--vm-accent: #F9F976;
 	--vm-line: rgba(242, 238, 227, 0.12);
-
 	height: 60vh;
 	min-height: 480px;
 	background: var(--vm-ink);
@@ -417,6 +416,10 @@
 
 #venueMap[hidden] {
 	display: none;
+}
+
+#venueMap, #map {
+	border-radius: 15px;
 }
 
 /* style.css animates everything; that fights Google's own rendering */

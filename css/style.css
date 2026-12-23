@@ -1401,10 +1401,6 @@ span.flatpickr-weekday {
 	height: 25vh;
 }
 
-.venueCalendar #current .icon {
-	cursor: default;
-}
-
 .venueURL a {
 	display: inline-flex;
 	align-items: center;
@@ -1417,6 +1413,13 @@ span.flatpickr-weekday {
 .venueHype {
 	min-height: 48px;
 	margin-bottom: 20px;
+}
+
+/* Venue pages: a line between the venue info, the Board shots and the show calendar */
+#venueBoard .main,
+#venueCalendar .main {
+	border-top: 1px solid #333;
+	padding-top: 40px;
 }
 
 /* From the Board: one row of shots tagged with this venue (venue pages) */
@@ -1817,11 +1820,6 @@ body:not(.isHistory) #historySortMethod {
 
 	.venueURL a:hover {
 		color: #62CBB8;
-	}
-
-	.venueCalendar #currentSelector:hover {
-		background-color: #222 !important;
-		cursor: default;
 	}
 
 	#historyToggle .toggle-button:not(.active):hover {
