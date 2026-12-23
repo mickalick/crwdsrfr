@@ -659,7 +659,16 @@
 	}
 
 	#boardSettingsBar .filter-toggle {
-		margin-right: 2%;
+		margin-right: 1%;
+	}
+
+	#boardTimeframe {
+		flex-basis: 50%;
+	}
+
+	.boardSortButton.boardTimeframeButton {
+		padding-left: 0;
+		flex-direction: row-reverse;
 	}
 }
 
