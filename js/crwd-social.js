@@ -541,7 +541,7 @@
 			ta.name = 'comment';
 			ta.maxLength = MAX_COMMENT;
 			ta.rows = 3;
-			ta.placeholder = 'Say something nice…';
+			ta.placeholder = 'Be respectful…';
 			wrap.appendChild(ta);
 			const counter = el('span', 'crwdCounter');
 			function count() { counter.textContent = ta.value.length + ' / ' + MAX_COMMENT; }
