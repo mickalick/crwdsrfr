@@ -553,7 +553,7 @@
 }
 
 /* Venue is near the bottom of the post form: open its list upward so it doesn't run past the submit button */
-.composerForm .composerVenue .composerComboList {
+.composerVenue .composerComboList {
 	top: auto;
 	bottom: calc(100% + 4px);
 }
