@@ -130,23 +130,6 @@
 
 							<div id="calendarSettings">
 								
-								<div id="calendarToggle" aria-label="View Toggle">
-									<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
-										Day
-									</button>
-									<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
-										Week
-									</button>
-									<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
-										Month
-									</button>
-								</div>
-
-								<label class="checkbox-label" for="calendarShowGenres">
-									<input type="checkbox" id="calendarShowGenres" checked>
-									Display Genres (Beta)
-								</label>
-
 								<label for="calendarSortMethod" id="calendarSortLabel">Sort by:</label>
 								<select id="calendarSortMethod" name="sort-method">
 								  <option value="venue-name">Venue Name (A-Z)</option>
@@ -163,6 +146,23 @@
 								  <option value="hype-count">Hype Count (Most First)</option>
 								</select>
 
+								<span id="calendarToggleLabel">Timeframe:</span>
+								<div id="calendarToggle" role="group" aria-labelledby="calendarToggleLabel">
+									<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
+										Day
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
+										Week
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
+										Month
+									</button>
+								</div>
+
+								<label class="checkbox-label" for="calendarShowGenres">
+									<input type="checkbox" id="calendarShowGenres" checked>
+									Display Genres (Beta)
+								</label>
 							</div>
 
 

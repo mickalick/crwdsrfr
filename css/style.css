@@ -397,7 +397,8 @@ footer a {
 }
 
 
-#calendarSettingsBar label {
+#calendarSettingsBar label,
+#calendarToggleLabel {
 	font-family: "Space Mono", monospace;
 	font-size: 14px;
 	font-weight: 400;
@@ -411,6 +412,11 @@ footer a {
 	margin-top: 8px;
 	margin-bottom: 16px;
 	cursor: pointer;
+}
+
+/* Last in the menu: the panel's own padding is enough below it */
+#calendarSettings .checkbox-label:last-child {
+	margin-bottom: 0;
 }
 
 #calendarSettings .checkbox-label input[type="checkbox"] {
@@ -470,6 +476,11 @@ footer a {
 	gap: 0;
 	width: fit-content;
 	margin-bottom: 12px;
+}
+
+/* Same gap under the label as the Sort by dropdown has */
+#calendarToggleLabel + #calendarToggle {
+	margin-top: 6px;
 }
 
 #calendarToggle .toggle-button {
@@ -1607,9 +1618,10 @@ span.flatpickr-weekday {
 	display: none;
 }
 
-/* Show History: no date picker. Its View menu has no Day/Week/Month toggle and its own sort list. */
+/* Show History: no date picker. Its View menu has no Timeframe (Day/Week/Month) toggle and its own sort list. */
 body.isHistory #calendarNav,
 body.isHistory #calendarToggle,
+body.isHistory #calendarToggleLabel,
 body.isHistory #calendarSortLabel,
 body.isHistory #calendarSortMethod,
 body:not(.isHistory) #historySortLabel,
