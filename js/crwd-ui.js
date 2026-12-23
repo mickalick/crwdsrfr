@@ -603,7 +603,7 @@
 	function viewRegister(opts) {
 		body.appendChild(authToggle('register', opts.fromToggle));
 		body.appendChild(startOnTitle(title('Join the <em>crowd</em>')));
-		body.appendChild(el('p', 'crwdModalText', 'Create a SRFR account to hype shows, acts and venues, post to the Board, and message with other SRFRs.'));
+		body.appendChild(el('p', 'crwdModalText', 'Create a SRFR account to hype shows, venues and acts, follow updates on everything you hype, post to the Board, and more!'));
 
 		const form = el('form', 'crwdForm');
 		form.noValidate = true;
