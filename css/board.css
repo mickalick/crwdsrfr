@@ -670,6 +670,11 @@
 		padding-left: 0;
 		flex-direction: row-reverse;
 	}
+
+	#boardPostTypeFilters .toggle-button {
+		font-size: 14px;
+		padding: 12px;
+	}
 }
 
 
