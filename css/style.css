@@ -2108,7 +2108,7 @@ body:not(.isHistory) #historySortMethod {
 }
 
 @media screen and (max-width:390px){
-	#currentSelector h3 {
+	#current h3 {
 		font-size: 14px;
 	}
 }
