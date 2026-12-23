@@ -184,16 +184,19 @@
 		};
 	}
 
-	// Approved Board posts, newest first, with their authors' usernames
-	async function fetchBoardMedia() {
+	// Approved Board posts, newest first, with their authors' usernames.
+	// Pass a venue id to get only that venue's posts (used by venue-page.js).
+	async function fetchBoardMedia(venueId) {
 		const core = window.CrwdCore;
 		if (!core || !core.enabled) throw new Error('Accounts are unavailable, so the Board can\'t load');
 		await core.ready;
 
-		const { data, error } = await core.sb.from('posts')
+		let query = core.sb.from('posts')
 			.select(POST_COLUMNS)
 			.eq('destination', 'board')
-			.eq('status', 'approved')
+			.eq('status', 'approved');
+		if (venueId) query = query.eq('venue_id', venueId);
+		const { data, error } = await query
 			.order('created_at', { ascending: false })
 			.limit(1000);
 		if (error) throw error;
@@ -356,6 +359,10 @@
 	let selectedTimeframe = 'all'; // a key of TIMEFRAME_LABELS (used only with TIMEFRAME_SORTS)
 	const expandedGroups = { name: false, type: false, area: false, genre: false };
 
+	// /board/?venue=<id> (the "X more on the Board" link on venue pages) opens the Board
+	// filtered to that venue. Read once, up front, because saving filters drops it from the URL.
+	const linkedVenueId = new URLSearchParams(window.location.search).get('venue');
+
 	function socialReady() {
 		return !!(window.CrwdSocial && window.CrwdCore && window.CrwdCore.enabled);
 	}
@@ -414,6 +421,25 @@
 		} catch (e) {
 			// localStorage unavailable — filters simply won't persist this session
 		}
+		// The visitor has changed something, so a ?venue= link no longer describes the page
+		const url = new URL(window.location.href);
+		if (url.searchParams.has('venue')) {
+			url.searchParams.delete('venue');
+			history.replaceState(history.state, '', url);
+		}
+	}
+
+	// Shows only the linked venue's posts. Not saved: the visitor's own saved filters
+	// are still there next time, unless they change a filter or sort while they're here.
+	function applyLinkedVenue() {
+		if (!linkedVenueId || !venueLookup[linkedVenueId]) return;
+		selectedVenueIds.clear();
+		selectedTypes.clear();
+		selectedAreas.clear();
+		selectedGenres.clear();
+		selectedPostType = 'all';
+		selectedTimeframe = 'all';
+		selectedVenueIds.add(linkedVenueId);
 	}
 
 	function loadFiltersFromStorage() {
@@ -724,6 +750,7 @@
 				loadingMsg.hidden = true;
 
 				loadFiltersFromStorage();
+				applyLinkedVenue();
 				if (sortDropdown) sortDropdown.mark();
 				updateTimeframeUI();
 				buildBoardFilterChips();

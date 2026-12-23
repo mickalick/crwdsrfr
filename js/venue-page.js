@@ -251,8 +251,82 @@ if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
   });
 }
 
+// ---------- From the Board (js/board.js) ----------
+// One row of Board posts tagged with this venue, newest first: one thumbnail per post,
+// linked to that post on the Board. The rest sit behind "X more on the Board". Links open in a new tab.
+const boardRowNarrow = window.matchMedia('(max-width: 774px)'); // same breakpoint as .venueBoardGrid in style.css
+
+// The post's cover, or its first shot with a preview image if the cover has none
+// (a video, usually). null = nothing to show (discussions).
+function boardThumbFor(post) {
+  const cover = BoardMedia.getCoverMedia(post);
+  if (!cover || cover.thumbnail) return cover;
+  return BoardMedia.mediaUnitsForItem(post).find(unit => unit.thumbnail) || cover;
+}
+
+// Titles are written by members, so this sets text/attributes instead of building HTML
+function boardThumbLink({ post, thumb }) {
+  const link = document.createElement('a');
+  link.className = 'venueBoardThumb';
+  link.href = `/board/#${encodeURIComponent(post.id)}`;
+  link.target = '_blank';
+  link.rel = 'noopener';
+  link.title = post.title;
+  link.setAttribute('aria-label', post.title);
+  if (thumb.thumbnail) {
+    const img = document.createElement('img');
+    img.src = thumb.thumbnail;
+    img.alt = '';
+    img.loading = 'lazy';
+    link.appendChild(img);
+  }
+  if (thumb.type === 'video') {
+    const play = document.createElement('span');
+    play.className = 'venueBoardPlay';
+    link.appendChild(play);
+  }
+  return link;
+}
+
+async function loadVenueBoard() {
+  const grid = document.getElementById('venueBoardGrid');
+  const msg = document.getElementById('venueBoardMsg');
+  const more = document.getElementById('venueBoardMore');
+  if (!grid || !msg || !more) return;
+
+  let shots;
+  try {
+    const posts = await BoardMedia.fetchBoardMedia(venueId);
+    shots = posts.map(post => ({ post, thumb: boardThumbFor(post) })).filter(shot => shot.thumb);
+  } catch (e) {
+    console.warn('venue-page.js: could not load Board posts', e);
+    msg.textContent = "Couldn't load shots right now.";
+    return;
+  }
+
+  if (shots.length === 0) {
+    msg.textContent = 'Nothing tagged yet';
+    return;
+  }
+
+  function render() {
+    const perRow = boardRowNarrow.matches ? 4 : 6;
+    const left = shots.length - perRow;
+    grid.replaceChildren(...shots.slice(0, perRow).map(boardThumbLink));
+    more.hidden = left <= 0;
+    more.textContent = `${left} more on the Board`;
+  }
+
+  more.href = `/board/?venue=${encodeURIComponent(venueId)}`;
+  msg.hidden = true;
+  grid.hidden = false;
+  render();
+  boardRowNarrow.addEventListener('change', render); // the row holds fewer on small screens
+}
+
 // Google's loader calls this by name once the API script finishes loading —
 // same convention venue-map.js already uses.
 window.initMap = initMap;
 
 loadVenueEvents();
+loadVenueBoard();

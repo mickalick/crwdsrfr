@@ -14,6 +14,7 @@
 		<script src="/js/nav.js" defer></script>
 		<script src="/js/crwd-ui.js" defer></script>
 		<script src="/js/crwd-social.js" defer></script>
+		<script src="/js/board.js" defer></script>
 		<link rel="shortcut icon" href="/images/favicon.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,6 +101,15 @@
 							<div id="venueMap" data-lat="41.4985131" data-lng="-81.69386999999999" data-name="Public Square"></div>
 						</div>
 					</div>
+				</div>
+			</section>
+			<!-- Board posts tagged with this venue, filled in by venue-page.js -->
+			<section id="venueBoard" class="page">
+				<div class="main">
+					<h4 class="subHead"><span>From the Board:</span></h4>
+					<p id="venueBoardMsg" class="venueBoardMsg">Loading shots…</p>
+					<div id="venueBoardGrid" class="venueBoardGrid" hidden></div>
+					<a id="venueBoardMore" class="venueBoardMore" href="/board/" target="_blank" rel="noopener" hidden></a>
 				</div>
 			</section>
 			<section id="venueCalendar" class="page">
