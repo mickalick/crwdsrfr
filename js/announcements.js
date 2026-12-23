@@ -16,7 +16,7 @@
  *   message  optional: text, or a list of lines: ["First line", "- bullet", "- bullet"]
  *            **bold**, *emphasis* (teal), "- " starts a bullet, an empty line starts a new paragraph
  *   link     optional: { "label": "Learn more", "url": "/drops/" or "https://…" }
- *   banner   optional: true shows it as a banner until the visitor dismisses it
+ *   banner   optional: true shows it as a banner until the visitor opens or dismisses it
  *
  * Exposes window.CrwdAnnouncements.open()
  */
@@ -196,7 +196,10 @@
 		const icon = el('span', 'annBannerIcon');
 		icon.setAttribute('aria-hidden', 'true');
 		openBtn.append(icon, el('span', 'annBannerText', a.title));
-		openBtn.addEventListener('click', function () { open(a.id); });
+		openBtn.addEventListener('click', function () {
+			dismissBanner(); // opening it counts as seen
+			open(a.id);
+		});
 
 		const closeBtn = el('button', 'annBannerClose');
 		closeBtn.type = 'button';
@@ -242,11 +245,12 @@
 		window.addEventListener('scroll', place, { passive: true });
 		window.addEventListener('pageshow', onPageShow);
 
-		closeBtn.addEventListener('click', function () {
+		function dismissBanner() {
 			dismiss(flagged.map(function (f) { return f.id; }));
 			remove();
 			if (menuBtn) menuBtn.focus({ preventScroll: true }); // the button they were on is gone
-		});
+		}
+		closeBtn.addEventListener('click', dismissBanner);
 	}
 
 	window.CrwdAnnouncements = { open: function () { return open(); } };
