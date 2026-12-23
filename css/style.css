@@ -1425,8 +1425,7 @@ span.flatpickr-weekday {
 }
 
 /* Venue pages: a line between the venue info, the Board shots and the show calendar */
-#venueBoard .main,
-#venueCalendar .main {
+#venueBoard .main {
 	border-top: 1px solid #333;
 	padding-top: 40px;
 }
