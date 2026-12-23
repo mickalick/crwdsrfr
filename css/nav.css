@@ -88,14 +88,17 @@ html.menuOpen #menuNav {
 
 .menuNavHeader {
 	display: flex;
-	justify-content: flex-start;
+	justify-content: space-between;
 	align-items: center;
 	flex-shrink: 0;
+	gap: 8px;
 	height: 80px;
 	padding: 0 32px 0 20px;
 }
 
-#menuClose {
+/* Close, then Announcements beside it */
+#menuClose,
+#menuAnnouncements {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -118,6 +121,15 @@ html.menuOpen #menuNav {
 	mask-size: contain;
 	mask-repeat: no-repeat;
 	mask-position: center;
+	transition: background-color 150ms ease;
+}
+
+#ann {
+	width: 28px;
+	height: 28px;
+	background-color: #101010;
+	-webkit-mask: url('../images/icons/announcement.svg') center / contain no-repeat;
+	mask: url('../images/icons/announcement.svg') center / contain no-repeat;
 	transition: background-color 150ms ease;
 }
 
@@ -253,11 +265,13 @@ html.menuOpen #menuNav {
 		padding-left: 40px;
 	}
 
-	#menuClose:hover {
+	#menuClose:hover,
+	#menuAnnouncements:hover {
 		background-color: #101010;
 	}
 
-	#menuClose:hover #cls {
+	#menuClose:hover #cls,
+	#menuAnnouncements:hover #ann {
 		background-color: #62CBB8;
 	}
 

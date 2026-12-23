@@ -34,7 +34,7 @@
 	const NAV_SOCIAL = [
 		{ label: 'Instagram', href: 'https://www.instagram.com/crwdsrfr/', icon: 'navInsta' },
 		{ label: 'Facebook', href: 'https://www.facebook.com/crwdsrfr/', icon: 'navFacebook' },
-		{ label: 'Instagram', href: 'https://www.tiktok.com/@crwdsrfr/', icon: 'navTiktok' },
+		{ label: 'TikTok', href: 'https://www.tiktok.com/@crwdsrfr/', icon: 'navTiktok' },
 	];
 
 	// Icon-only external links, same pattern as the footer's #social block
@@ -85,6 +85,7 @@
 			'<div id="menuNav" role="dialog" aria-modal="true" aria-label="Site menu" inert>' +
 				'<div class="menuNavHeader">' +
 					'<button type="button" id="menuClose" aria-label="Close menu"><span class="icon" id="cls"></span></button>' +
+					'<button type="button" id="menuAnnouncements" aria-label="Announcements"><span class="icon" id="ann"></span></button>' +
 				'</div>' +
 				renderList(NAV_PRIMARY, 'navPrimary') +
 				renderList(NAV_SECONDARY, 'navSecondary') +
@@ -126,6 +127,17 @@
 	btn.addEventListener('click', openMenu);
 	closeBtn.addEventListener('click', function () { closeMenu(); });
 	backdrop.addEventListener('click', function () { closeMenu(); });
+
+	// Announcements: close the drawer, then open the modal (js/announcements.js)
+	document.getElementById('menuAnnouncements').addEventListener('click', function () {
+		closeMenu();
+		if (window.CrwdAnnouncements) window.CrwdAnnouncements.open();
+	});
+
+	// Loaded from here so no page needs its own <script> tag for it
+	const annScript = document.createElement('script');
+	annScript.src = '/js/announcements.js';
+	document.head.appendChild(annScript);
 
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape') closeMenu();

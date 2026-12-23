@@ -1429,3 +1429,226 @@ a.crwdCommentUser:hover {
 		height: 18px;
 	}
 }
+
+/* =========================== Announcements ======================= */
+/* Markup from js/announcements.js. (The menu drawer's button is in nav.css.) */
+
+/* ---- Banner: first thing on the page, above the header ---- */
+.annBanner {
+	display: flex;
+	align-items: stretch;
+	background: #F9F976;
+	color: #101010;
+	transition: none;
+}
+
+.annBannerOpen {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	min-width: 0;
+	min-height: 48px;
+	padding: 10px 4px 10px 52px; /* 48px close button + 4px on the other side, so the text stays centered */
+	background: none;
+	border: none;
+	color: inherit;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	text-align: left;
+	cursor: pointer;
+	transition: none;
+}
+
+.annBannerText {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.annBannerIcon,
+.annBannerCloseIcon {
+	flex-shrink: 0;
+	width: 22px;
+	height: 22px;
+	background-color: currentColor;
+	-webkit-mask: url('../images/icons/announcement.svg') center / contain no-repeat;
+	mask: url('../images/icons/announcement.svg') center / contain no-repeat;
+	transition: none;
+}
+
+.annBannerCloseIcon {
+	-webkit-mask-image: url('../images/icons/clear.svg');
+	mask-image: url('../images/icons/clear.svg');
+}
+
+.annBannerClose {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	width: 48px;
+	padding: 0;
+	background: none;
+	border: none;
+	color: inherit;
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+.annBannerOpen:focus-visible,
+.annBannerClose:focus-visible {
+	outline: 2px solid #101010;
+	outline-offset: -4px;
+}
+
+/* The fixed header sits under the banner until the banner scrolls away. `top` is left out of the
+   transition on purpose: the global `* { transition: all }` would make the header slide around. */
+header.hasBanner {
+	transition: padding 250ms ease, background-color 250ms ease;
+}
+
+header.isBelowBanner {
+	position: absolute;
+	top: var(--annBannerHeight);
+}
+
+/* ---- Modal: collapsible list ---- */
+.annList {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin-top: 24px;
+}
+
+.annItem {
+	background: #101010;
+	border: 1px solid #333;
+	border-radius: 9px;
+}
+
+.crwdModal .annHeading {
+	margin: 0;
+	font-size: inherit;
+}
+
+.annToggle {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	width: 100%;
+	padding: 16px 20px;
+	background: none;
+	border: none;
+	border-radius: 9px;
+	color: #FFF;
+	text-align: left;
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+
+.annToggleText {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.annTitle {
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 18px;
+	font-weight: 700;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.annDate {
+	font-family: "Space Mono", monospace;
+	font-size: 12px;
+	font-weight: 400;
+	color: #ADADAD;
+}
+
+/* Points down when closed, up when open */
+.annArrow {
+	flex-shrink: 0;
+	width: 10px;
+	height: 10px;
+	margin: -5px 4px 0 0;
+	border: solid #F9F976;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+	transition: transform 150ms ease;
+}
+
+.annToggle[aria-expanded="true"] .annArrow {
+	margin-top: 5px;
+	transform: rotate(-135deg);
+}
+
+.annPanel {
+	padding: 0 20px 20px;
+}
+
+.annPanel[hidden] {
+	display: none;
+}
+
+.annMessage {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	font-size: 16px;
+	line-height: 1.5;
+	color: #DADADA;
+	overflow-wrap: anywhere;
+}
+
+/* Outranks the global `p` rules in style.css */
+.crwdModal .annMessage :is(p, ul) {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+	color: inherit;
+}
+
+.annMessage ul {
+	padding-left: 20px;
+}
+
+.annMessage li + li {
+	margin-top: 4px;
+}
+
+.annMessage li::marker {
+	color: #F9F976;
+}
+
+.annMessage strong {
+	color: #FFF;
+}
+
+.annLink {
+	display: inline-block;
+	margin-top: 14px;
+	color: #62CBB8;
+	font-size: 16px;
+	font-weight: 700;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.annBannerOpen:hover .annBannerText { text-decoration: underline; }
+	.annBannerClose:hover { background: #101010; color: #F9F976; }
+	.annToggle:hover { color: #F9F976; }
+	.annLink:hover { text-decoration: underline; }
+}
+
+@media screen and (max-width: 535px) {
+	.annBannerOpen { justify-content: flex-start; padding-left: 16px; font-size: 14px; }
+	.annToggle { padding: 14px 16px; }
+	.annPanel { padding: 0 16px 16px; }
+	.annTitle { font-size: 16px; }
+}
