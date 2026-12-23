@@ -135,11 +135,13 @@
 
 					<div class="actsSubHeadRow">
 						<h4 class="subHead"><span id="actsSubHead">All Acts by A–Z:</span></h4>
-						<div class="boardSort" id="actsSort">
-							<button type="button" class="boardSortButton" id="actsSortButton" aria-label="Sort acts" aria-haspopup="true" aria-expanded="false" aria-controls="actsSortMenu">
-								<span class="icon iconSettings" aria-hidden="true"></span>
+						<!-- View menu: same button as the Board and calendar, sort options only -->
+						<div class="boardViewMenu" id="actsSort">
+							<button type="button" class="boardViewMenuButton" id="actsSortButton" aria-label="View options" aria-haspopup="true" aria-expanded="false" aria-controls="actsSortMenu">
+								<span class="icon" id="set" aria-hidden="true"></span><span class="buttonLabel">View</span>
 							</button>
 							<ul class="boardSortMenu" id="actsSortMenu" role="menu" aria-label="Sort acts" hidden>
+								<li role="none" class="boardViewMenuLabel">Sort by:</li>
 								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="az" aria-checked="true">A–Z</button></li>
 								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="soonest" aria-checked="false">Next Show Date</button></li>
 							</ul>

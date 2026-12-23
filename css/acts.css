@@ -111,7 +111,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin-right: 6%;
+	margin-right: 6%; /* same as the View button (.boardViewMenu in board.css) */
 }
 
 #actsSettingsBar .filter-toggle .icon {
@@ -277,8 +277,8 @@
 	color: #FFF;
 }
 
-/* Heading + sort button on one line (same as board.css's .boardSubHeadRow).
-   The sort button and menu themselves are styled by board.css. */
+/* Heading + View button on one line (same as board.css's .boardSubHeadRow).
+   The View button and menu themselves are styled by board.css. */
 #actsContent .main .actsSubHeadRow {
 	display: flex;
 	align-items: center;
@@ -330,7 +330,6 @@
 	}
 }
 
-
 @media screen and (max-width: 774px) {
 	#actsSettingsBar {
 		justify-content: space-between;
@@ -370,7 +369,11 @@
 	}
 
 	#actsSettingsBar .filter-toggle {
-		margin-right: 1%;
+		padding: 12px 8px; /* icon lines up with the View icon below it */
+	}
+
+	#actsSettingsBar .filter-toggle {
+		margin-right: 2%;
 	}
 }
 

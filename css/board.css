@@ -109,7 +109,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
-	margin-right: 6%;
+	margin-right: 6%; /* .boardViewMenu uses the same margin at every width */
 }
 
 #boardSettingsBar .filter-toggle .icon {
@@ -279,7 +279,7 @@
 	color: #FFF;
 }
 
-/* Heading + sort button on one line. The heading's spacing moves to the row so
+/* Heading + View button on one line. The heading's spacing moves to the row so
    the button lines up with the text. */
 #boardContent .main .boardSubHeadRow {
 	display: flex;
@@ -488,14 +488,105 @@
 	outline-offset: -2px;
 }
 
-/* --- Tile / row view toggle ---------------------------------------------- */
-/* Same yellow segmented look as the Posts toggle, pushed to the far right */
+/* --- View menu (Board + Acts) ---------------------------------------------
+   Same look as the calendar's View button and yellow panel (#calendarSettingsBar
+   in style.css). The icon is #set, also from style.css. */
+
+.boardViewMenu {
+	position: relative;
+	flex-shrink: 0;
+	margin-left: auto; /* always at the right end of the heading row */
+	margin-right: 6%; /* same as the Filters button above it */
+}
+
+.boardViewMenuButton {
+	display: inline-flex;
+	align-items: center;
+	gap: 16px;
+	padding: 12px 16px;
+	background: transparent;
+	border: 1px solid transparent; /* holds the open state's border, so nothing shifts */
+	border-radius: 9px;
+	color: #FFF;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	letter-spacing: 0.05em;
+	cursor: pointer;
+}
+
+.boardViewMenuButton.open {
+	border-color: #F9F976;
+	color: #F9F976;
+}
+
+.boardViewMenuButton:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+.boardViewMenuPanel {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 280px;
+	padding: 20px;
+	background: #F9F976;
+	border-radius: 9px;
+}
+
+.boardViewMenuPanel[hidden] {
+	display: none;
+}
+
+.boardViewMenuPanel label,
+.boardViewMenuLabel {
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	font-weight: 400;
+	color: #101010;
+}
+
+.boardViewMenuPanel select {
+	margin-bottom: 8px;
+	background: #F9F976;
+	border: 1px solid #101010;
+	color: #101010;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+.boardViewMenuPanel select option {
+	font-weight: 400;
+}
+
+.boardViewMenuPanel select option:checked {
+	background: #101010;
+	color: #F9F976;
+	font-weight: 700;
+}
+
+/* Acts: the list of sort options opens from the View button, lined up with its right edge */
+.boardViewMenu .boardSortMenu {
+	right: 0;
+	width: 220px;
+}
+
+.boardSortMenu .boardViewMenuLabel {
+	padding: 8px 12px 4px;
+}
+
+/* --- Tile / row toggle (inside the Board's View menu) ---------------------- */
+/* Same look as the calendar's Day / Week / Month toggle */
 
 .boardViewToggle {
 	display: inline-flex;
-	flex-shrink: 0;
-	margin-left: auto;
-	border: 1px solid rgba(249, 249, 118, 0.25);
+	width: fit-content;
+	margin-top: 6px;
 	border-radius: 9px;
 	background: rgba(0, 0, 0, 0.25);
 }
@@ -504,11 +595,9 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 40px;
-	height: 36px;
-	padding: 0;
-	background: none;
-	border: none;
+	padding: 12px 20px;
+	background: rgba(0, 0, 0, 0.25);
+	border: 2px solid rgba(0, 0, 0, 0.1);
 	color: #F9F976;
 	cursor: pointer;
 	transition: background-color 150ms ease, color 150ms ease;
@@ -524,6 +613,7 @@
 
 .boardViewButton.active {
 	background: #F9F976;
+	border-color: rgba(0, 0, 0, 0.75);
 	color: #101010;
 }
 
@@ -551,7 +641,7 @@
 }
 
 .boardViewButton:focus-visible {
-	outline: 2px solid #62CBB8;
+	outline: 2px solid #101010;
 	outline-offset: 2px;
 }
 
@@ -588,7 +678,11 @@
 	}
 
 	.boardViewButton:not(.active):hover {
-		background: rgba(249, 249, 118, 0.15);
+		background: rgba(0, 0, 0, 0.45);
+	}
+
+	.boardViewMenuButton:hover {
+		color: #F9F976;
 	}
 
 	.boardSortButton.boardTimeframeButton:hover {
@@ -597,7 +691,8 @@
 }
 
 @media screen and (max-width: 984px) {
-	#boardSettingsBar .filter-toggle {
+	#boardSettingsBar .filter-toggle,
+	.boardViewMenu {
 		margin-right: 3%;
 	}
 }
@@ -615,27 +710,14 @@
 		display: none;
 	}
 
-	#boardSettingsBar .filter-toggle {
+	#boardSettingsBar .filter-toggle,
+	.boardViewMenu {
 		margin-right: 6%;
 	}
 
 	#boardContent .main .boardSubHeadRow {
 		margin-top: 40px;
 	}
-}
-
-/* Phones: with the timeframe button showing there's no room for everything on one line,
-   so the heading gets its own line and the buttons sit under it */
-@media screen and (max-width: 535px) {
-	#boardContent .main .boardSubHeadRow:has(#boardTimeframe:not([hidden])) {
-		flex-wrap: wrap;
-		row-gap: 12px;
-	}
-
-	/*
-	#boardContent .main .boardSubHeadRow:has(#boardTimeframe:not([hidden])) .subHead {
-		flex: 1 1 100%;
-	}*/
 }
 
 @media screen and (max-width:535px){
@@ -659,16 +741,19 @@
 	}
 
 	#boardSettingsBar .filter-toggle {
-		margin-right: 1%;
+		padding: 12px 8px; /* icon lines up with the View icon below it */
 	}
 
-	#boardTimeframe {
-		flex-basis: 50%;
+	#boardSettingsBar .filter-toggle,
+	.boardViewMenu {
+		margin-right: 2%;
 	}
 
-	.boardSortButton.boardTimeframeButton {
-		padding-left: 0;
-		flex-direction: row-reverse;
+	/* Same sizes as the calendar's View button on phones */
+	.boardViewMenuButton {
+		gap: 12px;
+		padding: 8px;
+		font-size: 14px;
 	}
 
 	#boardPostTypeFilters .toggle-button {

@@ -513,7 +513,9 @@
 	function updateSubHead() {
 		const subHeadEl = document.getElementById('boardSubHead');
 		const term = currentSearch.trim();
-		const sortLabel = SORT_LABELS[selectedSort];
+		// Names the timeframe too, since it can hide posts and its control is inside the View menu
+		const sortLabel = SORT_LABELS[selectedSort]
+			+ (timeframeApplies() ? ` (${TIMEFRAME_LABELS[selectedTimeframe]})` : '');
 		subHeadEl.textContent = term === ''
 			? `All Posts by ${sortLabel}:`
 			: `All Posts including "${term}" by ${sortLabel}:`;
@@ -587,9 +589,9 @@
 		applyFilters();
 	}
 
-	// --- Sort + timeframe menus (buttons next to the heading) -----------------
-	// Both are the same yellow pop-up menu. key = the options' data-* name ('sort' / 'timeframe'),
-	// current() = the selected value, onPick(value) runs when a different option is chosen.
+	// --- Pop-up option menu (used by the Acts page's View button, via BoardMedia) ---
+	// key = the options' data-* name (e.g. 'sort'), current() = the selected value,
+	// onPick(value) runs when a different option is chosen.
 
 	function dropdownMenu(wrap, button, menu, key, current, onPick) {
 		const options = () => [...menu.querySelectorAll(`[data-${key}]`)];
@@ -655,48 +657,58 @@
 		return { mark, close };
 	}
 
-	const sortWrap = document.getElementById('boardSort');
-	const sortButton = document.getElementById('boardSortButton');
-	const sortMenu = document.getElementById('boardSortMenu');
+	// --- View menu (far right of the heading row) -----------------------------
+	// One button holding sort, timeframe and the tile/row toggle, like the calendar's View menu.
+
+	const viewMenu = document.getElementById('boardViewMenu');
+	const viewMenuButton = document.getElementById('boardViewMenuButton');
+	const viewMenuPanel = document.getElementById('boardViewMenuPanel');
+	const sortSelect = document.getElementById('boardSortMethod');
 	const timeframeWrap = document.getElementById('boardTimeframe');
-	const timeframeButton = document.getElementById('boardTimeframeButton');
-	const timeframeMenu = document.getElementById('boardTimeframeMenu');
-	const timeframeLabel = document.getElementById('boardTimeframeLabel');
+	const timeframeSelect = document.getElementById('boardTimeframeMethod');
 
-	let sortDropdown = null;
-	let timeframeDropdown = null;
-
-	// Timeframe button: shown only with Most Hyped / Most Commented, labelled with the choice
-	function updateTimeframeUI() {
-		if (!timeframeDropdown) return;
-		const show = TIMEFRAME_SORTS.includes(selectedSort);
-		if (!show) timeframeDropdown.close(false);
-		timeframeWrap.hidden = !show;
-		timeframeLabel.textContent = TIMEFRAME_LABELS[selectedTimeframe];
-		timeframeButton.setAttribute('aria-label', `Timeframe: ${TIMEFRAME_LABELS[selectedTimeframe]}`);
-		timeframeDropdown.mark();
+	// Puts the current choices in the dropdowns. Timeframe shows only with Most Hyped / Most Commented.
+	function updateViewMenu() {
+		sortSelect.value = selectedSort;
+		timeframeSelect.value = selectedTimeframe;
+		timeframeWrap.hidden = !TIMEFRAME_SORTS.includes(selectedSort);
 	}
 
-	if (sortWrap && sortButton && sortMenu) {
-		sortDropdown = dropdownMenu(sortWrap, sortButton, sortMenu, 'sort', () => selectedSort, (value) => {
-			selectedSort = value;
-			updateTimeframeUI();
-			saveFiltersToStorage();
-			if (loaded) applyFilters();
-		});
+	function setViewMenuOpen(open) {
+		viewMenuPanel.hidden = !open;
+		viewMenuButton.classList.toggle('open', open);
+		viewMenuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
 	}
 
-	if (timeframeWrap && timeframeButton && timeframeMenu && timeframeLabel) {
-		timeframeDropdown = dropdownMenu(timeframeWrap, timeframeButton, timeframeMenu, 'timeframe', () => selectedTimeframe, (value) => {
-			selectedTimeframe = value;
-			updateTimeframeUI();
-			saveFiltersToStorage();
-			if (loaded) applyFilters();
-		});
-		updateTimeframeUI();
-	}
+	viewMenuButton.addEventListener('click', () => setViewMenuOpen(viewMenuPanel.hidden));
 
-	// --- Tile / row view toggle (far right of the heading row) ----------------
+	// Stays open while you change things inside it; a click elsewhere or Escape closes it
+	document.addEventListener('click', (e) => {
+		if (!viewMenuPanel.hidden && !viewMenu.contains(e.target)) setViewMenuOpen(false);
+	});
+
+	viewMenu.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape' || viewMenuPanel.hidden) return;
+		setViewMenuOpen(false);
+		viewMenuButton.focus();
+	});
+
+	sortSelect.addEventListener('change', () => {
+		selectedSort = sortSelect.value;
+		updateViewMenu();
+		saveFiltersToStorage();
+		if (loaded) applyFilters();
+	});
+
+	timeframeSelect.addEventListener('change', () => {
+		selectedTimeframe = timeframeSelect.value;
+		saveFiltersToStorage();
+		if (loaded) applyFilters();
+	});
+
+	updateViewMenu();
+
+	// --- Tile / row view toggle (inside the View menu) ------------------------
 	// Just a class on the grid: switching never re-renders or refetches.
 
 	const VIEW_STORAGE_KEY = 'crwdsrfr_board_view';
@@ -751,8 +763,7 @@
 
 				loadFiltersFromStorage();
 				applyLinkedVenue();
-				if (sortDropdown) sortDropdown.mark();
-				updateTimeframeUI();
+				updateViewMenu();
 				buildBoardFilterChips();
 				renderActiveFilters();
 				applyFilters();
@@ -797,7 +808,7 @@
 			selectedGenres.clear();
 			selectedPostType = 'all';
 			selectedTimeframe = 'all'; // the linked post may be older than the timeframe
-			updateTimeframeUI();
+			updateViewMenu();
 			saveFiltersToStorage();
 			buildBoardFilterChips();
 			renderActiveFilters();

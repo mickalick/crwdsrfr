@@ -151,37 +151,42 @@
 
 					<div class="boardSubHeadRow">
 						<h4 class="subHead"><span id="boardSubHead">All Posts by Most Recent:</span></h4>
-						<div class="boardSort" id="boardSort">
-							<button type="button" class="boardSortButton" id="boardSortButton" aria-label="Sort posts" aria-haspopup="true" aria-expanded="false" aria-controls="boardSortMenu">
-								<span class="icon iconSettings" aria-hidden="true"></span>
+						<!-- View menu: sort, timeframe and layout (js/board.js) -->
+						<div class="boardViewMenu" id="boardViewMenu">
+							<button type="button" class="boardViewMenuButton" id="boardViewMenuButton" aria-label="View options" aria-expanded="false" aria-controls="boardViewMenuPanel">
+								<span class="icon" id="set" aria-hidden="true"></span><span class="buttonLabel">View</span>
 							</button>
-							<ul class="boardSortMenu" id="boardSortMenu" role="menu" aria-label="Sort posts" hidden>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="recent" aria-checked="true">Most Recent</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="oldest" aria-checked="false">Oldest Posted</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="hyped" aria-checked="false">Most Hyped</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-sort="commented" aria-checked="false">Most Commented</button></li>
-							</ul>
-						</div>
-						<!-- Timeframe: only with Most Hyped / Most Commented (js/board.js shows it) -->
-						<div class="boardSort boardTimeframe" id="boardTimeframe" hidden>
-							<button type="button" class="boardSortButton boardTimeframeButton" id="boardTimeframeButton" aria-label="Timeframe: All Time" aria-haspopup="true" aria-expanded="false" aria-controls="boardTimeframeMenu">
-								<span class="boardTimeframeLabel" id="boardTimeframeLabel">All Time</span><span class="icon iconTimeframe" aria-hidden="true"></span>
-							</button>
-							<ul class="boardSortMenu boardTimeframeMenu" id="boardTimeframeMenu" role="menu" aria-label="Timeframe" hidden>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-timeframe="day" aria-checked="false">Past Day</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-timeframe="week" aria-checked="false">Past Week</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-timeframe="month" aria-checked="false">Past Month</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-timeframe="year" aria-checked="false">Past Year</button></li>
-								<li role="none"><button type="button" role="menuitemradio" class="boardSortOption" data-timeframe="all" aria-checked="true">All Time</button></li>
-							</ul>
-						</div>
-						<div class="boardViewToggle" id="boardViewToggle" role="group" aria-label="Layout">
-							<button type="button" class="boardViewButton active" data-view="tiles" aria-pressed="true" aria-label="Tile view">
-								<span class="icon iconViewTiles" aria-hidden="true"></span>
-							</button>
-							<button type="button" class="boardViewButton" data-view="rows" aria-pressed="false" aria-label="Row view">
-								<span class="icon iconViewRows" aria-hidden="true"></span>
-							</button>
+							<div class="boardViewMenuPanel" id="boardViewMenuPanel" role="group" aria-label="View options" hidden>
+								<label for="boardSortMethod">Sort by:</label>
+								<select id="boardSortMethod" name="board-sort-method">
+									<option value="recent">Most Recent</option>
+									<option value="oldest">Oldest Posted</option>
+									<option value="hyped">Most Hyped</option>
+									<option value="commented">Most Commented</option>
+								</select>
+
+								<!-- Timeframe: only with Most Hyped / Most Commented (js/board.js shows it) -->
+								<div id="boardTimeframe" hidden>
+									<label for="boardTimeframeMethod">Timeframe:</label>
+									<select id="boardTimeframeMethod" name="board-timeframe">
+										<option value="day">Past Day</option>
+										<option value="week">Past Week</option>
+										<option value="month">Past Month</option>
+										<option value="year">Past Year</option>
+										<option value="all">All Time</option>
+									</select>
+								</div>
+
+								<span class="boardViewMenuLabel" id="boardLayoutLabel">Layout:</span>
+								<div class="boardViewToggle" id="boardViewToggle" role="group" aria-labelledby="boardLayoutLabel">
+									<button type="button" class="boardViewButton active" data-view="tiles" aria-pressed="true" aria-label="Tile view">
+										<span class="icon iconViewTiles" aria-hidden="true"></span>
+									</button>
+									<button type="button" class="boardViewButton" data-view="rows" aria-pressed="false" aria-label="Row view">
+										<span class="icon iconViewRows" aria-hidden="true"></span>
+									</button>
+								</div>
+							</div>
 						</div>
 					</div>
 				</div>
