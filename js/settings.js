@@ -734,17 +734,17 @@
 		const me = core.profile;
 
 		// Ripple Notifications
-		const ripples = section(panel, 'Ripple Notifications');
+		const ripples = section(panel, 'Ripples');
 		ripples.el.appendChild(el('p', 'settingsText', 'Ripples are the updates on your posts and comments, displaying in your Lineup.'));
 		ripples.el.appendChild(checkList(RIPPLE_SETTINGS));
 
 		// Message Notifications
-		const messages = section(panel, 'Message Notifications');
+		const messages = section(panel, 'Messages');
 		messages.el.appendChild(el('p', 'settingsText', 'Choose what message activity triggers notifications.'));
 		messages.el.appendChild(checkList(MESSAGE_DOT_SETTINGS));
 
 		// Email Notifications
-		const mail = section(panel, 'Email Notifications');
+		const mail = section(panel, 'Emails');
 		const to = el('p', 'settingsText', 'Emails go to ');
 		to.append(el('strong', null, core.user.email || ''), '.');
 		mail.el.appendChild(to);

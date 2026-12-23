@@ -874,9 +874,9 @@
 	// Which Hyped lists this visitor can see. Owners see all of them, plus SRFRs (the people they've hyped),
 	// which is never shown to anyone else.
 	function visibleHypeKinds() {
-		if (isOwner) return ['event', 'act', 'venue', 'srfr'];
-		const flags = { event: 'hyped_shows_visible', act: 'hyped_acts_visible', venue: 'hyped_venues_visible' };
-		return ['event', 'act', 'venue'].filter(function (kind) { return viewed[flags[kind]] !== false; });
+		if (isOwner) return ['event', 'venue', 'act', 'srfr'];
+		const flags = { event: 'hyped_shows_visible', venue: 'hyped_venues_visible', act: 'hyped_acts_visible' };
+		return ['event', 'venue', 'act'].filter(function (kind) { return viewed[flags[kind]] !== false; });
 	}
 
 	async function renderHyped() {
@@ -2512,9 +2512,9 @@
 			// --- Hypes
 			const hypesSection = formSection(kit, form, 'hypes', 'Hypes');
 			const showHypedShows = checkbox(kit, 'Share shows you\'ve hyped on your profile', me.show_hyped_shows);
-			const showHypedActs = checkbox(kit, 'Share acts you\'ve hyped on your profile', me.show_hyped_acts);
 			const showHypedVenues = checkbox(kit, 'Share venues you\'ve hyped on your profile', me.show_hyped_venues);
-			hypesSection.append(checkboxList(kit, [showHypedShows, showHypedActs, showHypedVenues]));
+			const showHypedActs = checkbox(kit, 'Share acts you\'ve hyped on your profile', me.show_hyped_acts);
+			hypesSection.append(checkboxList(kit, [showHypedShows, showHypedVenues, showHypedActs]));
 
 			// --- History: only whether to share it (shows are added and removed on the History tab)
 			// history_visible comes from public_profiles; without it (database not updated yet) the section is left out
