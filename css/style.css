@@ -1349,6 +1349,15 @@ span.flatpickr-weekday {
 	font-weight: 700;
 }
 
+.listSub {
+	text-decoration: none;
+	margin-bottom: 8px;
+	font-family: "Space Mono", monospace;
+	font-size: 12px;
+	font-weight: 400;
+	color: #ADADAD;
+}
+
 #supportedVenues li {
 	margin: 4px 0;
 }
