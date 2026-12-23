@@ -673,7 +673,7 @@
 	}
 
 	// Waves filter: one checkbox per kind of wave. Saved in this browser, like the calendar's filters.
-	const FILTERS = [['act', 'Acts', 'acts'], ['venue', 'Venues', 'venues'], ['srfr', 'SRFRs', 'SRFRs']];
+	const FILTERS = [['venue', 'Venues', 'venues'], ['act', 'Acts', 'acts'], ['srfr', 'SRFRs', 'SRFRs']];
 	const WAVE_FILTER_KEY = 'crwdsrfr_lineup_wave_filters';
 	const ALL_KINDS = FILTERS.map(function (f) { return f[0]; });
 
@@ -715,14 +715,14 @@
 		wavesHead.tabIndex = -1; // so the end-of-feed icon can move focus back up here
 		wavesHead.append(headIcon('waves'), 'Waves');
 		mount.appendChild(wavesHead);
-		mount.appendChild(el('p', 'lnNote', 'The latest from your hyped Acts, Venues and SRFRs. Displays up to ' + WAVE_DAYS + ' days of activity.'));
+		mount.appendChild(el('p', 'lnNote', 'The latest from your hyped Venues, Acts, and SRFRs. Displays up to ' + WAVE_DAYS + ' days of activity.'));
 		// Search: act names, venue names and usernames (resets each visit, like the Board's)
 		const search = el('div', 'lnSearch');
 		const searchInput = el('input', 'lnSearchInput');
 		searchInput.type = 'text';
 		searchInput.id = 'lnWaveSearch';
-		searchInput.placeholder = 'Search by act, venue, or SRFR';
-		searchInput.setAttribute('aria-label', 'Search waves by act, venue, or SRFR');
+		searchInput.placeholder = 'By venue, act, or SRFR';
+		searchInput.setAttribute('aria-label', 'Search waves by venue, act, or SRFR');
 		searchInput.autocomplete = 'off';
 		const searchIcon = el('span', 'icon lnSearchIcon');
 		searchIcon.setAttribute('aria-hidden', 'true');
