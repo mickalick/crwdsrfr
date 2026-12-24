@@ -2000,7 +2000,7 @@ body:not(.isHistory) #historySortMethod {
 
 	.venue {
 		width: 30%;
-		margin: 12px 0;
+		margin: 8px 0;
 		padding-bottom: 0;
 	}
 
@@ -2125,7 +2125,7 @@ body:not(.isHistory) #historySortMethod {
 
 @media screen and (max-width:398px){
 	#current h3 {
-		font-size: 16px;
+		font-size: 18px;
 	}
 
 	#currentSelector {
