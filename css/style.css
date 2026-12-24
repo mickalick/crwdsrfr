@@ -2132,4 +2132,8 @@ body:not(.isHistory) #historySortMethod {
 		width: 40px;
 	}
 
+	.eventName {
+		font-size: 14px;
+	}
+
 }
