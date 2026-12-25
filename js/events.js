@@ -1,5 +1,6 @@
 let allData = null;
 let eventsById = new Map(); // event id → event, for the hype/comment buttons
+let actsReady = null; // promise of acts.json, for the event modal's performers (null inside if it didn't load)
 let allVenues = null; // keyed by venue id — loaded from venues.json for type/area filtering
 let currentDateStr = toLocalDateStr(new Date());
 let currentSearch = '';
@@ -493,7 +494,7 @@ function renderVenueCards(events, container, beforeNode) {
         return a.time.localeCompare(b.time);
       });
 
-      const eventsHtml = sortedEvents.map(event => eventHtml(event, venue)).join('');
+      const eventsHtml = sortedEvents.map(event => eventHtml(event)).join('');
       container.insertBefore(
         document.createRange().createContextualFragment(venueCardHtml(venueId, venue, eventsHtml)),
         beforeNode
@@ -515,8 +516,10 @@ function venueCardHtml(venueId, venue, eventsHtml) {
         </div>`;
 }
 
-// One show's row. In Show History the ticket link's spot holds the "Add to my Show History" button.
-function eventHtml(event, venue) {
+// One show's row. Clicking it opens the event modal (the title is a button so that works from
+// the keyboard too); the link to the venue's own page is in the modal.
+// In Show History the ticket link's spot holds the "Add to my Show History" button.
+function eventHtml(event) {
   const showTime = formatTime(event.time);
   const doorsTime = formatTime(event.doors);
 
@@ -526,11 +529,7 @@ function eventHtml(event, venue) {
   else if (doorsTime) timeDisplay = `Doors ${doorsTime}`;
   else timeDisplay = 'Check Time';
 
-  const titleLink = safeUrl(event.eventUrl) || safeUrl(venue.eventsUrl);
   const ticketLink = safeUrl(event.ticketUrl);
-  const titleHtml = titleLink
-    ? `<a href="${titleLink}" target="_blank">${esc(event.title)}</a>`
-    : esc(event.title);
 
   // No ticket URL: an invisible placeholder keeps the columns lined up
   const linkHtml = historyMode
@@ -550,9 +549,9 @@ function eventHtml(event, venue) {
 
   // Empty slot for the hype + comment buttons; attachEventSocial() fills it
   return `
-    <div class="event" data-event-id="${esc(event.id)}">
+    <div class="event opensModal" data-event-id="${esc(event.id)}">
       <div class="eventInfo">
-        <span class="eventName">${titleHtml}</span>
+        <span class="eventName"><button type="button" class="eventNameButton" aria-haspopup="dialog">${esc(event.title)}</button></span>
         <span class="eventTime">${timeDisplay}</span>
         <span class="eventCost">${esc(event.price ?? 'Check Price')}</span>
         ${genresHtml}
@@ -592,7 +591,7 @@ function renderHistoryCards(events, container, beforeNode) {
     if (!venue) return;
     any = true;
     container.insertBefore(
-      document.createRange().createContextualFragment(venueCardHtml(card.venueId, venue, card.events.map(e => eventHtml(e, venue)).join(''))),
+      document.createRange().createContextualFragment(venueCardHtml(card.venueId, venue, card.events.map(e => eventHtml(e)).join(''))),
       beforeNode
     );
   });
@@ -657,6 +656,8 @@ function renderEvents(events) {
 // Fills each rendered show's .eventSocial slot. Counts for every show on screen
 // load in one batch; a newer render (date/filter change) cancels an older one.
 let socialRun = 0;
+const showStats = new Map();   // event id → { hypes, comments, hyped }, shared with the event modal
+const tileButtons = new Map(); // event id → that tile's { hype, comment } buttons
 
 async function attachEventSocial() {
   if (!window.CrwdSocial || !window.CrwdCore || !CrwdCore.enabled) return;
@@ -672,21 +673,82 @@ async function attachEventSocial() {
     : await CrwdSocial.loadStats('event', ids);
   if (run !== socialRun) return;
 
+  tileButtons.clear();
   slots.forEach(slot => {
     if (!slot.isConnected) return;
     const id = slot.closest('.event').dataset.eventId;
-    const event = eventsById.get(id);
     const s = stats[id];
-    slot.replaceChildren(CrwdSocial.reactions({
+    showStats.set(id, s);
+    const hype = CrwdSocial.hypeButton({
       type: 'event',
       id: id,
       hypes: s.hypes,
-      comments: s.comments,
       hyped: s.hyped,
-      title: event ? eventContext(event) : null // shown at the top of the comments modal
-    }));
+      onChange: state => showStats.set(id, { ...showStats.get(id), hypes: state.hypes, hyped: state.hyped })
+    });
+    // Comments live in the event modal: this opens it with them showing
+    const comment = CrwdSocial.commentButton({
+      count: s.comments,
+      label: 'show comments',
+      onClick: () => openEventModal(id, { showComments: true })
+    });
+    tileButtons.set(id, { hype, comment });
+    const wrap = document.createElement('div');
+    wrap.className = 'crwdReactions';
+    wrap.append(hype, comment);
+    slot.replaceChildren(wrap);
   });
 }
+
+// ---------- Event modal (js/crwd-event.js) ----------
+
+// Opens a show's modal. The address bar shows its link (/?show=<id>) while it's open.
+function openEventModal(id, { showComments = false, onClose } = {}) {
+  const event = eventsById.get(id);
+  if (!event || !window.CrwdEvent) return;
+  setShowInUrl(id);
+  CrwdEvent.open({
+    event: event,
+    venue: allData.venues[event.venueId],
+    acts: actsReady,
+    genreMeta: genreMeta,
+    showComments: showComments,
+    getStats: eventId => showStats.get(eventId),
+    // Hyped or commented in the modal: keep the tile behind it in step
+    onStatsChange: (eventId, next) => {
+      showStats.set(eventId, next);
+      const buttons = tileButtons.get(eventId);
+      if (!buttons) return;
+      buttons.hype.setState({ hypes: next.hypes, hyped: next.hyped });
+      buttons.comment.setCount(next.comments);
+    },
+    history: {
+      has: async show => { await ensureMyHistory(); return inMyHistory(show.id); },
+      toggle: toggleShowHistory
+    },
+    shareTitle: eventContext(event),
+    shareUrl: window.location.origin + '/?show=' + encodeURIComponent(id),
+    onClose: () => {
+      setShowInUrl(null);
+      if (onClose) onClose();
+    }
+  });
+}
+
+// Adds ?show= to the address bar, or takes it off (null). Keeps ?history.
+function setShowInUrl(id) {
+  const query = [historyMode ? 'history' : '', id ? 'show=' + encodeURIComponent(id) : ''].filter(Boolean).join('&');
+  history.replaceState(history.state, '', window.location.pathname + (query ? '?' + query : ''));
+}
+
+// Anywhere on a show opens it, except its own links and buttons (tickets, hype, comments, +)
+document.getElementById('calendarCards').addEventListener('click', function (e) {
+  const tile = e.target.closest('.event');
+  if (!tile) return;
+  const control = e.target.closest('a, button');
+  if (control && !control.classList.contains('eventNameButton')) return;
+  openEventModal(tile.dataset.eventId);
+});
 
 // ---------- "Add to my Show History" (Show History view) ----------
 // Adds the show to the Show History list on your profile (profiles.about.history), or takes it
@@ -717,14 +779,18 @@ function setHistoryButton(btn, added) {
   btn.classList.toggle('isAdded', added);
 }
 
+// Loads your list if it isn't in yet, or if someone else has signed in since
+async function ensureMyHistory() {
+  if (!window.CrwdCore || !CrwdCore.enabled) return;
+  await CrwdCore.ready;
+  if (CrwdCore.user && myHistoryFor !== CrwdCore.user.id) await loadMyHistory();
+  if (!CrwdCore.user) { myHistory = null; myHistoryFor = null; }
+}
+
 async function refreshHistoryButtons() {
   const buttons = [...document.querySelectorAll('#calendarCards .historyAddButton')];
   if (!buttons.length) return;
-  if (window.CrwdCore && CrwdCore.enabled) {
-    await CrwdCore.ready;
-    if (CrwdCore.user && myHistoryFor !== CrwdCore.user.id) await loadMyHistory();
-    if (!CrwdCore.user) { myHistory = null; myHistoryFor = null; }
-  }
+  await ensureMyHistory();
   buttons.forEach(btn => setHistoryButton(btn, inMyHistory(btn.closest('.event').dataset.eventId)));
 }
 
@@ -739,11 +805,10 @@ function historyEntryFor(event) {
   return entry;
 }
 
-async function toggleShowHistory(btn) {
-  if (!window.CrwdUI || !CrwdUI.requireSignIn()) return; // signed out: opens Sign In
-  const event = eventsById.get(btn.closest('.event').dataset.eventId);
-  if (!event || btn.disabled) return;
-  btn.disabled = true;
+// Used by the + button on a past show's tile and by the event modal's Add to History button.
+// Resolves to true (added), false (taken off) or null (nothing changed).
+async function toggleShowHistory(event) {
+  if (!window.CrwdUI || !CrwdUI.requireSignIn()) return null; // signed out: opens Sign In
   try {
     // Read the latest list first, so edits made elsewhere (another tab, Edit Profile) aren't lost
     const { data, error } = await CrwdCore.sb.from('profiles').select('about').eq('id', CrwdCore.user.id).single();
@@ -752,7 +817,7 @@ async function toggleShowHistory(btn) {
     let list = Array.isArray(about.history) ? about.history.slice() : [];
     const adding = !list.some(h => h && h.event_id === event.id);
     if (adding) {
-      if (list.length >= HISTORY_MAX) { alert('Your Show History is full (' + HISTORY_MAX + ' shows). Remove some on your profile to add more.'); return; }
+      if (list.length >= HISTORY_MAX) { alert('Your Show History is full (' + HISTORY_MAX + ' shows). Remove some on your profile to add more.'); return null; }
       list.push(historyEntryFor(event));
     } else {
       list = list.filter(h => !(h && h.event_id === event.id));
@@ -763,16 +828,20 @@ async function toggleShowHistory(btn) {
     myHistoryFor = CrwdCore.user.id;
     // The same show can't appear twice, but keep every copy of the button in step anyway
     document.querySelectorAll(`.event[data-event-id="${CSS.escape(event.id)}"] .historyAddButton`).forEach(b => setHistoryButton(b, adding));
+    return adding;
   } catch (e) {
     alert((e && e.message) || 'That couldn\'t be saved. Please try again.');
-  } finally {
-    btn.disabled = false;
+    return null;
   }
 }
 
-document.getElementById('calendarCards').addEventListener('click', function (e) {
+document.getElementById('calendarCards').addEventListener('click', async function (e) {
   const btn = e.target.closest('.historyAddButton');
-  if (btn) toggleShowHistory(btn);
+  const event = btn && eventsById.get(btn.closest('.event').dataset.eventId);
+  if (!event || btn.disabled) return;
+  btn.disabled = true;
+  await toggleShowHistory(event);
+  btn.disabled = false;
 });
 
 // ---------- Switching between the calendar and Show History ----------
@@ -807,6 +876,7 @@ document.getElementById('historyToggle').addEventListener('click', function (e) 
 window.addEventListener('popstate', function () {
   const on = new URLSearchParams(window.location.search).has('history');
   if (on !== historyMode) setHistoryMode(on, false);
+  if (window.CrwdEvent) CrwdEvent.close(); // the show it was open on may not be in this view
 });
 
 // "OSEES … · Beachland Ballroom · Sun, Oct 19"
@@ -834,17 +904,22 @@ function jumpToLinkedShow() {
   updateNavArrows();
 }
 
-// ...then scroll to the show and highlight it
+// ...then scroll to the show and open its modal. The yellow highlight waits until the modal
+// closes, to point out where that show is on the calendar.
 function revealFocusedEvent() {
   if (!focusEventId) return;
-  const el = document.querySelector(`.event[data-event-id="${CSS.escape(focusEventId)}"]`);
+  const id = focusEventId;
+  const el = document.querySelector(`.event[data-event-id="${CSS.escape(id)}"]`);
   focusEventId = null;
-  // Drop ?show= so a refresh or a later date change behaves normally (keeps ?history)
-  history.replaceState(null, '', window.location.pathname + (historyMode ? '?history' : '') + window.location.hash);
-  if (!el) return;
-  el.classList.add('isLinked');
-  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  clearLinkedHighlight(el);
+  if (!el) { setShowInUrl(null); return; } // so a refresh or a later date change behaves normally
+  el.scrollIntoView({ block: 'center' });
+  openEventModal(id, {
+    onClose: () => {
+      if (!el.isConnected) return;
+      el.classList.add('isLinked');
+      clearLinkedHighlight(el);
+    }
+  });
 }
 
 // The yellow highlight goes away after its two pulses, or as soon as the mouse moves over the show
@@ -1024,6 +1099,10 @@ function showLoadError() {
 }
 
 async function loadEvents() {
+  // Only the event modal needs this one, so the calendar doesn't wait for it
+  actsReady = fetch('/data/acts.json')
+    .then(res => { if (!res.ok) throw new Error(`acts ${res.status}`); return res.json(); })
+    .catch(e => { console.warn('[calendar] could not load acts', e); return null; });
   let genresRes;
   try {
     const [eventsRes, venuesRes, genres] = await Promise.all([
@@ -1148,7 +1227,9 @@ if (socialReady()) {
   document.body.classList.add('socialOn');
   CrwdCore.onChange(() => {
     currentStats = null; // its "already hyped" flags belong to the previous user
+    showStats.clear();
     attachEventSocial();
+    if (window.CrwdEvent) CrwdEvent.refresh();
     if (historyMode) refreshHistoryButtons(); // whose Show History it is may have changed
   });
 } else {

@@ -1,0 +1,256 @@
+/* crwd-event.css
+   The event (show) modal on the calendar (js/crwd-event.js).
+
+   The window, close button, performer list, footer, ⋮ menu and comments reuse the
+   .boardModal… classes from board.css, so load this after board.css. Only what's
+   specific to shows is styled here. */
+
+/* --- Calendar tiles --------------------------------------------------------- */
+
+/* The whole tile opens the modal */
+.event.opensModal {
+	cursor: pointer;
+}
+
+/* The title is a button (opens the modal from the keyboard), styled like the link it replaced */
+.eventNameButton {
+	padding: 0;
+	background: none;
+	border: none;
+	font: inherit;
+	line-height: inherit;
+	color: #FFF;
+	text-align: left;
+	text-decoration: underline;
+	cursor: pointer;
+	overflow-wrap: anywhere;
+}
+
+.eventNameButton:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* board.css hides every .buttonLabel on small screens (for the Board's own View/Filters
+   buttons). The calendar keeps its labels. */
+#calendarSettingsBar .buttonLabel {
+	display: inline;
+}
+
+/* --- Modal ------------------------------------------------------------------ */
+
+.eventModalContent {
+	max-width: 720px;
+	outline: none; /* focused by script when it opens, not by the visitor */
+}
+
+/* These set their own display, which would override the [hidden] attribute */
+.eventModal [hidden] {
+	display: none;
+}
+
+/* Title, date and venue on the left; price and links on the right */
+.eventModalHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 24px;
+}
+
+.eventModalHeadText {
+	flex: 1;
+	min-width: 0;
+}
+
+.eventModalHead h2 {
+	font-size: 32px;
+	line-height: 1.05;
+	margin: 0 0 8px !important;
+	overflow-wrap: anywhere;
+}
+
+/* Same look as a show in the Acts modal */
+.eventModalMeta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 10px;
+	margin: 0;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.4;
+	color: #ADADAD;
+}
+
+.eventModalMeta a {
+	color: #62CBB8;
+}
+
+.eventModalGenres {
+	margin-top: 12px;
+}
+
+.eventModalSide {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	flex-shrink: 0;
+	max-width: 220px;
+	text-align: right;
+	padding: 12px;
+	background-color: rgba(0, 0, 0, 0.35);
+	border-radius: 9px;
+}
+
+.eventModalPrice {
+	font-family: "Space Mono", monospace;
+	font-size: 16px;
+	font-weight: 700;
+	line-height: 1.3;
+	color: #FFF;
+}
+
+/* Get Tickets / Add to History: same look as the Board's New Post button */
+.eventModalButton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding: 12px 20px;
+	background: transparent;
+	border: 1px solid #62CBB8;
+	border-radius: 9px;
+	color: #FFF;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	letter-spacing: 0.05em;
+	line-height: 1.25;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background-color 150ms ease, color 150ms ease;
+}
+
+/* Already in your Show History (click again to take it off) */
+.eventModalButton.isAdded {
+	background: rgba(249, 249, 118, 0.08);
+	color: #F9F976;
+}
+
+.eventModalButton.isAdded::before {
+	content: "";
+	flex-shrink: 0;
+	width: 6px;
+	height: 12px;
+	margin: -4px 4px 0 2px;
+	border: solid currentColor;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.eventModalButton:disabled {
+	opacity: 0.6;
+	cursor: default;
+}
+
+.eventModalSite {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	color: #FFF;
+	text-decoration: underline;
+}
+
+.eventModalButton:focus-visible,
+.eventModalSite:focus-visible,
+.eventModalMeta a:focus-visible,
+.eventModalPerformer:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+.eventModal .iconTicket,
+.eventModal .iconExternal {
+	flex-shrink: 0;
+	background-color: #62CBB8;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	transition: none;
+}
+
+.eventModal .iconTicket {
+	width: 20px;
+	height: 20px;
+	-webkit-mask-image: url('../images/icons/ticket.svg');
+	mask-image: url('../images/icons/ticket.svg');
+}
+
+.eventModal .iconExternal {
+	width: 16px;
+	height: 16px;
+	-webkit-mask-image: url('../images/icons/external.svg');
+	mask-image: url('../images/icons/external.svg');
+}
+
+.eventModalPerformer {
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	color: #FFF;
+	overflow-wrap: anywhere;
+}
+
+a.eventModalPerformer {
+	text-decoration: underline;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.eventNameButton:hover,
+	a.eventModalPerformer:hover {
+		color: #62CBB8;
+	}
+
+	.eventModalButton:not(:disabled):hover {
+		background: #62CBB8;
+		color: #101010;
+	}
+
+	.eventModalMeta a:hover,
+	.eventModalSite:hover {
+		color: #62CBB8;
+	}
+
+	.eventModalButton:not(:disabled):hover .iconTicket {
+		background-color: #222;
+	}
+}
+
+/* Phones: the price and links go under the date and venue, with a full-width button */
+@media screen and (max-width: 535px) {
+	.eventModalHead {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 20px;
+	}
+
+	.eventModalHead h2 {
+		font-size: 26px;
+	}
+
+	.eventModalSide {
+		align-items: stretch;
+		max-width: none;
+		text-align: left;
+	}
+
+	.eventModalSite {
+		align-self: center;
+		padding: 4px 0;
+	}
+}

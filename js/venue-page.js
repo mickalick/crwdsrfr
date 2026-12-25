@@ -15,6 +15,22 @@ function formatTime(t) {
   return `${hour}:${String(m).padStart(2, '0')} ${period}`;
 }
 
+// Makes scraped text safe to drop into an HTML template (same as events.js)
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Only lets http(s) links through (same as events.js). Returns '' for anything else.
+function safeUrl(url) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return /^https?:$/.test(parsed.protocol) ? esc(parsed.href) : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 // Genre labels + colors come from data/genres.json — same source of truth
 // (and same lookup pattern) as the main calendar in events.js. Falls back
 // to titleCase()/hash color for any genre not yet added there, so a
@@ -45,7 +61,7 @@ function genreColor(genre) {
 
 const dateOptions = { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' };
 
-function renderVenueEvents(events, venueMeta) {
+function renderVenueEvents(events) {
   const container = document.getElementById('calendarCards');
   const calendarEnd = document.getElementById('calendarEnd');
   container.querySelectorAll('.venueCard').forEach(el => el.remove());
@@ -80,14 +96,11 @@ function renderVenueEvents(events, venueMeta) {
       else if (doorsTime) timeDisplay = `Doors ${doorsTime}`;
       else timeDisplay = 'Check Time';
 
-      const titleLink = event.eventUrl || venueMeta?.eventsUrl || null;
-      const titleHtml = titleLink
-        ? `<a href="${titleLink}" target="_blank">${event.title}</a>`
-        : event.title;
+      const ticketLink = safeUrl(event.ticketUrl);
 
       // No ticket URL: an invisible placeholder keeps the columns lined up
-      const linkHtml = event.ticketUrl
-        ? `<div class="ticketLink"><a href="${event.ticketUrl}" target="_blank"><span class="icon" id="opn"></span></a></div>`
+      const linkHtml = ticketLink
+        ? `<div class="ticketLink"><a href="${ticketLink}" target="_blank"><span class="icon" id="opn"></span></a></div>`
         : '<div class="ticketLink isPlaceholder" aria-hidden="true"></div>';
 
       // Same markup/classes as the main calendar's genre chips, so the
@@ -97,16 +110,18 @@ function renderVenueEvents(events, venueMeta) {
       // always show here regardless of what a visitor set elsewhere.
       const genresHtml = (event.genres && event.genres.length > 0)
         ? `<div class="eventGenres">${event.genres.map(g => `
-            <span class="genre-chip" style="--genre-color: ${genreColor(g)}">${genreLabel(g)}</span>
+            <span class="genre-chip" style="--genre-color: ${esc(genreColor(g))}">${esc(genreLabel(g))}</span>
           `).join('')}</div>`
         : '';
 
+      // Clicking the tile opens the event modal; the title is a button so that works from the
+      // keyboard too. The link to the venue's own page is in the modal.
       return `
-        <div class="event" data-event-id="${event.id}">
+        <div class="event opensModal" data-event-id="${esc(event.id)}">
           <div class="eventInfo">
-            <span class="eventName">${titleHtml}</span>
+            <span class="eventName"><button type="button" class="eventNameButton" aria-haspopup="dialog">${esc(event.title)}</button></span>
             <span class="eventTime">${timeDisplay}</span>
-            <span class="eventCost">${event.price ?? 'Check Price'}</span>
+            <span class="eventCost">${esc(event.price ?? 'Check Price')}</span>
             ${genresHtml}
           </div>
           ${linkHtml}
@@ -132,6 +147,10 @@ function renderVenueEvents(events, venueMeta) {
 }
 
 async function loadVenueEvents() {
+  // Only the event modal needs this one, so the show list doesn't wait for it
+  actsReady = fetch('/data/acts.json')
+    .then(res => { if (!res.ok) throw new Error(`acts ${res.status}`); return res.json(); })
+    .catch(e => { console.warn('venue-page.js: could not load acts', e); return null; });
   const [eventsRes, genresRes] = await Promise.all([
     fetch('/data/events.json'),
     fetch('/data/genres.json')
@@ -157,10 +176,11 @@ async function loadVenueEvents() {
       return a.time.localeCompare(b.time);
     });
 
-  renderVenueEvents(events, allData.venues[venueId]);
+  renderVenueEvents(events);
   venueEvents = events;
-  venueName = allData.venues[venueId]?.name || '';
+  venueInfo = allData.venues[venueId] || null;
   attachEventSocial();
+  openLinkedShow();
 }
 
 async function initMap() {
@@ -205,8 +225,11 @@ async function mountVenueHype() {
 // ---------- Hype + comment buttons on each show (same as the calendar) ----------
 // Fills each show's .eventSocial slot; counts for every show load in one batch.
 let venueEvents = [];
-let venueName = '';
+let venueInfo = null;          // this venue's entry in events.json
+let actsReady = null;          // promise of acts.json, for the event modal's performers (null inside if it didn't load)
 let socialRun = 0;
+const showStats = new Map();   // event id → { hypes, comments, hyped }, shared with the event modal
+const tileButtons = new Map(); // event id → that tile's { hype, comment } buttons
 
 async function attachEventSocial() {
   if (!(window.CrwdSocial && window.CrwdCore && CrwdCore.enabled)) return;
@@ -219,27 +242,90 @@ async function attachEventSocial() {
   const stats = await CrwdSocial.loadStats('event', ids);
   if (run !== socialRun) return;
 
-  const byId = new Map(venueEvents.map(e => [e.id, e]));
+  tileButtons.clear();
   slots.forEach(slot => {
     const id = slot.closest('.event').dataset.eventId;
-    const event = byId.get(id);
     const s = stats[id];
-    slot.replaceChildren(CrwdSocial.reactions({
+    showStats.set(id, s);
+    const hype = CrwdSocial.hypeButton({
       type: 'event',
       id: id,
       hypes: s.hypes,
-      comments: s.comments,
       hyped: s.hyped,
-      title: event ? eventContext(event) : null // shown at the top of the comments modal
-    }));
+      onChange: state => showStats.set(id, { ...showStats.get(id), hypes: state.hypes, hyped: state.hyped })
+    });
+    // Comments live in the event modal: this opens it with them showing
+    const comment = CrwdSocial.commentButton({
+      count: s.comments,
+      label: 'show comments',
+      onClick: () => openEventModal(id, true)
+    });
+    tileButtons.set(id, { hype, comment });
+    const wrap = document.createElement('div');
+    wrap.className = 'crwdReactions';
+    wrap.append(hype, comment);
+    slot.replaceChildren(wrap);
   });
 }
+
+// ---------- Event modal (js/crwd-event.js, the same one the calendar opens) ----------
+
+// The address bar gets ?show=<id> while it's open, so Back from an act's page reopens it.
+// Share Event gives out the calendar's link, which keeps working after the show has passed.
+function openEventModal(id, showComments = false) {
+  const event = venueEvents.find(e => e.id === id);
+  if (!event || !window.CrwdEvent) return;
+  setShowInUrl(id);
+  CrwdEvent.open({
+    event: event,
+    venue: venueInfo,
+    acts: actsReady,
+    genreMeta: genreMeta,
+    showComments: showComments,
+    getStats: eventId => showStats.get(eventId),
+    // Hyped or commented in the modal: keep the tile behind it in step
+    onStatsChange: (eventId, next) => {
+      showStats.set(eventId, next);
+      const buttons = tileButtons.get(eventId);
+      if (!buttons) return;
+      buttons.hype.setState({ hypes: next.hypes, hyped: next.hyped });
+      buttons.comment.setCount(next.comments);
+    },
+    shareTitle: eventContext(event),
+    shareUrl: window.location.origin + '/?show=' + encodeURIComponent(id),
+    onClose: () => setShowInUrl(null)
+  });
+}
+
+// Adds ?show= to the address bar, or takes it off (null)
+function setShowInUrl(id) {
+  history.replaceState(history.state, '', window.location.pathname + (id ? '?show=' + encodeURIComponent(id) : ''));
+}
+
+// Page loaded with ?show=<id>: open that show, or just tidy the address if it isn't listed any more
+function openLinkedShow() {
+  const id = new URLSearchParams(window.location.search).get('show');
+  if (!id) return;
+  const tile = document.querySelector(`.event[data-event-id="${CSS.escape(id)}"]`);
+  if (!tile) { setShowInUrl(null); return; }
+  tile.scrollIntoView({ block: 'center' });
+  openEventModal(id);
+}
+
+// Anywhere on a show opens it, except its own links and buttons (tickets, hype, comments)
+document.getElementById('calendarCards').addEventListener('click', function (e) {
+  const tile = e.target.closest('.event');
+  if (!tile) return;
+  const control = e.target.closest('a, button');
+  if (control && !control.classList.contains('eventNameButton')) return;
+  openEventModal(tile.dataset.eventId);
+});
 
 // "OSEES … · Beachland Ballroom · Sun, Oct 19"
 function eventContext(event) {
   const [y, m, d] = event.date.split('-').map(Number);
   const day = new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-  return [event.title, venueName, day].filter(Boolean).join(' · ');
+  return [event.title, venueInfo?.name, day].filter(Boolean).join(' · ');
 }
 
 if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
@@ -247,7 +333,9 @@ if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
   // Signing in or out changes what you've hyped: refresh both the venue's button and the shows'
   CrwdCore.onChange(() => {
     mountVenueHype();
+    showStats.clear(); // its "already hyped" flags belong to the previous user
     attachEventSocial();
+    if (window.CrwdEvent) CrwdEvent.refresh();
   });
 }
 
