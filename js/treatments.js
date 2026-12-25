@@ -20,8 +20,8 @@
 	// Each one gets its own empty layer behind the hero's text. draw(layer, width, height) runs
 	// once the hero is visible, and again whenever the hero changes size.
 	const TREATMENTS = {
-		lights: { className: 'trtLights', draw: drawLights },
-		snow: { className: 'trtSnow', draw: drawSnow }
+		'winter-lights': { className: 'trtLights', draw: drawLights },
+		'winter-snow': { className: 'trtSnow', draw: drawSnow }
 	};
 
 	const hero = document.getElementById('hero');
