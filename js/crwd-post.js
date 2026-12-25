@@ -281,8 +281,10 @@
 			ownerId: item.authorId, // the author can remove comments on their post
 			count: s.comments,      // shown in "Comments (n)" right away
 			onCountChange: (n) => {
+				if (!opts) return; // the post was closed while its comments were loading
 				const next = { ...(opts.getStats(item.id) || { hypes: 0, hyped: false }), comments: n };
 				opts.onStatsChange(item.id, next);
+				if (opts.items[index] !== item) return; // moved to another post: leave its buttons alone
 				commentButtons.forEach((button) => button.setCount(n));
 				// First page is in: the post is tall enough now to scroll the comments right to the top
 				if (jumpPending) {

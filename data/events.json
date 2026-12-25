@@ -773,702 +773,6 @@
   },
   "events": [
     {
-      "id": "forest-city-brewery-2026-12-10-the-new-soft-shoe-live-at-forest-city",
-      "title": "The New Soft Shoe Live at Forest City",
-      "venueId": "forest-city-brewery",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.forestcitybrewery.com/events/2025/11/13/the-new-soft-shoe-live-at-forest-city",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "tribute"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "imposters-theater-2026-12-10-dynamic-duos-improv-night-jam",
-      "title": "Dynamic Duos Improv Night + Jam",
-      "venueId": "imposters-theater",
-      "date": "2026-12-10",
-      "time": "20:00",
-      "doors": null,
-      "price": "$10.00",
-      "performers": [],
-      "eventUrl": "https://www.imposterstheater.com/schedule/dynamic-duos-121026",
-      "ticketUrl": "https://www.imposterstheater.com/schedule/dynamic-duos-121026",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
-      "id": "imposters-theater-2026-12-10-harold-night-diet-steve-fuelperks",
-      "title": "Harold Night - Diet Steve & fuelperks!",
-      "venueId": "imposters-theater",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": "$10.00",
-      "performers": [],
-      "eventUrl": "https://www.imposterstheater.com/schedule/harold-night-121026",
-      "ticketUrl": "https://www.imposterstheater.com/schedule/harold-night-121026",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
-      "title": "Dog Water",
-      "performers": [
-        {
-          "name": "Dog Water",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "cebars",
-      "source": "manual",
-      "manual": true,
-      "id": "cebars-2026-12-10-dog-water",
-      "genres": [
-        "rock"
-      ],
-      "addedAt": "2026-12-04T03:19:01.782Z"
-    },
-    {
-      "title": "Soft Spot: Ladies Night",
-      "performers": [
-        {
-          "name": "Nicnacc",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-10-soft-spot",
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "title": "Open Decks hosted by Unc D & Le Schlippy",
-      "performers": [
-        {
-          "name": "Unc D",
-          "headliner": true
-        },
-        {
-          "name": "Le Schlippy",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "crobar",
-      "source": "manual",
-      "manual": true,
-      "id": "crobar-2026-12-10-open-decks",
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "title": "Ronnie Szucs",
-      "performers": [
-        {
-          "name": "Ronnie Szucs",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "local-bar-strongsville",
-      "source": "manual",
-      "manual": true,
-      "id": "local-bar-strongsville-2026-12-10-ronnie-szucs",
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "title": "John Markovic",
-      "performers": [
-        {
-          "name": "John Markovic",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "quintanas-speakeasy",
-      "source": "manual",
-      "manual": true,
-      "id": "quintanas-speakeasy-2026-12-10-john-markovic",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Ted Riser Hosting Open Mic Jam Night Unplugged",
-      "performers": [
-        {
-          "name": "Ted Riser",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "spirits-willoughby",
-      "source": "manual",
-      "manual": true,
-      "id": "spirits-willoughby-2026-12-10-ted-riser-open-mic-jam-night",
-      "genres": [
-        "singer-songwriter"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "title": "Jacob B. Johnson",
-      "performers": [
-        {
-          "name": "Jacob B. Johnson",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "hyde-park-beachwood",
-      "source": "manual",
-      "manual": true,
-      "id": "hyde-park-beachwood-2026-12-10-jacob-b-johnson",
-      "genres": [],
-      "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "title": "TRIVIA",
-      "performers": [
-        {
-          "name": "TRIVIA",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "chagrin-tavern",
-      "source": "manual",
-      "manual": true,
-      "id": "chagrin-tavern-2026-12-10-trivia",
-      "genres": [
-        "trivia-games"
-      ],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "id": "grog-shop-2026-12-10-war-on-women",
-      "title": "War On Women w/ MakeWar, Wasted Society",
-      "venueId": "grog-shop",
-      "date": "2026-12-10",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": "$28.78",
-      "performers": [
-        {
-          "name": "War On Women",
-          "headliner": true
-        },
-        {
-          "name": "MakeWar",
-          "headliner": false
-        },
-        {
-          "name": "Wasted Society",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://grogshop.gs/tm-event/war-on-women-makewar/",
-      "ticketUrl": "https://www.ticketweb.com/event/war-on-women-makewar-wasted-grog-shop-tickets/14316864?pl=grogshop&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "happy-dog-2026-12-10-after-care-a-queer-dance-party",
-      "title": "After Care - A Queer Dance Party w/ DJs Solace & Darrell Stout - in the Underdog!",
-      "venueId": "happy-dog",
-      "date": "2026-12-10",
-      "time": "21:00",
-      "doors": "20:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "After Care - A Queer Dance Party",
-          "headliner": true
-        },
-        {
-          "name": "DJs Solace & Darrell Stout - in the Underdog!",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://app.opendate.io/e/after-care-a-queer-dance-party-w-djs-solace-darrell-stout-in-the-underdog-december-10-2026-799733?default_theme=true",
-      "ticketUrl": "https://app.opendate.io/e/after-care-a-queer-dance-party-w-djs-solace-darrell-stout-in-the-underdog-december-10-2026-799733?default_theme=true",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "mahalls-2026-12-10-jeff-the-brotherhood",
-      "title": "JEFF the Brotherhood",
-      "venueId": "mahalls",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": "19:00",
-      "price": "$20.00",
-      "performers": [
-        {
-          "name": "Jeff The Brotherhood",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://mahalls20lanes.com/listing/jeff-the-brotherhood/",
-      "ticketUrl": "https://link.dice.fm/F9fee9178806",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "winchester-music-tavern-2026-12-10-tipsy-trivia-xmas-movies",
-      "title": "TIPSY TRIVIA (XMAS MOVIES)",
-      "venueId": "winchester-music-tavern",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": "17:00",
-      "price": "Free",
-      "performers": [
-        {
-          "name": "TIPSY TRIVIA (XMAS MOVIES)",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://thewinchestermusictavern.com/tm-event/tipsy-trivia-xmas-movies/",
-      "ticketUrl": "https://www.ticketweb.com/event/tipsy-trivia-xmas-movies-the-winchester-tickets/15095003",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "trivia-games"
-      ],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-10-wicked-3",
-      "title": "WICKED",
-      "venueId": "playhouse-square",
-      "date": "2026-12-10",
-      "endDate": null,
-      "time": null,
-      "doors": null,
-      "price": null,
-      "room": "KeyBank State Theatre",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "WICKED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/wicked-3",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=137FDF2D-6494-431D-96A6-0AD5E86CD0D76",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-10T10:45:09.829Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-10-1930-a-christmas-carol-9",
-      "title": "A Christmas Carol",
-      "venueId": "playhouse-square",
-      "date": "2026-12-10",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Mimi Ohio Theatre",
-      "presentedBy": "Great Lakes Theater",
-      "performers": [
-        {
-          "name": "A Christmas Carol",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/a-christmas-carol-9",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=058DD088-031D-4785-9786-B5463491E955",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-10-1930-a-motown-christmas-a-musical-revue",
-      "title": "A Motown Christmas (A Musical Revue)",
-      "venueId": "playhouse-square",
-      "date": "2026-12-10",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Hanna Theatre",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "A Motown Christmas (A Musical Revue)",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/a-motown-christmas-a-musical-revue",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=1D0D781D-3F1B-49FF-AB17-DE55D5513BFA",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-10-1930-annie-2",
-      "title": "Annie",
-      "venueId": "playhouse-square",
-      "date": "2026-12-10",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Allen Theatre",
-      "presentedBy": "Cleveland Play House",
-      "performers": [
-        {
-          "name": "Annie",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/annie-2",
-      "ticketUrl": "https://tickets.clevelandplayhouse.com/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=32400E35-8625-45BF-AA7D-EC412C2B4577",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "foundry-concert-club-2026-12-10-open-mic-night-in-the-lounge-every-thursday-3",
-      "title": "OPEN MIC NIGHT IN THE LOUNGE – EVERY THURSDAY!",
-      "venueId": "foundry-concert-club",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "OPEN MIC NIGHT IN THE LOUNGE – EVERY THURSDAY!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/open-mic-night-in-the-lounge-every-thursday-3/",
-      "ticketUrl": "https://www.ticketweb.com/event/open-mic-night-in-the-foundry-lounge-tickets/14450764?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "foundry-concert-club-2026-12-10-cherry-lolitslea-latenightsinmycar-guiche",
-      "title": "CHERRY!, lolitslea, Latenightsinmycar., Guiche",
-      "venueId": "foundry-concert-club",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CHERRY!, lolitslea, Latenightsinmycar., Guiche",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/cherry-lolitslea-latenightsinmycar-guiche/",
-      "ticketUrl": "https://www.ticketweb.com/event/cherry-lolitslea-latenightsinmycar-guiche-the-foundry-tickets/14325154?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "dunlaps-2026-12-10-148772",
-      "title": "Tand",
-      "venueId": "dunlaps-corner-bar",
-      "date": "2026-12-10",
-      "time": "18:00",
-      "doors": "17:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "Tand",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.dunlapsbar.com/events/148772",
-      "ticketUrl": "https://www.dunlapsbar.com/shows/398977",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "id": "hilarities-2026-12-10-1900-143881",
-      "title": "Andy Woodhull",
-      "venueId": "hilarities",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Andy Woodhull",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/143881",
-      "ticketUrl": "https://hilarities.com/shows/387800",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ]
-    },
-    {
-      "id": "van-aken-holiday-sip-shop-2026-12-10",
-      "title": "Holiday Sip & Shop",
-      "venueId": "van-aken-district",
-      "date": "2026-12-10",
-      "time": "16:00",
-      "doors": null,
-      "price": null,
-      "room": "3401 Tuttle Road, Shaker Heights, OH",
-      "performers": [
-        {
-          "name": "Holiday Sip & Shop",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.thevanakendistrict.com/events-at-the-district/holiday-sip-shop-2026-12-10",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "van-aken-kiln-salon-coffee-from-bean-to-cup-2026-12-10",
-      "title": "Kiln Salon: Coffee, From Bean to Cup",
-      "venueId": "van-aken-district",
-      "date": "2026-12-10",
-      "time": "18:30",
-      "doors": null,
-      "price": null,
-      "room": "Kiln Cle",
-      "performers": [
-        {
-          "name": "Kiln Salon: Coffee, From Bean to Cup",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.thevanakendistrict.com/events-at-the-district/kiln-salon-coffee-from-bean-to-cup-2026-12-10",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "id": "treelawn-social-club-2026-12-10-14446394",
-      "title": "The SpYder Stompers",
-      "venueId": "treelawn",
-      "room": "Treelawn Social Club",
-      "date": "2026-12-10",
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "The SpYder Stompers",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.ticketweb.com/event/the-spyder-stompers-treelawn-social-club-tickets/14446394",
-      "ticketUrl": "https://www.ticketweb.com/event/the-spyder-stompers-treelawn-social-club-tickets/14446394",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "bside-2026-12-10-sleigh-the-decks-an-all-female-dj-set",
-      "title": "SLEIGH THE DECKS: AN ALL FEMALE DJ SET",
-      "venueId": "bside-liquor-lounge",
-      "date": "2026-12-10",
-      "time": "22:00",
-      "doors": "22:00",
-      "price": "$12.59",
-      "performers": [
-        {
-          "name": "SLEIGH THE DECKS: AN ALL FEMALE DJ SET",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://bsideliquorlounge.com/tm-event/sleigh-the-decks-an-all-female-dj-set/",
-      "ticketUrl": "https://www.ticketweb.com/event/sleigh-the-decks-an-all-b-side-lounge-tickets/14444604?theme=bsll",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "no-class-2026-12-10-holiday-art-market",
-      "title": "HOLIDAY ART MARKET",
-      "venueId": "no-class",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Support local artists this holiday season at No Class! Featuring works from Artcore DIY, Marquis Gaylord, Floyd Magnets, Forest Witch Oddities, and more TBA. If you are interested in vending please email Emma@noclasscle.com. There is no charge to vend so please be wary of online scammers.",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/holiday-art-market",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "event"
-      ],
-      "addedAt": "2026-11-19T09:32:08.806Z"
-    },
-    {
-      "id": "reithoffers-2026-12-10-karaoke-night",
-      "title": "Karaoke Night",
-      "venueId": "reithoffers",
-      "date": "2026-12-10",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/karaoke-night-2026-12-10-18-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/karaoke-night-2026-12-10-18-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "karaoke"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "reithoffers-2026-12-10-paint-your-pet-with-alice-mullins",
-      "title": "Paint Your Pet with Alice Mullins",
-      "venueId": "reithoffers",
-      "date": "2026-12-10",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/paint-your-pet-with-alice-mullins",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/paint-your-pet-with-alice-mullins",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "cleveland-museum-of-art-2026-12-10-a-john-waters-christmas",
-      "title": "“A John Waters Christmas”",
-      "venueId": "cleveland-museum-of-art",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "“A John Waters Christmas”",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.clevelandart.org/events/john-waters-christmas",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "jenks-1929-2026-12-10-1900-gold-tones",
-      "title": "Gold Tones",
-      "venueId": "jenks-1929",
-      "date": "2026-12-10",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Gold Tones",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
       "id": "bop-stop-2026-12-11-bobby-selvaggios-hope-project-bop-stop",
       "title": "Bobby Selvaggio's Hope Project",
       "venueId": "bop-stop",
@@ -6877,27 +6181,6 @@
       ]
     },
     {
-      "id": "no-class-2026-12-16-closed-12-16-26",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2026-12-16",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-16-26",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
       "id": "cleveland-orchestra-6a4fea7b883c5d501349e4e3",
       "title": "It’s a Wonderful Life in Concert",
       "venueId": "cleveland-orchestra",
@@ -6937,22 +6220,6 @@
         "trivia-games"
       ],
       "addedAt": "2026-11-05T10:44:41.944Z"
-    },
-    {
-      "id": "reithoffers-2026-12-16-hoff-s-closed-for-private-event",
-      "title": "Hoff's Closed For Private Event",
-      "venueId": "reithoffers",
-      "date": "2026-12-16",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/hoffs-closed-for-private-event",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/hoffs-closed-for-private-event",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
     },
     {
       "id": "cleveland-museum-of-art-2026-12-16-in-four-voices-americana",
@@ -13246,48 +12513,6 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
-      "id": "foundry-concert-club-2026-12-23-cocktail-night-industry-night",
-      "title": "COCKTAIL NIGHT/INDUSTRY NIGHT",
-      "venueId": "foundry-concert-club",
-      "date": "2026-12-23",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "COCKTAIL NIGHT/INDUSTRY NIGHT",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/cocktail-night-industry-night/",
-      "ticketUrl": "https://www.ticketweb.com/event/cocktail-nightindustry-night-foundry-lounge-tickets/15091273?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "id": "no-class-2026-12-23-closed-12-23-26",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2026-12-23",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-23-26",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
       "id": "forest-city-brewery-2026-12-23-plant-bingo-at-fcb",
       "title": "Plant Bingo at FCB",
       "venueId": "forest-city-brewery",
@@ -13324,24 +12549,6 @@
       "addedAt": "2026-10-29T11:24:13.689Z"
     },
     {
-      "id": "grindstone-tap-house-3795969-2026-12-23",
-      "title": "Jeopardy Bar Leagues!!!",
-      "venueId": "grindstone-tap-house",
-      "date": "2026-12-23",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://grindstonetaphouse.com/events",
-      "ticketUrl": "https://grindstonetaphouse.com/events",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "trivia-games"
-      ],
-      "addedAt": "2026-11-05T10:44:41.944Z"
-    },
-    {
       "id": "grindstone-tap-house-3814437-2026-12-23",
       "title": "Jeopardy Bar Leagues!!!",
       "venueId": "grindstone-tap-house",
@@ -13358,27 +12565,6 @@
         "trivia-games"
       ],
       "addedAt": "2026-11-05T10:44:41.944Z"
-    },
-    {
-      "id": "visible-voice-books-2026-12-23-roots-vinny-g",
-      "title": "ROOTS: MASTERS OF AMERICAN MUSIC CELEBRATES Vince Guaraldi",
-      "venueId": "visible-voice-books",
-      "date": "2026-12-23",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "ROOTS: MASTERS OF AMERICAN MUSIC CELEBRATES Vince Guaraldi",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.visiblevoicebooks.com/calendar-of-events/roots-vinny-g",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
     },
     {
       "title": "Chris Hatton",
@@ -13496,6 +12682,66 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
+      "id": "foundry-concert-club-2026-12-23-cocktail-night-industry-night",
+      "title": "COCKTAIL NIGHT/INDUSTRY NIGHT",
+      "venueId": "foundry-concert-club",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "COCKTAIL NIGHT/INDUSTRY NIGHT",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.foundryconcertclub.com/tm-event/cocktail-night-industry-night/",
+      "ticketUrl": "https://www.ticketweb.com/event/cocktail-nightindustry-night-foundry-lounge-tickets/15091273?pl=thefoundry&REFID=clientsitewp",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-08T06:52:00.955Z"
+    },
+    {
+      "id": "grindstone-tap-house-3795969-2026-12-23",
+      "title": "Jeopardy Bar Leagues!!!",
+      "venueId": "grindstone-tap-house",
+      "date": "2026-12-23",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [],
+      "eventUrl": "https://grindstonetaphouse.com/events",
+      "ticketUrl": "https://grindstonetaphouse.com/events",
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "trivia-games"
+      ],
+      "addedAt": "2026-11-05T10:44:41.944Z"
+    },
+    {
+      "id": "visible-voice-books-2026-12-23-roots-vinny-g",
+      "title": "ROOTS: MASTERS OF AMERICAN MUSIC CELEBRATES Vince Guaraldi",
+      "venueId": "visible-voice-books",
+      "date": "2026-12-23",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "ROOTS: MASTERS OF AMERICAN MUSIC CELEBRATES Vince Guaraldi",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.visiblevoicebooks.com/calendar-of-events/roots-vinny-g",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-11-11T22:50:35.637Z"
+    },
+    {
       "id": "grog-shop-2026-12-23-the-modern-electric-northcoast-christmas",
       "title": "The Modern Electric Northcoast Christmas w/ Grumpy Plum, Jack Lutz",
       "venueId": "grog-shop",
@@ -13523,6 +12769,7 @@
       "manual": false,
       "genres": [
         "indie",
+        "rock",
         "pop",
         "punk-ska"
       ],
@@ -13595,29 +12842,6 @@
         "trivia-games"
       ],
       "addedAt": "2026-12-22T18:24:22.983Z"
-    },
-    {
-      "id": "hilarities-2026-12-23-1700-149492",
-      "title": "Closed For The Holidays!",
-      "venueId": "hilarities",
-      "date": "2026-12-23",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Closed For The Holidays!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/149492",
-      "ticketUrl": "https://hilarities.com/shows/400511",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ],
-      "addedAt": "2026-12-17T11:23:32.072Z"
     },
     {
       "id": "van-aken-christmas-bells-december-kettlebell-bootcamp-2026-12-23",
@@ -13920,46 +13144,67 @@
       "genres": []
     },
     {
-      "id": "collision-bend-cleveland-2026-12-24-cleveland-closed-for-holidays-57975",
-      "title": "Cleveland Closed for Holidays",
-      "venueId": "collision-bend-cleveland",
+      "id": "hofbrauhaus-2026-12-24-christmas-eve-with-the-hermit-orchestra-wx65c-jhrbd-kj4hj",
+      "title": "Christmas Eve with the Hermit Orchestra",
+      "venueId": "hofbrauhaus-cleveland",
       "date": "2026-12-24",
-      "time": "11:00",
+      "time": "10:00",
       "doors": null,
       "price": null,
       "performers": [
         {
-          "name": "Cleveland Closed for Holidays",
+          "name": "Christmas Eve with the Hermit Orchestra",
           "headliner": true
         }
       ],
-      "eventUrl": "https://collisionbendbrewery.com/events/cleveland-closed-for-holidays-57975",
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/christmas-eve-with-the-hermit-orchestra-wx65c-jhrbd-kj4hj",
       "ticketUrl": null,
       "source": "scrape",
       "manual": false,
       "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
+      "addedAt": "2026-11-04T18:22:12.127Z"
     },
     {
-      "id": "collision-bend-euclid-2026-12-24-euclid-closed-for-the-holidays-57979",
-      "title": "Euclid Closed for the Holidays",
-      "venueId": "collision-bend-euclid",
+      "id": "no-class-2026-12-24-open-x-mas-eve-2026",
+      "title": "OPEN X-MAS EVE",
+      "venueId": "no-class",
       "date": "2026-12-24",
-      "time": "11:00",
+      "time": "19:00",
       "doors": null,
       "price": null,
       "performers": [
         {
-          "name": "Euclid Closed for the Holidays",
+          "name": "OPEN X-MAS EVE",
           "headliner": true
         }
       ],
-      "eventUrl": "https://collisionbendbrewery.com/events/euclid-closed-for-the-holidays-57979",
+      "eventUrl": "https://www.noclasscle.com/events/open-x-mas-eve-2026",
       "ticketUrl": null,
       "source": "scrape",
       "manual": false,
       "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
+      "addedAt": "2026-12-01T01:09:11.843Z"
+    },
+    {
+      "title": "Kristin Pepper",
+      "performers": [
+        {
+          "name": "Kristin Pepper",
+          "headliner": true
+        }
+      ],
+      "date": "2026-12-24",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "hyde-park-beachwood",
+      "source": "manual",
+      "manual": true,
+      "id": "hyde-park-beachwood-2026-12-24-kristin-pepper",
+      "genres": [],
+      "addedAt": "2026-12-03T11:50:06.921Z"
     },
     {
       "id": "playhouse-square-2026-12-24-wicked-3",
@@ -14010,50 +13255,6 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
-      "id": "hilarities-2026-12-24-1700-149492",
-      "title": "Closed For The Holidays!",
-      "venueId": "hilarities",
-      "date": "2026-12-24",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Closed For The Holidays!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/149492",
-      "ticketUrl": "https://hilarities.com/shows/400512",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ],
-      "addedAt": "2026-12-17T11:23:32.072Z"
-    },
-    {
-      "id": "hofbrauhaus-2026-12-24-christmas-eve-with-the-hermit-orchestra-wx65c-jhrbd-kj4hj",
-      "title": "Christmas Eve with the Hermit Orchestra",
-      "venueId": "hofbrauhaus-cleveland",
-      "date": "2026-12-24",
-      "time": "10:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Christmas Eve with the Hermit Orchestra",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.hofbrauhauscleveland.com/events/christmas-eve-with-the-hermit-orchestra-wx65c-jhrbd-kj4hj",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-04T18:22:12.127Z"
-    },
-    {
       "id": "the-ivy-2026-12-24-eve-yrz49s",
       "title": "NO CURFEW w/ Poizon",
       "venueId": "the-ivy",
@@ -14096,27 +13297,6 @@
       "addedAt": "2026-12-17T11:23:32.072Z"
     },
     {
-      "id": "no-class-2026-12-24-open-x-mas-eve-2026",
-      "title": "OPEN X-MAS EVE",
-      "venueId": "no-class",
-      "date": "2026-12-24",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "OPEN X-MAS EVE",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/open-x-mas-eve-2026",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
       "id": "cleveland-orchestra-6b12db60a835dd21b77596ee",
       "title": "Final week! 2x for music",
       "venueId": "cleveland-orchestra",
@@ -14141,22 +13321,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "reithoffers-2026-12-24-closed-for-holiday-break",
-      "title": "CLOSED FOR HOLIDAY BREAK",
-      "venueId": "reithoffers",
-      "date": "2026-12-24",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-24-17-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-24-17-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-10T10:45:09.829Z"
-    },
-    {
       "id": "jenks-1929-2026-12-24-1200-justin-curry",
       "title": "Justin Curry",
       "venueId": "jenks-1929",
@@ -14176,27 +13340,6 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-22T18:24:22.983Z"
-    },
-    {
-      "title": "Kristin Pepper",
-      "performers": [
-        {
-          "name": "Kristin Pepper",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-24",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "hyde-park-beachwood",
-      "source": "manual",
-      "manual": true,
-      "id": "hyde-park-beachwood-2026-12-24-kristin-pepper",
-      "genres": [],
-      "addedAt": "2026-12-03T11:50:06.921Z"
     },
     {
       "id": "beachland-ballroom-2026-12-25-blue-lunch-x-mas-night-latke-party",
@@ -14228,71 +13371,6 @@
       "addedAt": "2026-11-19T09:32:08.806Z"
     },
     {
-      "id": "collision-bend-cleveland-2026-12-25-cleveland-closed-for-holidays-1-57977",
-      "title": "Cleveland Closed for Holidays",
-      "venueId": "collision-bend-cleveland",
-      "date": "2026-12-25",
-      "time": "11:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Cleveland Closed for Holidays",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://collisionbendbrewery.com/events/cleveland-closed-for-holidays-1-57977",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "collision-bend-euclid-2026-12-25-euclid-closed-for-the-holidays-1-57981",
-      "title": "Euclid Closed for the Holidays",
-      "venueId": "collision-bend-euclid",
-      "date": "2026-12-25",
-      "time": "11:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Euclid Closed for the Holidays",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://collisionbendbrewery.com/events/euclid-closed-for-the-holidays-1-57981",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "hilarities-2026-12-25-1700-149492",
-      "title": "Closed For The Holidays!",
-      "venueId": "hilarities",
-      "date": "2026-12-25",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Closed For The Holidays!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/149492",
-      "ticketUrl": "https://hilarities.com/shows/400513",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ],
-      "addedAt": "2026-12-17T11:23:32.072Z"
-    },
-    {
       "id": "no-class-2026-12-25-marquis-gaylords-odditorium-12-25-26-woke-christmas",
       "title": "MARQUIS GAYLORD'S ODDITORIUM",
       "venueId": "no-class",
@@ -14312,42 +13390,6 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "reithoffers-2026-12-25-closed-for-holiday-break",
-      "title": "CLOSED FOR HOLIDAY BREAK",
-      "venueId": "reithoffers",
-      "date": "2026-12-25",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-25-17-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-25-17-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-10T10:45:09.829Z"
-    },
-    {
-      "id": "jenks-1929-2026-12-25-allday-closed",
-      "title": "Closed",
-      "venueId": "jenks-1929",
-      "date": "2026-12-25",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Closed",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
     },
     {
       "title": "DJ Herb Funky",
@@ -14719,6 +13761,30 @@
       "genres": []
     },
     {
+      "id": "playhouse-square-2026-12-26-wicked-3",
+      "title": "WICKED",
+      "venueId": "playhouse-square",
+      "date": "2026-12-26",
+      "endDate": null,
+      "time": null,
+      "doors": null,
+      "price": null,
+      "room": "KeyBank State Theatre",
+      "presentedBy": null,
+      "performers": [
+        {
+          "name": "WICKED",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/wicked-3",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=137FDF2D-6494-431D-96A6-0AD5E86CD0D76",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
       "id": "playhouse-square-2026-12-26-1400-annie-2",
       "title": "Annie",
       "venueId": "playhouse-square",
@@ -15046,22 +14112,6 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-11-19T09:32:08.806Z"
-    },
-    {
-      "id": "reithoffers-2026-12-26-closed-for-holiday-break",
-      "title": "CLOSED FOR HOLIDAY BREAK",
-      "venueId": "reithoffers",
-      "date": "2026-12-26",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-26-17-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/closed-for-holiday-break-2026-12-26-17-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
       "id": "visible-voice-books-2026-12-26-saturday-sessions-mike-sopko",
@@ -17129,27 +16179,6 @@
       ]
     },
     {
-      "id": "no-class-2026-12-30-closed-12-30-26",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2026-12-30",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
       "id": "grindstone-tap-house-3814437-2026-12-30",
       "title": "Jeopardy Bar Leagues!!!",
       "venueId": "grindstone-tap-house",
@@ -17687,7 +16716,7 @@
         }
       ],
       "eventUrl": "https://hilarities.com/events/145652",
-      "ticketUrl": "https://hilarities.com/shows/391975",
+      "ticketUrl": null,
       "source": "scrape",
       "manual": false,
       "genres": [
@@ -17930,7 +16959,7 @@
     },
     {
       "id": "grindstone-tap-house-3696767-2026-12-31",
-      "title": "Zoomies!!",
+      "title": "Come join us for the Zoomies and a great New Years Eve Party!!!!",
       "venueId": "grindstone-tap-house",
       "date": "2026-12-31",
       "time": "21:00",
@@ -20305,27 +19334,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "no-class-2027-01-05-closed-12-30-26-9hwkz-exhhf",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-05",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-exhhf",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
       "id": "imposters-theater-2027-01-05-improv-level-2",
       "title": "Improv Level 2",
       "venueId": "imposters-theater",
@@ -20677,27 +19685,6 @@
         "karaoke"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "no-class-2027-01-06-closed-12-30-26-9hwkz",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-06",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
     },
     {
       "id": "imposters-theater-2027-01-06-standup-basics-4-week-workshop-with-bill-squire",
@@ -21219,22 +20206,6 @@
         "comedy"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "reithoffers-2027-01-07-hoff-s-closed-for-private-event",
-      "title": "Hoff's Closed For Private Event",
-      "venueId": "reithoffers",
-      "date": "2027-01-07",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/hoffs-closed-for-private-event-2",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/hoffs-closed-for-private-event-2",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-17T11:23:32.072Z"
     },
     {
       "title": "Line Dancing Lessons & Open Dance",
@@ -23806,27 +22777,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "no-class-2027-01-12-closed-12-30-26-9hwkz-lebjk-7ccdz",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-12",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-7ccdz",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
       "id": "spotlight-comedy-open-mic-2027-01-12",
       "title": "Comedy Open Mic",
       "venueId": "spotlight-cle",
@@ -24125,27 +23075,6 @@
         "karaoke"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "no-class-2027-01-13-closed-12-30-26-9hwkz-lebjk",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-13",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
     },
     {
       "id": "grindstone-tap-house-3814437-2027-01-13",
@@ -27671,27 +26600,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "no-class-2027-01-19-closed-12-30-26-9hwkz-lebjk-2z8jg-9z4ez",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-19",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-2z8jg-9z4ez",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
       "id": "cleveland-orchestra-69de9e9fb8d755d6796e4d16",
       "title": "Carnegie Hall - Beethoven’s Missa Solemnis",
       "venueId": "cleveland-orchestra",
@@ -27986,27 +26894,6 @@
         "karaoke"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "no-class-2027-01-20-closed-12-30-26-9hwkz-lebjk-2z8jg",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-20",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-2z8jg",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
     },
     {
       "id": "cleveland-orchestra-69dea011f6624b54fd00dcbf",
@@ -30559,6 +29446,102 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
+      "id": "playhouse-square-2027-01-24-1300-mamma-mia-2",
+      "title": "MAMMA MIA!",
+      "venueId": "playhouse-square",
+      "date": "2027-01-24",
+      "endDate": null,
+      "time": "13:00",
+      "doors": null,
+      "price": null,
+      "room": "Connor Palace",
+      "presentedBy": "KeyBank Broadway Series",
+      "performers": [
+        {
+          "name": "MAMMA MIA!",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/mamma-mia-2",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=9FEBB4F7-C5AA-4493-964B-DD4B20822EEF",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
+      "id": "playhouse-square-2027-01-24-1830-mamma-mia-2",
+      "title": "MAMMA MIA!",
+      "venueId": "playhouse-square",
+      "date": "2027-01-24",
+      "endDate": null,
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "room": "Connor Palace",
+      "presentedBy": "KeyBank Broadway Series",
+      "performers": [
+        {
+          "name": "MAMMA MIA!",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/mamma-mia-2",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=9FEBB4F7-C5AA-4493-964B-DD4B20822EEF",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
+      "id": "playhouse-square-2027-01-24-1100-blueys-big-play-2",
+      "title": "Bluey’s Big Play",
+      "venueId": "playhouse-square",
+      "date": "2027-01-24",
+      "endDate": null,
+      "time": "11:00",
+      "doors": null,
+      "price": null,
+      "room": "KeyBank State Theatre",
+      "presentedBy": null,
+      "performers": [
+        {
+          "name": "Bluey’s Big Play",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/blueys-big-play-2",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=49555047-715B-410F-B050-20200E419C2C",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
+      "id": "playhouse-square-2027-01-24-1500-blueys-big-play-2",
+      "title": "Bluey’s Big Play",
+      "venueId": "playhouse-square",
+      "date": "2027-01-24",
+      "endDate": null,
+      "time": "15:00",
+      "doors": null,
+      "price": null,
+      "room": "KeyBank State Theatre",
+      "presentedBy": null,
+      "performers": [
+        {
+          "name": "Bluey’s Big Play",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/blueys-big-play-2",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=49555047-715B-410F-B050-20200E419C2C",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
       "id": "hilarities-2027-01-24-1900-143882",
       "title": "Nate Craig",
       "venueId": "hilarities",
@@ -31110,27 +30093,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "no-class-2027-01-26-closed-12-30-26-9hwkz-lebjk-2z8jg-9z4ez-p79ze",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-26",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-2z8jg-9z4ez-p79ze",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
       "id": "cleveland-orchestra-6b1080fdaab4461beaa79ce5",
       "title": "Beethoven’s Fifth Symphony",
       "venueId": "cleveland-orchestra",
@@ -31420,48 +30382,6 @@
         "karaoke"
       ],
       "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "no-class-2027-01-27-closed-12-30-26-9hwkz-lebjk-2z8jg-mw9rj",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-27",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-2z8jg-mw9rj",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
-      "id": "no-class-2027-01-27-closed-12-30-26-9hwkz-lebjk-2z8jg-pfg7j",
-      "title": "CLOSED",
-      "venueId": "no-class",
-      "date": "2027-01-27",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "CLOSED",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/closed-12-30-26-9hwkz-lebjk-2z8jg-pfg7j",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-24T08:15:28.340Z"
     },
     {
       "id": "cleveland-orchestra-6b103ca25e69562d95fce1f5",
@@ -35757,6 +34677,27 @@
         "experimental"
       ],
       "addedAt": "2026-11-11T22:50:35.637Z"
+    },
+    {
+      "id": "cleveland-museum-of-art-2027-02-05-mix-heritage-soul-rhythm-and-jazz",
+      "title": "MIX: Heritage— Soul, Rhythm, and Jazz",
+      "venueId": "cleveland-museum-of-art",
+      "date": "2027-02-05",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "MIX: Heritage— Soul, Rhythm, and Jazz",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.clevelandart.org/events/mix-heritage-soul-rhythm-and-jazz",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
     },
     {
       "title": "Three Day Weekend",
@@ -48694,27 +47635,6 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "foundry-concert-club-2027-03-16-suspectable-an-artist-speakeasy-18",
-      "title": "SUSPECTABLE – AN ARTIST SPEAKEASY",
-      "venueId": "foundry-concert-club",
-      "date": "2027-03-16",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "SUSPECTABLE – AN ARTIST SPEAKEASY",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/suspectable-an-artist-speakeasy-18/",
-      "ticketUrl": "https://www.ticketweb.com/event/suspectable-an-artist-foundry-lounge-tickets/14440474?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
       "id": "foundry-concert-club-2027-03-16-versus-me-twist-it",
       "title": "Versus Me, Twist It, Featherweight",
       "venueId": "foundry-concert-club",
@@ -48730,6 +47650,27 @@
       ],
       "eventUrl": "https://www.foundryconcertclub.com/tm-event/versus-me-twist-it/",
       "ticketUrl": "https://www.ticketweb.com/event/versus-me-twist-it-featherweight-the-foundry-tickets/15101453?pl=thefoundry&REFID=clientsitewp",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-11-11T22:50:35.637Z"
+    },
+    {
+      "id": "foundry-concert-club-2027-03-16-suspectable-an-artist-speakeasy-18",
+      "title": "SUSPECTABLE – AN ARTIST SPEAKEASY",
+      "venueId": "foundry-concert-club",
+      "date": "2027-03-16",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "SUSPECTABLE – AN ARTIST SPEAKEASY",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.foundryconcertclub.com/tm-event/suspectable-an-artist-speakeasy-18/",
+      "ticketUrl": "https://www.ticketweb.com/event/suspectable-an-artist-foundry-lounge-tickets/14440474?pl=thefoundry&REFID=clientsitewp",
       "source": "scrape",
       "manual": false,
       "genres": [],
@@ -49326,7 +48267,7 @@
       "time": "19:30",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/est-gee/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/est-gee/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -49775,7 +48716,7 @@
       "time": "21:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/house-party-a-sweaty-love-letter-to-the-2010s-rager/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/house-party-a-sweaty-love-letter-to-the-2010s-rager/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -50179,7 +49120,7 @@
       "time": "19:30",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/haken-in-a-fever-dream-tour/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/haken-in-a-fever-dream-tour/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -52662,27 +51603,6 @@
       "genres": []
     },
     {
-      "id": "foundry-concert-club-2027-03-30-suspectable-an-artist-speakeasy-20",
-      "title": "SUSPECTABLE – AN ARTIST SPEAKEASY",
-      "venueId": "foundry-concert-club",
-      "date": "2027-03-30",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "SUSPECTABLE – AN ARTIST SPEAKEASY",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/suspectable-an-artist-speakeasy-20/",
-      "ticketUrl": "https://www.ticketweb.com/event/suspectable-an-artist-foundry-lounge-tickets/14440584?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
       "id": "foundry-concert-club-2027-03-30-haywire-dark-thoughts-gvllow",
       "title": "Haywire, Dark Thoughts, Gvllow",
       "venueId": "foundry-concert-club",
@@ -52698,6 +51618,27 @@
       ],
       "eventUrl": "https://www.foundryconcertclub.com/tm-event/haywire-dark-thoughts-gvllow/",
       "ticketUrl": "https://www.ticketweb.com/event/haywire-dark-thoughts-gvllow-the-foundry-tickets/14404874?pl=thefoundry&REFID=clientsitewp",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-10-29T11:24:13.689Z"
+    },
+    {
+      "id": "foundry-concert-club-2027-03-30-suspectable-an-artist-speakeasy-20",
+      "title": "SUSPECTABLE – AN ARTIST SPEAKEASY",
+      "venueId": "foundry-concert-club",
+      "date": "2027-03-30",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "SUSPECTABLE – AN ARTIST SPEAKEASY",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.foundryconcertclub.com/tm-event/suspectable-an-artist-speakeasy-20/",
+      "ticketUrl": "https://www.ticketweb.com/event/suspectable-an-artist-foundry-lounge-tickets/14440584?pl=thefoundry&REFID=clientsitewp",
       "source": "scrape",
       "manual": false,
       "genres": [],
@@ -53411,7 +52352,7 @@
       "time": "19:30",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/elder/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/elder/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -54720,7 +53661,7 @@
       "time": "21:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/infekt/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/infekt/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -54981,7 +53922,7 @@
       "time": "19:30",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/project-pat/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/project-pat/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -55696,7 +54637,7 @@
       "time": "21:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/afrobeats-to-the-world/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/afrobeats-to-the-world/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -56179,7 +55120,7 @@
       "time": "20:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/the-brothers-comatose/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/the-brothers-comatose/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -56694,6 +55635,27 @@
       ]
     },
     {
+      "id": "jenks-1929-2027-04-23-1900-jeff-miller",
+      "title": "Jeff Miller",
+      "venueId": "jenks-1929",
+      "date": "2027-04-23",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Jeff Miller",
+          "headliner": true
+        }
+      ],
+      "eventUrl": null,
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
       "id": "odeon-2027-04-23-gza-performing-liquid-swords-w-live-band-the-phunky-nomads",
       "venueId": "odeon",
       "title": "GZA: Performing Liquid Swords w/ Live Band The Phunky Nomads",
@@ -56701,7 +55663,7 @@
       "time": "20:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/gza-performing-liquid-swords-with-a-live-band/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/gza-performing-liquid-swords-with-a-live-band/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -57287,7 +56249,7 @@
       "time": "20:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/rearview-a-tribute-to-pearl-jam/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/rearview-a-tribute-to-pearl-jam/",
       "genres": [
         "tribute"
       ],
@@ -58434,6 +57396,27 @@
       "genres": []
     },
     {
+      "id": "winchester-music-tavern-2027-05-08-cryptkicker-w-after-the-apocalypse-trunk-ride",
+      "title": "Cryptkicker W/ After The Apocalypse + Trunk Ride",
+      "venueId": "winchester-music-tavern",
+      "date": "2027-05-08",
+      "time": "20:00",
+      "doors": "19:00",
+      "price": "$0.00 - $43.75",
+      "performers": [
+        {
+          "name": "Cryptkicker W/ After The Apocalypse + Trunk Ride",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://thewinchestermusictavern.com/tm-event/cryptkicker-w-after-the-apocalypse-trunk-ride/",
+      "ticketUrl": "https://www.ticketweb.com/event/cryptkicker-w-after-the-apocalypse-the-winchester-tickets/15140893",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
       "id": "welcome-to-the-farm-booking_01M3YVC385VTAJ5Q740M9KVXVY",
       "title": "Dave Hinrich",
       "venueId": "welcome-to-the-farm",
@@ -58556,7 +57539,7 @@
       "time": "19:30",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/jump-americas-van-halen-experience/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/jump-americas-van-halen-experience/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -59147,7 +58130,7 @@
       "time": "20:00",
       "doors": null,
       "price": null,
-      "url": "https://odeoncleveland.com/tm-event/blondshell-scaring-strangers-tour/",
+      "eventUrl": "https://odeoncleveland.com/tm-event/blondshell-scaring-strangers-tour/",
       "genres": [],
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
@@ -61904,29 +60887,6 @@
         "comedy"
       ],
       "addedAt": "2026-12-22T18:24:22.983Z"
-    },
-    {
-      "id": "bside-2027-12-23-shit-show-karaoke-38",
-      "title": "SHIT SHOW KARAOKE",
-      "venueId": "bside-liquor-lounge",
-      "date": "2027-12-23",
-      "time": "22:00",
-      "doors": "22:00",
-      "price": "Free",
-      "performers": [
-        {
-          "name": "SHIT SHOW KARAOKE",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://bsideliquorlounge.com/tm-event/shit-show-karaoke-38/",
-      "ticketUrl": "https://www.ticketweb.com/event/shit-show-karaoke-b-side-lounge-tickets/14243704?theme=bsll",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "karaoke"
-      ],
-      "addedAt": "2026-12-24T08:15:28.340Z"
     }
   ]
 }

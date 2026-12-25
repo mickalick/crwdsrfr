@@ -162,7 +162,7 @@
 		const eventList = (events && events.events) || [];
 		const eventsById = {};
 		eventList.forEach(function (e) { eventsById[e.id] = e; });
-		return { events: eventList, eventsById: eventsById, venues: (events && events.venues) || {}, actsById: actsById };
+		return { eventsFailed: !events, events: eventList, eventsById: eventsById, venues: (events && events.venues) || {}, actsById: actsById };
 	}
 
 	// Same rule as the Acts page: a performer named exactly like the act (or an alias),
@@ -437,7 +437,7 @@
 
 		if (r.event_id) {
 			const ev = cat.eventsById[r.event_id];
-			return { line: richLine('lnCardLine', line), title: ev ? ev.title : 'A show that\'s no longer listed', href: showUrl(r.event_id) };
+			return { line: richLine('lnCardLine', line), title: ev ? ev.title : cat.eventsFailed ? 'A show' : 'A show that\'s no longer listed', href: showUrl(r.event_id) };
 		}
 		return {
 			line: richLine('lnCardLine', line),
@@ -452,6 +452,12 @@
 
 	async function renderUpcoming(cat) {
 		const sec = accordion(els.upcoming, 'upcoming', 'Hyped & Upcoming', 'hype', 'All of your hyped shows coming up.');
+		// Without this, a failed load would look like every hype was gone
+		if (cat.eventsFailed) {
+			sec.body.appendChild(el('p', 'lnNote', 'Your hyped shows couldn\'t load right now. Try refreshing the page.'));
+			sec.setOpen(true);
+			return;
+		}
 		const { data, error } = await core.sb.from('item_hypes').select('item_id').eq('kind', 'event');
 		if (error) {
 			console.error('[lineup]', error);
@@ -716,6 +722,7 @@
 		wavesHead.append(headIcon('waves'), 'Waves');
 		mount.appendChild(wavesHead);
 		mount.appendChild(el('p', 'lnNote', 'The latest from your hyped Venues, Acts, and SRFRs. Displays up to ' + WAVE_DAYS + ' days of activity.'));
+		if (cat.eventsFailed) mount.appendChild(el('p', 'lnNote', 'Newly added shows couldn\'t load right now. Try refreshing the page.'));
 		// Search: act names, venue names and usernames (resets each visit, like the Board's)
 		const search = el('div', 'lnSearch');
 		const searchInput = el('input', 'lnSearchInput');
@@ -934,7 +941,7 @@
 		if (!m) return null;
 		const src = m.type === 'video' ? m.thumb : m.src;
 		if (!src) return null;
-		if (src.charAt(0) === '/') return src; // the site's own Board files
+		if (/^\/(?![\/\\])/.test(src)) return src; // the site's own Board files ("//other-site.com" isn't one)
 		return core.sb.storage.from('post-media').getPublicUrl(src).data.publicUrl;
 	}
 

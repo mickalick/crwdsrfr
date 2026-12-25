@@ -58,6 +58,7 @@
 	let filteredVenues = [];
 	let loaded = false;
 	let currentSearch = '';
+	let searchTimer = null; // waits for a pause in typing before searching
 	const selectedTypes = new Set();
 	const selectedAreas = new Set();
 	const expandedGroups = { type: false, area: false };
@@ -146,6 +147,7 @@
 	}
 
 	function applyFilters(fade) {
+		clearTimeout(searchTimer); // this run already covers any search still waiting
 		const term = currentSearch.trim().toLowerCase();
 		filteredVenues = venues
 			.filter((v) => venueMatchesSearch(v, term) && venueMatchesFilters(v))
@@ -156,8 +158,10 @@
 
 		// Same quick fade as the Board grid when the list is what's showing
 		if (fade !== false && selectedView === 'list') {
-			$(resultsEl).fadeTo(150, 0, function () {
-				try { renderList(); } finally { $(resultsEl).fadeTo(150, 1); }
+			// stop(true) drops any fades still waiting, so only the newest results are drawn.
+			// applyView() is in case the one dropped was a List/Map switch.
+			$(resultsEl).stop(true).fadeTo(150, 0, function () {
+				try { applyView(); renderList(); } finally { $(resultsEl).fadeTo(150, 1); }
 			});
 		} else {
 			renderList();
@@ -553,7 +557,8 @@
 	searchInput.addEventListener('input', function () {
 		currentSearch = this.value;
 		searchWrapper.classList.toggle('hasValue', currentSearch.trim() !== '');
-		if (loaded) applyFilters();
+		clearTimeout(searchTimer);
+		searchTimer = setTimeout(() => { if (loaded) applyFilters(); }, 150);
 	});
 
 	searchInput.addEventListener('keydown', function (e) {

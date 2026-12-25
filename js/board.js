@@ -92,7 +92,7 @@
 
 	function mediaUrl(src) {
 		if (!src) return '';
-		if (src.charAt(0) === '/') return src; // the site's own /board/ files
+		if (/^\/(?![\/\\])/.test(src)) return src; // the site's own /board/ files ("//other-site.com" isn't one)
 		const core = window.CrwdCore;
 		if (!core || !core.enabled) return '';
 		return core.sb.storage.from('post-media').getPublicUrl(src).data.publicUrl;
@@ -350,6 +350,7 @@
 	let loaded = false;
 
 	let currentSearch = '';
+	let searchTimer = null; // waits for a pause in typing before searching
 	const selectedVenueIds = new Set();
 	const selectedTypes = new Set();
 	const selectedAreas = new Set();
@@ -536,6 +537,7 @@
 	}
 
 	function applyFilters() {
+		clearTimeout(searchTimer); // this run already covers any search still waiting
 		updateSubHead();
 
 		let filtered = items;
@@ -821,8 +823,10 @@
 	// --- Grid rendering (rebuilt from scratch on every search/filter change) --
 
 	function resetGrid() {
-		$(resultsEl).fadeTo(150, 0, function () {
+		// stop(true) drops any fades still waiting, so only the newest results are drawn
+		$(resultsEl).stop(true).fadeTo(150, 0, function () {
 			try {
+				applyView(); // in case the fade just dropped was a tile/row switch
 				grid.innerHTML = '';
 				renderedCount = 0;
 
@@ -1151,7 +1155,8 @@
 	searchInput.addEventListener('input', function () {
 		currentSearch = this.value;
 		searchWrapper.classList.toggle('hasValue', currentSearch.trim() !== '');
-		applyFilters();
+		clearTimeout(searchTimer);
+		searchTimer = setTimeout(applyFilters, 150);
 	});
 
 	searchInput.addEventListener('keydown', function (e) {

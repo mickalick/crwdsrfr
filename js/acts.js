@@ -62,6 +62,7 @@
 	const nextShowDates = new Map();
 
 	let currentSearch = '';
+	let searchTimer = null; // waits for a pause in typing before searching
 	const selectedGenres = new Set();
 	let onlyLocal = false;
 	let onlyUpcoming = false;
@@ -406,6 +407,7 @@
 	}
 
 	function applyFilters() {
+		clearTimeout(searchTimer); // this run already covers any search still waiting
 		updateSubHead();
 
 		const container = document.getElementById('actsList');
@@ -416,7 +418,8 @@
 		// synchronous with whatever triggered this (a checkbox's checked
 		// state, a chip's active class, etc.) — so it's what's visible while
 		// the filtering pass runs, not a frozen list.
-		$(container).hide();
+		// stop(true, true) finishes any fade still running, so fades can't pile up.
+		$(container).stop(true, true).hide();
 		emptyMsg.hidden = true;
 		loadingMsg.hidden = false;
 		// The letter jump nav only makes sense for A–Z
@@ -616,13 +619,13 @@
 		const venue = eventsData?.venues?.[event.venueId];
 		const venueName = venue?.name || '';
 		const venueHtml = venueName
-			? `<a href="/venues/${event.venueId}/" target="_blank" rel="noopener">${venueName}</a>`
+			? `<a href="/venues/${escapeHtml(event.venueId)}/" target="_blank" rel="noopener">${escapeHtml(venueName)}</a>`
 			: '';
 		const timeDisplay = formatTime(event.time);
-		const titleLink = event.eventUrl || venue?.eventsUrl || null;
+		const titleLink = safeUrl(event.eventUrl) || safeUrl(venue?.eventsUrl);
 		const titleHtml = titleLink
-			? `<a href="${titleLink}" target="_blank" rel="noopener">${event.title}</a>`
-			: event.title;
+			? `<a href="${titleLink}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>`
+			: escapeHtml(event.title);
 
 		// Details on the left; the show's hype button goes on the right (mountEventHypes)
 		return `
@@ -635,10 +638,22 @@
 			</li>`;
 	}
 
-	// Board titles and captions are written by members now, so they're escaped
-	// before going into the HTML below
+	// Board titles and captions are written by members, and show details are scraped
+	// from venue sites, so both are escaped before going into HTML
 	function escapeHtml(str) {
 		return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+	}
+
+	// Only lets http(s) links through (blocks javascript: links). Returns '' for anything else.
+	// Same as events.js.
+	function safeUrl(url) {
+		if (!url) return '';
+		try {
+			const parsed = new URL(url, window.location.origin);
+			return /^https?:$/.test(parsed.protocol) ? escapeHtml(parsed.href) : '';
+		} catch (e) {
+			return '';
+		}
 	}
 
 	// `unit` is one of window.BoardMedia.mediaUnitsForItem()'s per-shot
@@ -836,7 +851,8 @@
 		searchInput.addEventListener('input', function () {
 			currentSearch = this.value;
 			searchWrapper.classList.toggle('hasValue', currentSearch.trim() !== '');
-			applyFilters();
+			clearTimeout(searchTimer);
+			searchTimer = setTimeout(applyFilters, 150);
 		});
 
 		searchInput.addEventListener('keydown', function (e) {

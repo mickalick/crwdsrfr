@@ -810,7 +810,7 @@
 			grid.dataset.count = String(pictures.length);
 			pictures.forEach(function (src) {
 				const img = el('img');
-				img.src = src.charAt(0) === '/' ? src : publicUrl('post-media', src);
+				img.src = /^\/(?![\/\\])/.test(src) ? src : publicUrl('post-media', src); // "/board/…" = the site's own file
 				img.alt = '';
 				img.loading = 'lazy';
 				grid.appendChild(img);
@@ -911,6 +911,13 @@
 		emptyMessage(els.hyped, 'Loading…');
 		const items = kind === 'event' ? await hypedShows(ids) : kind === 'act' ? await hypedActs(ids) : await hypedVenues(ids);
 		if (hypedFilter !== kind) return; // filter changed while loading
+
+		// The site's shows/acts/venues file didn't load: the hypes are fine, so don't say there are none
+		if (!items) {
+			emptyMessage(els.hyped, 'Hyped ' + nouns[kind] + ' couldn\'t load right now. Try refreshing the page.');
+			addNotSharingNote(kind);
+			return;
+		}
 
 		// e.g. every hyped show has dropped off the calendar
 		if (!items.length) {
@@ -1042,10 +1049,12 @@
 		return li;
 	}
 
+	// These three return null when the file they need couldn't load
 	async function hypedShows(ids) {
 		const data = await loadJson('events');
-		const events = (data && data.events) || [];
-		const venues = (data && data.venues) || {};
+		if (!data) return null;
+		const events = data.events || [];
+		const venues = data.venues || {};
 		const byId = {};
 		events.forEach(function (e) { byId[e.id] = e; });
 		const today = todayStr();
@@ -1087,7 +1096,8 @@
 	}
 
 	async function hypedActs(ids) {
-		const data = await loadJson('acts') || {};
+		const data = await loadJson('acts');
+		if (!data) return null;
 		const list = Array.isArray(data) ? data : Object.keys(data).map(function (k) { return Object.assign({ id: k }, data[k]); });
 		const byId = {};
 		list.forEach(function (a) { byId[a.id || a.slug] = a; });
@@ -1103,7 +1113,8 @@
 	}
 
 	async function hypedVenues(ids) {
-		const data = await loadJson('venues') || [];
+		const data = await loadJson('venues');
+		if (!data) return null;
 		const byId = {};
 		(Array.isArray(data) ? data : Object.values(data)).forEach(function (v) { byId[v.id] = v; });
 

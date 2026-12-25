@@ -3,6 +3,7 @@ let eventsById = new Map(); // event id → event, for the hype/comment buttons
 let allVenues = null; // keyed by venue id — loaded from venues.json for type/area filtering
 let currentDateStr = toLocalDateStr(new Date());
 let currentSearch = '';
+let searchTimer = null; // waits for a pause in typing before searching
 let calendarViewMode = 'day'; // 'day' | 'week' | 'month'
 let calendarSortMethod = 'venue-name'; // 'venue-name' | 'show-title' | 'show-time' | 'hype-count'
 let historySortMethod = 'time-desc'; // Show History's own sort: 'time-desc' | 'time-asc' | 'hype-count'
@@ -237,6 +238,22 @@ function formatTime(t) {
   return `${hour}:${String(m).padStart(2, '0')} ${period}`;
 }
 
+// Makes scraped text safe to drop into an HTML template
+function esc(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+}
+
+// Only lets http(s) links through (blocks javascript: links). Returns '' for anything else.
+function safeUrl(url) {
+  if (!url) return '';
+  try {
+    const parsed = new URL(url, window.location.origin);
+    return /^https?:$/.test(parsed.protocol) ? esc(parsed.href) : '';
+  } catch (e) {
+    return '';
+  }
+}
+
 function sortableName(name) {
   return name.replace(/^the\s+/i, '');
 }
@@ -413,6 +430,7 @@ function resetSearch() {
   const input = document.getElementById('search');
   input.value = '';
   currentSearch = '';
+  clearTimeout(searchTimer);
   document.getElementById('searchWrapper').classList.remove('hasValue');
   updateMatchingDates();
   datePickerFp.redraw();
@@ -489,7 +507,7 @@ function venueCardHtml(venueId, venue, eventsHtml) {
   return `
         <div class="venueCard">
           <div class="venue">
-            <h4><a href="/venues/${venueId}/">${venue.name}</a></h4>
+            <h4><a href="/venues/${esc(venueId)}/">${esc(venue.name)}</a></h4>
           </div>
           <div class="venueEvents">
             ${eventsHtml}
@@ -508,16 +526,17 @@ function eventHtml(event, venue) {
   else if (doorsTime) timeDisplay = `Doors ${doorsTime}`;
   else timeDisplay = 'Check Time';
 
-  const titleLink = event.eventUrl || venue.eventsUrl || null;
+  const titleLink = safeUrl(event.eventUrl) || safeUrl(venue.eventsUrl);
+  const ticketLink = safeUrl(event.ticketUrl);
   const titleHtml = titleLink
-    ? `<a href="${titleLink}" target="_blank">${event.title}</a>`
-    : event.title;
+    ? `<a href="${titleLink}" target="_blank">${esc(event.title)}</a>`
+    : esc(event.title);
 
   // No ticket URL: an invisible placeholder keeps the columns lined up
   const linkHtml = historyMode
     ? `<div class="historyAdd"><button type="button" class="historyAddButton" aria-pressed="false" aria-label="Add to my Show History" title="Add to my Show History"></button></div>`
-    : event.ticketUrl
-      ? `<div class="ticketLink"><a href="${event.ticketUrl}" target="_blank"><span class="icon" id="opn"></span></a></div>`
+    : ticketLink
+      ? `<div class="ticketLink"><a href="${ticketLink}" target="_blank"><span class="icon" id="opn"></span></a></div>`
       : '<div class="ticketLink isPlaceholder" aria-hidden="true"></div>';
 
   // Rendered as its own full-width row below the name/time/price line
@@ -525,17 +544,17 @@ function eventHtml(event, venue) {
   // it never affects the width or alignment of the existing content.
   const genresHtml = (event.genres && event.genres.length > 0)
     ? `<div class="eventGenres">${event.genres.map(g => `
-        <span class="genre-chip" style="--genre-color: ${genreColor(g)}">${genreLabel(g)}</span>
+        <span class="genre-chip" style="--genre-color: ${esc(genreColor(g))}">${esc(genreLabel(g))}</span>
       `).join('')}</div>`
     : '';
 
   // Empty slot for the hype + comment buttons; attachEventSocial() fills it
   return `
-    <div class="event" data-event-id="${event.id}">
+    <div class="event" data-event-id="${esc(event.id)}">
       <div class="eventInfo">
         <span class="eventName">${titleHtml}</span>
         <span class="eventTime">${timeDisplay}</span>
-        <span class="eventCost">${event.price ?? 'Check Price'}</span>
+        <span class="eventCost">${esc(event.price ?? 'Check Price')}</span>
         ${genresHtml}
       </div>
       ${linkHtml}
@@ -592,7 +611,8 @@ function renderDateSeparator(dateStr, container, beforeNode) {
 function renderEvents(events) {
   const container = document.getElementById('calendarCards');
 
-  $(container).fadeTo(150, 0, function() {
+  // stop(true) drops any fades still waiting, so only the newest results are drawn
+  $(container).stop(true).fadeTo(150, 0, function() {
     container.querySelectorAll('.venueCard, .dateSeparator').forEach(el => el.remove());
     document.getElementById('emptyState').style.display = 'none';
     document.getElementById('withResults').style.display = 'block';
@@ -989,16 +1009,41 @@ function buildCalendarFilterChips() {
   collapseChipRow(genreWrap, 'genre');
 }
 
+// Venues sometimes post "Closed" as an event. True for "Closed" on its own, or anything with
+// "closed for" in it ("Hoff's Closed For Private Event"). "Behind Closed Doors" is left alone.
+function isClosedNotice(event) {
+  return /^\s*closed[\s!.]*$|\bclosed for\b/i.test(event.title || '');
+}
+
+// Shown when the show data can't load, so an outage doesn't look like an empty calendar
+function showLoadError() {
+  const msg = document.getElementById('emptyState');
+  msg.textContent = 'Couldn\'t load shows right now. Try refreshing the page.';
+  msg.style.display = 'block';
+  document.getElementById('withResults').style.display = 'none';
+}
+
 async function loadEvents() {
-  const [eventsRes, venuesRes, genresRes] = await Promise.all([
-    fetch('/data/events.json'),
-    fetch('/data/venues.json'),
-    fetch('/data/genres.json'),
-  ]);
-  allData = await eventsRes.json();
-  eventsById = new Map(allData.events.map(e => [e.id, e]));
-  const venuesList = await venuesRes.json();
-  allVenues = Object.fromEntries(venuesList.map(v => [v.id, v]));
+  let genresRes;
+  try {
+    const [eventsRes, venuesRes, genres] = await Promise.all([
+      fetch('/data/events.json'),
+      fetch('/data/venues.json'),
+      fetch('/data/genres.json').catch(() => null), // optional, see below
+    ]);
+    if (!eventsRes.ok || !venuesRes.ok) throw new Error(`events ${eventsRes.status}, venues ${venuesRes.status}`);
+    const data = await eventsRes.json();
+    const venuesList = await venuesRes.json();
+    data.events = data.events.filter(e => !isClosedNotice(e)); // not shows, so they never reach the calendar
+    eventsById = new Map(data.events.map(e => [e.id, e]));
+    allVenues = Object.fromEntries(venuesList.map(v => [v.id, v]));
+    allData = data; // set last: everything else treats this as "the calendar is ready"
+    genresRes = genres;
+  } catch (e) {
+    console.error('[calendar] could not load shows', e);
+    showLoadError();
+    return;
+  }
   try {
     genreMeta = await genresRes.json();
   } catch (e) {
@@ -1118,9 +1163,12 @@ if (socialReady()) {
 document.getElementById('search').addEventListener('input', function() {
   currentSearch = this.value;
   document.getElementById('searchWrapper').classList.toggle('hasValue', currentSearch.trim() !== '');
-  updateMatchingDates();
-  datePickerFp.redraw();
-  applyFilters();
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    updateMatchingDates();
+    datePickerFp.redraw();
+    applyFilters();
+  }, 150);
 });
 
 document.getElementById('search').addEventListener('keydown', function(e) {
