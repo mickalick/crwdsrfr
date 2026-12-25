@@ -323,6 +323,7 @@
 	letter-spacing: 0.05em;
 	cursor: pointer;
 	transition: background-color 150ms ease, color 150ms ease;
+	margin-right: 3%;
 }
 
 .boardNewPost .icon {
