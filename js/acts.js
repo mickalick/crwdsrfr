@@ -106,14 +106,12 @@
 		return String(act.local).toLowerCase() === 'yes';
 	}
 
-	// Reuses the same act<->event matching logic the modal uses for "Upcoming
-	// Shows", so a tile only passes this filter when the modal would actually
-	// show something under that section. Defined lower in the file, but that's
-	// fine — function declarations are hoisted, and this only ever runs after
-	// loadActs() has populated eventsData.
-	function actMatchesUpcomingFilter(act) {
+	// Uses the same act<->event matching as the modal's "Upcoming Shows", so a tile
+	// only passes when the modal would show something there. Dates come from the
+	// nextShowDates cache, which applyFilters() fills before this runs.
+	function actMatchesUpcomingFilter(slug) {
 		if (!onlyUpcoming) return true;
-		return upcomingEventsForAct(act, eventsData).length > 0;
+		return nextShowDate(slug) !== null;
 	}
 
 	function actMatchesSearch(act, term) {
@@ -191,6 +189,7 @@
 		if (!text) return false;
 		const normalizedText = normalize(text);
 		if (needle.length <= 3) return normalizedText === needle;
+		if (!normalizedText.includes(needle)) return false; // cheap check first; building a regex is slow
 		return new RegExp(`\\b${escapeRegex(needle)}\\b`, 'i').test(text);
 	}
 
@@ -233,23 +232,50 @@
 		return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 	}
 
-	function upcomingEventsForAct(act, eventsData) {
+	// Today's and later events, soonest first. Built once and reused for every act;
+	// events don't change during a visit.
+	let upcomingEvents = null;
+	function getUpcomingEvents() {
 		if (!eventsData) return [];
-		const needles = actNeedles(act);
-		const todayStr = toLocalDateStr(new Date());
+		if (!upcomingEvents) {
+			const todayStr = toLocalDateStr(new Date());
+			upcomingEvents = eventsData.events
+				.filter(e => e.date >= todayStr)
+				.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+		}
+		return upcomingEvents;
+	}
 
-		return eventsData.events
-			.filter(e => e.date >= todayStr && actMatchesEvent(needles, e))
-			.sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')))
+	function upcomingEventsForAct(act) {
+		const needles = actNeedles(act);
+		return getUpcomingEvents()
+			.filter(e => actMatchesEvent(needles, e))
 			.slice(0, MAX_UPCOMING_EVENTS);
 	}
 
 	function nextShowDate(slug) {
 		if (!nextShowDates.has(slug)) {
-			const next = upcomingEventsForAct(allActsBySlug[slug], eventsData)[0];
+			const needles = actNeedles(allActsBySlug[slug]);
+			// Already in date order, so the first match is the next show
+			const next = getUpcomingEvents().find(e => actMatchesEvent(needles, e));
 			nextShowDates.set(slug, next ? next.date : null);
 		}
 		return nextShowDates.get(slug);
+	}
+
+	// Looks up every act's next show in short bursts, handing control back to the
+	// browser in between so the page can still fade in, scroll and take clicks.
+	// Stops early once isCurrent() is false; dates found so far stay cached.
+	async function loadNextShowDates(isCurrent) {
+		let burstStart = performance.now();
+		for (const slug of allActSlugsSorted) {
+			nextShowDate(slug);
+			if (performance.now() - burstStart > 10) {
+				await new Promise(resolve => setTimeout(resolve, 0));
+				if (!isCurrent()) return;
+				burstStart = performance.now();
+			}
+		}
 	}
 
 	// Group heading for the Soonest sort: "Sat, Dec 20" (year added when it isn't this year)
@@ -271,10 +297,19 @@
 			// A captioned shot matches when its caption names the act; an
 			// uncaptioned one when its post is tagged with the act, or titled after it.
 			const units = items.flatMap(item => window.BoardMedia.mediaUnitsForItem(item));
-			return units.filter(unit => unit.caption
+			const matches = units.filter(unit => unit.caption
 				? actMatchesMediaUnit(needles, unit)
 				: (unit.actIds || []).includes(slug) || actMatchesMediaUnit(needles, unit))
 				.filter(unit => unit.thumbnail); // videos without a preview image are skipped
+
+			// One tile per post: keep only the first matching shot from each
+			const seenPosts = new Set();
+			return matches.filter(unit => {
+				if (!unit.postId) return true; // can't tell which post it's from, so keep it
+				if (seenPosts.has(unit.postId)) return false;
+				seenPosts.add(unit.postId);
+				return true;
+			});
 		} catch (e) {
 			console.warn('acts.js: could not load board media', e);
 			return [];
@@ -381,7 +416,7 @@
 			return actMatchesSearch(act, term)
 				&& actMatchesGenreFilters(act)
 				&& actMatchesLocalFilter(act)
-				&& actMatchesUpcomingFilter(act);
+				&& actMatchesUpcomingFilter(slug);
 		});
 
 		if (selectedSort === 'soonest') {
@@ -406,8 +441,12 @@
 		return JUMP_GROUPS.filter(g => byLetter[g]).map(g => ({ key: g, label: groupLabel(g), slugs: byLetter[g] }));
 	}
 
+	let filterRun = 0; // goes up with each applyFilters() call, so an older run knows to stop
+
 	function applyFilters() {
 		clearTimeout(searchTimer); // this run already covers any search still waiting
+		const run = ++filterRun;
+		const isCurrent = () => run === filterRun;
 		updateSubHead();
 
 		const container = document.getElementById('actsList');
@@ -425,16 +464,14 @@
 		// The letter jump nav only makes sense for A–Z
 		document.getElementById('actsJumpNav').hidden = selectedSort !== 'az';
 
-		// groupFilteredActs() (and especially actMatchesUpcomingFilter within
-		// it) is real synchronous work now — filtering/sorting the events list
-		// per act. A single requestAnimationFrame still runs *before* the
-		// browser paints, so the loading message above and this work would
-		// still land in the same frame. Nesting two rAF calls waits for an
-		// actual paint to happen first, then runs the filtering pass — so the
-		// checkbox and loading message are visible immediately, before
-		// results load.
+		// Two nested rAFs wait for a real paint, so the loading message (and the
+		// checkbox or chip that was clicked) shows before any filtering starts.
 		requestAnimationFrame(() => {
-			requestAnimationFrame(() => {
+			requestAnimationFrame(async () => {
+				// The show-date sort and filter need every act's next show
+				if (selectedSort === 'soonest' || onlyUpcoming) await loadNextShowDates(isCurrent);
+				if (!isCurrent()) return; // a newer search, filter or sort has taken over
+
 				const groups = groupFilteredActs();
 				const totalMatches = groups.reduce((n, g) => n + g.slugs.length, 0);
 
@@ -631,7 +668,7 @@
 		return `
 			<li class="actModalEvent" data-event-id="${escapeHtml(event.id)}">
 				<div class="actModalEventInfo">
-					<span class="actModalEventTitle">${titleHtml} :</span>
+					<span class="actModalEventTitle">${titleHtml}</span>
 					<span class="actModalEventDate">${formatEventDate(event.date)}${timeDisplay ? ' · ' + timeDisplay : ''}</span>
 					<span class="actModalEventVenue">at ${venueHtml}</span>
 				</div>
@@ -724,7 +761,7 @@
 		// Both modal sections are always shown now (not just when they have
 		// content) — an empty-state message fills in instead of hiding the
 		// section, so the modal's shape stays consistent act to act.
-		const upcoming = upcomingEventsForAct(act, eventsData);
+		const upcoming = upcomingEventsForAct(act);
 		modalEventsList.innerHTML = upcoming.length > 0
 			? upcoming.map(eventItemHtml).join('')
 			: '<li class="actModalEmptyMsg">No upcoming shows.</li>';

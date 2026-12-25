@@ -637,7 +637,7 @@
 	gap: 12px;
 }
 
-/* Title, date and venue wrap together on the left; the hype button sits on the right */
+/* Title on its own line, date and venue underneath; the hype button sits on the right */
 .actModalEventInfo {
 	display: flex;
 	flex-wrap: wrap;
@@ -659,6 +659,7 @@
 }
 
 .actModalEventTitle {
+	flex-basis: 100%; /* takes the whole first line */
 	font-family: "Plus Jakarta Sans", sans-serif;
 	font-size: 15px;
 	color: #FFF;
