@@ -113,7 +113,7 @@
 	text-align: center;
 }
 
-/* Get Tickets / Add to History: same look as the Board's New Post button */
+/* Get Tickets (blue). Add to History shares the shape and is recolored yellow below. */
 .eventModalButton {
 	display: inline-flex;
 	align-items: center;
@@ -133,21 +133,57 @@
 	transition: background-color 150ms ease, color 150ms ease;
 }
 
+/* Add to History (past shows): yellow, so it can't be mistaken for the ticket button */
+.eventModalHistory {
+	border-color: #F9F976;
+}
+
 /* Already in your Show History (click again to take it off) */
-.eventModalButton.isAdded {
+.eventModalHistory.isAdded {
 	background: rgba(249, 249, 118, 0.08);
 	color: #F9F976;
 }
 
-.eventModalButton.isAdded::before {
-	content: "";
+/* The same + as on past shows' tiles (.historyAddButton in style.css), which turns into
+   the same check once added */
+.eventModalPlus {
+	position: relative;
 	flex-shrink: 0;
-	width: 6px;
-	height: 12px;
-	margin: -4px 4px 0 2px;
+	width: 16px;
+	height: 16px;
+	color: #F9F976;
+	transition: none;
+}
+
+.eventModalPlus::before,
+.eventModalPlus::after {
+	content: "";
+	position: absolute;
+	left: 49%;
+	top: 51%;
+	width: 16px;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	transform: translate(-50%, -50%);
+}
+
+.eventModalPlus::after {
+	transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.isAdded .eventModalPlus::before {
+	width: 7px;
+	height: 13px;
+	background: none;
 	border: solid currentColor;
 	border-width: 0 2px 2px 0;
-	transform: rotate(45deg);
+	border-radius: 0;
+	transform: translate(-50%, -62%) rotate(45deg);
+}
+
+.isAdded .eventModalPlus::after {
+	display: none;
 }
 
 .eventModalButton:disabled {
@@ -171,6 +207,10 @@
 .eventModalPerformer:focus-visible {
 	outline: 2px solid #62CBB8;
 	outline-offset: 2px;
+}
+
+.eventModalHistory:focus-visible {
+	outline-color: #F9F976;
 }
 
 .eventModal .iconTicket,
@@ -229,6 +269,14 @@ a.eventModalPerformer {
 
 	.eventModalButton:not(:disabled):hover .iconTicket {
 		background-color: #222;
+	}
+
+	.eventModalHistory:not(:disabled):hover {
+		background: #F9F976;
+	}
+
+	.eventModalHistory:not(:disabled):hover .eventModalPlus {
+		color: #101010;
 	}
 }
 

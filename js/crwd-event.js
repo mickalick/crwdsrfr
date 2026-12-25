@@ -214,7 +214,7 @@
 					<div class="eventModalSide">
 						<span class="eventModalPrice" data-el="price"></span>
 						<a class="eventModalButton" data-el="ticket" target="_blank" rel="noopener" hidden><span class="icon iconTicket" aria-hidden="true"></span>Get Tickets</a>
-						<button type="button" class="eventModalButton" data-el="history" hidden></button>
+						<button type="button" class="eventModalButton eventModalHistory" data-el="history" hidden><span class="eventModalPlus" aria-hidden="true"></span><span data-el="historyLabel"></span></button>
 						<a class="eventModalSite" data-el="site" target="_blank" rel="noopener" hidden>More Info<span class="icon iconExternal" aria-hidden="true"></span></a>
 					</div>
 				</div>
@@ -277,7 +277,7 @@
 	// ---------- Add to History (past shows) ----------
 
 	function setHistoryButton(added) {
-		els.history.textContent = added ? 'Added to History' : 'Add to History';
+		els.historyLabel.textContent = added ? 'Added to History' : 'Add to History';
 		els.history.title = added ? 'Remove from my Show History' : 'Add to my Show History';
 		els.history.classList.toggle('isAdded', added);
 		els.history.setAttribute('aria-pressed', added ? 'true' : 'false');
