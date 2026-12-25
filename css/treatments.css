@@ -1,0 +1,107 @@
+/*
+ * css/treatments.css — seasonal decorations for the hero. Used by js/treatments.js.
+ * Nothing here applies unless a treatment is running: the script adds .hasTreatments to the hero.
+ */
+
+/* isolation keeps the z-index: -1 layers inside the hero: above its photo, below its text */
+.hasTreatments {
+	position: relative;
+	isolation: isolate;
+}
+
+.trtLayer {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+}
+
+/* Opts out of the site-wide `* { transition: all }` */
+.trtLayer, .trtLayer * {
+	transition: none;
+}
+
+
+/* ---------- Lights ---------- */
+
+.trtLights {
+	height: 72px; /* room for the lowest bulbs and their glow */
+}
+
+.trtLights svg {
+	position: absolute;
+	top: 0;
+	left: 0;
+}
+
+.trtBulb {
+	position: absolute;
+	width: 10px;
+	height: 20px;
+	transform-origin: 50% 0;
+}
+
+/* Socket */
+.trtBulb::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	left: 2px;
+	width: 6px;
+	height: 5px;
+	border-radius: 1px;
+	background: #0B1512;
+}
+
+/* Glass. --bulb is set on each bulb by the script. */
+.trtBulb::after {
+	content: "";
+	position: absolute;
+	top: 4px;
+	left: 0;
+	width: 10px;
+	height: 15px;
+	border-radius: 50% 50% 50% 50% / 38% 38% 62% 62%;
+	background: var(--bulb);
+	box-shadow: 0 0 8px 1px var(--bulb), 0 0 22px 5px var(--glow);
+	animation: trtTwinkle var(--speed) ease-in-out var(--delay) infinite;
+}
+
+@keyframes trtTwinkle {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+
+
+/* ---------- Snow ---------- */
+
+.trtSnow {
+	height: 100%;
+}
+
+/* --fall (how far to drop) is set on the layer by the script; --rest is where the flake sits when motion is off */
+.trtFlake {
+	position: absolute;
+	top: -10px;
+	border-radius: 50%;
+	background: #FFF;
+	transform: translate(0, calc(var(--fall) * var(--rest)));
+	animation: trtFall var(--speed) linear var(--delay) infinite;
+}
+
+@keyframes trtFall {
+	from { transform: translate(0, 0); }
+	50% { transform: translate(14px, calc(var(--fall) * 0.5)); }
+	to { transform: translate(0, var(--fall)); }
+}
+
+
+/* Visitors who ask for less motion get the same look, holding still */
+@media (prefers-reduced-motion: reduce) {
+	.trtBulb::after, .trtFlake {
+		animation: none;
+	}
+}
