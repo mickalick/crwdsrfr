@@ -197,11 +197,6 @@
 							</div>
 
 							<div class="filter-group">
-								<div class="filter-group-label">Genre</div>
-								<div class="filter-row" id="calendarGenreFilters"></div>
-							</div>
-
-							<div class="filter-group">
 								<div class="filter-group-label">Venue</div>
 								<div class="filter-row" id="calendarVenueFilters"></div>
 							</div>
@@ -214,6 +209,46 @@
 							<div class="filter-group">
 								<div class="filter-group-label">Type</div>
 								<div class="filter-row" id="calendarTypeFilters"></div>
+							</div>
+
+							<div class="filter-group">
+								<div class="filter-group-label">Genre</div>
+								<div class="filter-row" id="calendarGenreFilters"></div>
+							</div>
+
+							<!-- Show Time + Price: their own section, because Include/Exclude doesn't apply to them -->
+							<div class="filter-section">
+								<p class="filter-section-note">These aren't affected by your Filters Setting - they'll always narrow your results.</p>
+								<div class="filter-ranges">
+									<div class="filter-group" role="group" aria-labelledby="timeFilterLabel">
+										<div class="filter-group-label" id="timeFilterLabel">Show Time</div>
+										<div class="time-filter">
+											<select id="timeFilterQualifier" aria-label="Show time filter" autocomplete="off">
+												<option value="">Select</option>
+												<option value="before">Before or at...</option>
+												<option value="after">At or after...</option>
+												<option value="exact">Exactly at...</option>
+											</select>
+											<!-- Options are filled in by js/events.js -->
+											<select id="timeFilterValue" aria-label="Time" autocomplete="off" disabled></select>
+										</div>
+									</div>
+
+									<div class="filter-group" role="group" aria-labelledby="priceFilterLabel">
+										<div class="filter-group-label" id="priceFilterLabel">Price</div>
+										<!-- Two sliders on one track. The stops are PRICE_STOPS in js/events.js, which also sets max. -->
+										<div class="price-slider">
+											<div class="price-track"><div class="price-fill" id="priceFill"></div></div>
+											<input type="range" id="priceLow" min="0" max="10" value="0" step="1" aria-label="Lowest price" autocomplete="off">
+											<input type="range" id="priceHigh" min="0" max="10" value="10" step="1" aria-label="Highest price" autocomplete="off">
+										</div>
+										<div class="price-text" id="priceText">Any price</div>
+										<label class="price-listed" for="hideUnlistedPrices">
+											<input type="checkbox" id="hideUnlistedPrices" autocomplete="off">
+											Hide shows without a listed price
+										</label>
+									</div>
+								</div>
 							</div>
 
 						</div>

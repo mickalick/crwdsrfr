@@ -451,7 +451,7 @@
     "crobar": {
       "name": "crobar",
       "url": "https://www.crobar1921.com/",
-      "eventsUrl": "https://www.crobar1921.com/events",
+      "eventsUrl": "https://www.crobar1921.com/calendar",
       "type": "music-hall",
       "area": "AsiaTown"
     },
@@ -507,7 +507,7 @@
     "treehouse": {
       "name": "The Treehouse",
       "url": "https://www.treehousecleveland.com/",
-      "eventsUrl": "https://www.treehousecleveland.com/live-music",
+      "eventsUrl": "https://treehousecleveland.com/events",
       "type": "bar",
       "area": "Tremont"
     },
@@ -582,7 +582,7 @@
       "area": "University Circle"
     },
     "heights-music-hop": {
-      "name": "Heights Music Hop 2026",
+      "name": "Heights Music Hop",
       "url": "https://futureheights.org/musichop/",
       "eventsUrl": "https://futureheights.org/musichop/",
       "type": "festival",
@@ -598,7 +598,7 @@
     "velvet-tango-room": {
       "name": "Velvet Tango Room",
       "url": "https://www.velvettangoroom.com/",
-      "eventsUrl": "https://www.velvettangoroom.com/special-events/",
+      "eventsUrl": "https://www.velvettangoroom.com/live-music/",
       "type": "jazz-bar",
       "area": "Ohio City"
     },
@@ -633,7 +633,7 @@
     "smoke-and-mirrors": {
       "name": "Smoke & Mirrors",
       "url": "https://www.smokeandmirrors.bar/",
-      "eventsUrl": "https://www.ohiocityevents.com//",
+      "eventsUrl": "https://www.instagram.com/smokeandmirrorscle/",
       "type": "bar",
       "area": "Ohio City"
     },
@@ -647,14 +647,14 @@
     "nano-brew": {
       "name": "Nano Brew",
       "url": "https://www.nanobrewcleveland.com/",
-      "eventsUrl": "https://www.ohiocityevents.com/",
+      "eventsUrl": "https://www.instagram.com/nanobrewcle",
       "type": "brewery",
       "area": "Ohio City"
     },
     "bird-of-paradise": {
       "name": "Bird of Paradise",
       "url": "https://www.birdofparadisecle.com/",
-      "eventsUrl": "https://www.ohiocityevents.com/",
+      "eventsUrl": "https://www.instagram.com/birdofparadiseohiocity/",
       "type": "bar",
       "area": "Ohio City"
     },
@@ -668,7 +668,7 @@
     "irishtown-bend-taproom": {
       "name": "Market Garden IrishTown Bend Taproom",
       "url": "https://www.marketgardenbrewery.com/",
-      "eventsUrl": "https://www.ohiocityevents.com/",
+      "eventsUrl": "https://www.instagram.com/irishtownbendtaproom/",
       "type": "brewery",
       "area": "Ohio City"
     },
@@ -772,1354 +772,6 @@
     }
   },
   "events": [
-    {
-      "id": "bop-stop-2026-12-11-bobby-selvaggios-hope-project-bop-stop",
-      "title": "Bobby Selvaggio's Hope Project",
-      "venueId": "bop-stop",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Bobby Selvaggio's Hope Project",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.themusicsettlement.org/events/2026/12/11/bobby-selvaggios-hope-project-bop-stop",
-      "ticketUrl": "https://www.themusicsettlement.org/events/2026/12/11/bobby-selvaggios-hope-project-bop-stop",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "forest-city-brewery-2026-12-11-mike-rellick-free-happy-hour-show",
-      "title": "Mike Rellick - Free Happy Hour Show!",
-      "venueId": "forest-city-brewery",
-      "date": "2026-12-11",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.forestcitybrewery.com/events/2026/2/27/mike-rellick-free-happy-hour-show",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "event",
-        "rock"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "title": "Drew J's Travel Plaza",
-      "performers": [
-        {
-          "name": "Drew J's Travel Plaza",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "cebars",
-      "source": "manual",
-      "manual": true,
-      "id": "cebars-2026-12-11-drew-j-s-travel-plaza",
-      "genres": [],
-      "addedAt": "2026-12-04T03:19:01.782Z"
-    },
-    {
-      "title": "Just For Chuckles",
-      "performers": [
-        {
-          "name": "Just For Chuckles",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "smedleys",
-      "source": "manual",
-      "manual": true,
-      "id": "smedleys-2026-12-11-just-for-chuckles",
-      "genres": [],
-      "addedAt": "2026-12-10T10:45:09.829Z"
-    },
-    {
-      "title": "The Jelly Duo",
-      "performers": [
-        {
-          "name": "The Jelly Duo",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "seeing-double",
-      "source": "manual",
-      "manual": true,
-      "id": "seeing-double-2026-12-11-the-jelly-duo",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Night Cap: JUST AJ",
-      "performers": [
-        {
-          "name": "JUST AJ",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "22:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-11-just-aj",
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "title": "Enigma, Navy Jayde, Honey XO",
-      "performers": [
-        {
-          "name": "Enigma",
-          "headliner": true
-        },
-        {
-          "name": "Navy Jayde",
-          "headliner": false
-        },
-        {
-          "name": "Honey XO",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "crobar",
-      "source": "manual",
-      "manual": true,
-      "id": "crobar-2026-12-11-navy-jayde",
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "title": "Drew Hoschar Group",
-      "performers": [
-        {
-          "name": "Drew Hoschar Group",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": "$10",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "nightjar",
-      "source": "manual",
-      "manual": true,
-      "id": "nightjar-2026-12-11-drew-hoschar-group",
-      "genres": [
-        "jazz"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "title": "Chris Hatton",
-      "performers": [
-        {
-          "name": "Chris Hatton",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "bar-32",
-      "source": "manual",
-      "manual": true,
-      "id": "bar-32-2026-12-11-chris-hatton",
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "title": "Maiden America, Resurrection, & Priscilla",
-      "performers": [
-        {
-          "name": "Maiden America",
-          "headliner": true
-        },
-        {
-          "name": "Resurrection",
-          "headliner": false
-        },
-        {
-          "name": "Priscilla",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "local-bar-strongsville",
-      "source": "manual",
-      "manual": true,
-      "id": "local-bar-strongsville-2026-12-11-maiden-america",
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "title": "Dan McCoy & 2/8s",
-      "performers": [
-        {
-          "name": "Dan McCoy",
-          "headliner": true
-        },
-        {
-          "name": "2/8s",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "spirits-willoughby",
-      "source": "manual",
-      "manual": true,
-      "id": "spirits-willoughby-2026-12-11-dan-mccoy",
-      "genres": [],
-      "addedAt": "2026-11-09T11:16:27.060Z"
-    },
-    {
-      "title": "070",
-      "performers": [
-        {
-          "name": "070",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "time-warp",
-      "source": "manual",
-      "manual": true,
-      "id": "time-warp-2026-12-11-070",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Naughty List - A Not So Nice Holiday Party",
-      "performers": [
-        {
-          "name": "Naughty List",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "twist-social-club",
-      "source": "manual",
-      "manual": true,
-      "id": "twist-social-club-2026-12-11-naughty-list",
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "title": "That 80's Band",
-      "performers": [
-        {
-          "name": "That 80's Band",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "wild-eagle-broadview-heights",
-      "source": "manual",
-      "manual": true,
-      "id": "wild-eagle-broadview-heights-2026-12-11-that-80-s-band",
-      "genres": [
-        "covers"
-      ],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "Eso",
-      "performers": [
-        {
-          "name": "Eso",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "nano-brew",
-      "source": "manual",
-      "manual": true,
-      "id": "nano-brew-2026-12-11-eso",
-      "genres": [],
-      "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "title": "DJ Smoov",
-      "performers": [
-        {
-          "name": "DJ Smoov",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "22:00",
-      "doors": "20:00",
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "bird-of-paradise",
-      "source": "manual",
-      "manual": true,
-      "id": "bird-of-paradise-2026-12-11-dj-smoov",
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "title": "MAINSTAGE - Wub City",
-      "performers": [
-        {
-          "name": "MAINSTAGE",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "smoke-and-mirrors",
-      "source": "manual",
-      "manual": true,
-      "id": "smoke-and-mirrors-2026-12-11-mainstage",
-      "genres": [],
-      "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "title": "Kristin Pepper",
-      "performers": [
-        {
-          "name": "Kristin Pepper",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "hyde-park-beachwood",
-      "source": "manual",
-      "manual": true,
-      "id": "hyde-park-beachwood-2026-12-11-kristin-pepper",
-      "genres": [],
-      "addedAt": "2026-12-03T11:50:06.921Z"
-    },
-    {
-      "title": "Collage",
-      "performers": [
-        {
-          "name": "Collage",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "chagrin-tavern",
-      "source": "manual",
-      "manual": true,
-      "id": "chagrin-tavern-2026-12-11-collage",
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "title": "Dan Pyne",
-      "performers": [
-        {
-          "name": "Dan Pyne",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "house-of-blues",
-      "source": "manual",
-      "manual": true,
-      "id": "house-of-blues-2026-12-11-dan-pyne",
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "title": "Chirp",
-      "performers": [
-        {
-          "name": "Chirp",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "spotlight-cle",
-      "source": "manual",
-      "manual": true,
-      "id": "spotlight-cle-2026-12-11-chirp",
-      "genres": [],
-      "addedAt": "2026-11-08T03:51:02.461Z"
-    },
-    {
-      "title": "BLADE RAVE",
-      "performers": [
-        {
-          "name": "BLADE RAVE",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "house-of-blues",
-      "source": "manual",
-      "manual": true,
-      "id": "house-of-blues-2026-12-11-blade-rave",
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "grog-shop-2026-12-11-faith-whiskey",
-      "title": "Faith & Whiskey",
-      "venueId": "grog-shop",
-      "date": "2026-12-11",
-      "time": "20:30",
-      "doors": "20:00",
-      "price": "$12.59",
-      "performers": [
-        {
-          "name": "Faith & Whiskey",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://grogshop.gs/tm-event/faith-whiskey/",
-      "ticketUrl": "https://www.ticketweb.com/event/faith-whiskey-grog-shop-tickets/15062873?pl=grogshop&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "id": "beachland-ballroom-2026-12-11-the-alarm-clocks",
-      "title": "The Alarm Clocks with The Dreadful Yawns, DJ Mr. Fishtruck",
-      "venueId": "beachland-ballroom",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": "19:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "The Alarm Clocks",
-          "headliner": true
-        },
-        {
-          "name": "The Dreadful Yawns, DJ Mr. Fishtruck",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://www.beachlandballroom.com/shows/the-alarm-clocks-28-aug",
-      "ticketUrl": "https://www.beachlandballroom.com/shows/the-alarm-clocks-28-aug#tickets",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "dj"
-      ]
-    },
-    {
-      "id": "happy-dog-2026-12-11-the-sonder-bombs",
-      "title": "The Sonder Bombs / Biitchseat / Cool Party / Sundial - A Benefit for the Cleveland Trans Collective",
-      "venueId": "happy-dog",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": "20:00",
-      "price": null,
-      "performers": [
-        {
-          "name": "The Sonder Bombs",
-          "headliner": true
-        },
-        {
-          "name": "Biitchseat",
-          "headliner": false
-        },
-        {
-          "name": "Cool Party",
-          "headliner": false
-        },
-        {
-          "name": "Sundial - A Benefit for the Cleveland Trans Collective",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://app.opendate.io/e/the-sonder-bombs-biitchseat-cool-party-sundial-a-benefit-for-the-cleveland-trans-collective-december-11-2026-795741?default_theme=true",
-      "ticketUrl": "https://app.opendate.io/e/the-sonder-bombs-biitchseat-cool-party-sundial-a-benefit-for-the-cleveland-trans-collective-december-11-2026-795741?default_theme=true",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-02T02:42:50.839Z"
-    },
-    {
-      "id": "mahalls-2026-12-11-formerly-candice",
-      "title": "Formerly Candice",
-      "venueId": "mahalls",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": "19:00",
-      "price": "$12.00",
-      "performers": [
-        {
-          "name": "Formerly Candice",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://mahalls20lanes.com/listing/formerly-candice-4/",
-      "ticketUrl": "https://link.dice.fm/Dcd054d07d42",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "mahalls-2026-12-11-gimme-gimme-disco",
-      "title": "Gimme Gimme Disco",
-      "venueId": "mahalls",
-      "date": "2026-12-11",
-      "time": "22:00",
-      "doors": "22:00",
-      "price": "$17.00",
-      "performers": [
-        {
-          "name": "Gimme Gimme Disco",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://mahalls20lanes.com/listing/gimme-gimme-disco-7/",
-      "ticketUrl": "https://link.dice.fm/R75eefcfc4cd",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
-      "id": "winchester-music-tavern-2026-12-11-rellick-celebrating-3-years",
-      "title": "Rellick – Celebrating 3 Years!",
-      "venueId": "winchester-music-tavern",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": "19:30",
-      "price": "$20.06",
-      "performers": [
-        {
-          "name": "Rellick – Celebrating 3 Years!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://thewinchestermusictavern.com/tm-event/rellick-celebrating-3-years/",
-      "ticketUrl": "https://www.ticketweb.com/event/rellick-celebrating-3-the-winchester-tickets/15070953",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "rock"
-      ],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
-      "id": "rock-hall-2026-12-11-backstage-stories-121126",
-      "title": "Backstage Stories – A Premium Visitor Experience",
-      "venueId": "rock-hall",
-      "date": "2026-12-11",
-      "time": "11:00",
-      "doors": null,
-      "price": "GA $195",
-      "performers": [
-        {
-          "name": "Backstage Stories – A Premium Visitor Experience",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://rockhall.com/event/backstage-stories-121126/",
-      "ticketUrl": "https://tickets.rockhall.com/events/01985128-88cd-3765-f214-c970bcb37135",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "event"
-      ],
-      "addedAt": "2026-10-29T11:24:13.689Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1930-a-christmas-carol-9",
-      "title": "A Christmas Carol",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Mimi Ohio Theatre",
-      "presentedBy": "Great Lakes Theater",
-      "performers": [
-        {
-          "name": "A Christmas Carol",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/a-christmas-carol-9",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=058DD088-031D-4785-9786-B5463491E955",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1930-a-motown-christmas-a-musical-revue",
-      "title": "A Motown Christmas (A Musical Revue)",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Hanna Theatre",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "A Motown Christmas (A Musical Revue)",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/a-motown-christmas-a-musical-revue",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=1D0D781D-3F1B-49FF-AB17-DE55D5513BFA",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1930-annie-2",
-      "title": "Annie",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "room": "Allen Theatre",
-      "presentedBy": "Cleveland Play House",
-      "performers": [
-        {
-          "name": "Annie",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/annie-2",
-      "ticketUrl": "https://tickets.clevelandplayhouse.com/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=32400E35-8625-45BF-AA7D-EC412C2B4577",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1030-the-nutcracker-2026",
-      "title": "The Nutcracker",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "10:30",
-      "doors": null,
-      "price": null,
-      "room": "Connor Palace",
-      "presentedBy": "Cleveland Ballet",
-      "performers": [
-        {
-          "name": "The Nutcracker",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/the-nutcracker-2026",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=47E75DE3-2EC5-4BCB-B3A5-75779100E6BD",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1900-the-nutcracker-2026",
-      "title": "The Nutcracker",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "room": "Connor Palace",
-      "presentedBy": "Cleveland Ballet",
-      "performers": [
-        {
-          "name": "The Nutcracker",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/the-nutcracker-2026",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=47E75DE3-2EC5-4BCB-B3A5-75779100E6BD",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "playhouse-square-2026-12-11-1900-the-ohio-city-singers",
-      "title": "The Ohio City Singers",
-      "venueId": "playhouse-square",
-      "date": "2026-12-11",
-      "endDate": null,
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "room": "Outcalt Theatre",
-      "presentedBy": null,
-      "performers": [
-        {
-          "name": "The Ohio City Singers",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.playhousesquare.org/events/detail/the-ohio-city-singers",
-      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=B83917AB-4647-435D-9B5E-83CDBD063D20",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "foundry-concert-club-2026-12-11-hams-christmas-special-and-toy-drive",
-      "title": "HAMS CHRISTMAS SPECIAL AND TOY DRIVE",
-      "venueId": "foundry-concert-club",
-      "date": "2026-12-11",
-      "time": "18:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "HAMS CHRISTMAS SPECIAL AND TOY DRIVE",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.foundryconcertclub.com/tm-event/hams-christmas-special-and-toy-drive/",
-      "ticketUrl": "https://www.ticketweb.com/event/hams-christmas-special-and-toy-the-foundry-tickets/14450644?pl=thefoundry&REFID=clientsitewp",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-17T11:41:45.311Z"
-    },
-    {
-      "id": "welcome-to-the-farm-booking_01M73CXBXX6GHA9J8ZDSX00SED",
-      "title": "Tom Lees Music",
-      "venueId": "welcome-to-the-farm",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Tom Lees Music",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "beatgig",
-      "manual": false,
-      "genres": [
-        "country"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "welcome-to-the-farm-booking_01M3VYF6ZFQEEXRD269JBJW1X0",
-      "title": "KayC",
-      "venueId": "welcome-to-the-farm",
-      "date": "2026-12-11",
-      "time": "23:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "KayC",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "beatgig",
-      "manual": false,
-      "genres": [
-        "country"
-      ]
-    },
-    {
-      "id": "hilarities-2026-12-11-1900-143881",
-      "title": "Andy Woodhull",
-      "venueId": "hilarities",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Andy Woodhull",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/143881",
-      "ticketUrl": "https://hilarities.com/shows/387801",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ]
-    },
-    {
-      "id": "hilarities-2026-12-11-2130-143881",
-      "title": "Andy Woodhull",
-      "venueId": "hilarities",
-      "date": "2026-12-11",
-      "time": "21:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Andy Woodhull",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://hilarities.com/events/143881",
-      "ticketUrl": "https://hilarities.com/shows/387802",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "comedy"
-      ]
-    },
-    {
-      "id": "treelawn-social-club-2026-12-11-15074953",
-      "title": "MERRY LAWNMAS 2026!!",
-      "venueId": "treelawn",
-      "room": "Treelawn Social Club",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "MERRY LAWNMAS 2026!!",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.ticketweb.com/event/merry-lawnmas-2026-treelawn-social-club-tickets/15074953",
-      "ticketUrl": "https://www.ticketweb.com/event/merry-lawnmas-2026-treelawn-social-club-tickets/15074953",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "hofbrauhaus-2026-12-11-7rcg9fwa5e5khlf-krdch-azg9d-c6674-sbj4x-mwgrj-7j7hd-75t7b-bms5k-4953p-nafxm-78y2k-tm55a-gpla7",
-      "title": "Live Music: Aaron Dussing",
-      "venueId": "hofbrauhaus-cleveland",
-      "date": "2026-12-11",
-      "time": "18:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Live Music: Aaron Dussing",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.hofbrauhauscleveland.com/events/7rcg9fwa5e5khlf-krdch-azg9d-c6674-sbj4x-mwgrj-7j7hd-75t7b-bms5k-4953p-nafxm-78y2k-tm55a-gpla7",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "polka"
-      ]
-    },
-    {
-      "id": "coda-2026-12-11-2005739239057",
-      "title": "Modern Mammals | Nick Charles at CODA",
-      "venueId": "coda",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": "20:00",
-      "price": "$10",
-      "performers": [
-        {
-          "name": "Modern Mammals | Nick Charles at CODA",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.eventbrite.com/e/modern-mammals-nick-charles-at-coda-tickets-2005739239057",
-      "ticketUrl": "https://www.eventbrite.com/e/modern-mammals-nick-charles-at-coda-tickets-2005739239057",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-03T11:49:22.805Z"
-    },
-    {
-      "id": "sixty6-2026-12-11-karaoke-night-at-the-sixty6-3",
-      "title": "Karaoke Night at The Sixty6",
-      "venueId": "the-sixty6",
-      "date": "2026-12-11",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Karaoke Night at The Sixty6",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://thesixty6.com/events/karaoke-night-at-the-sixty6-3/",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "karaoke"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
-      "id": "bside-2026-12-11-goth-night-nightmare-before-christmas-edition",
-      "title": "GOTH NIGHT: WINTER EDITION",
-      "venueId": "bside-liquor-lounge",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": "19:30",
-      "price": "$12.59",
-      "performers": [
-        {
-          "name": "GOTH NIGHT: WINTER EDITION",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://bsideliquorlounge.com/tm-event/goth-night-nightmare-before-christmas-edition/",
-      "ticketUrl": "https://www.ticketweb.com/event/goth-night-winter-edition-b-side-lounge-tickets/14420534?theme=bsll",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-04T18:22:12.127Z"
-    },
-    {
-      "id": "no-class-2026-12-11-iron-bison",
-      "title": "IRON BISON",
-      "venueId": "no-class",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": "19:00",
-      "price": "$15",
-      "performers": [
-        {
-          "name": "Iron Bison",
-          "headliner": true
-        },
-        {
-          "name": "Betrayal",
-          "headliner": false
-        },
-        {
-          "name": "Temple Witch",
-          "headliner": false
-        },
-        {
-          "name": "Forced Happiness",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://www.noclasscle.com/events/iron-bison",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-19T09:32:08.806Z"
-    },
-    {
-      "id": "cleveland-orchestra-6a5690aeeafd3186253df324",
-      "title": "Holiday Brass Quintet",
-      "venueId": "cleveland-orchestra",
-      "room": null,
-      "date": "2026-12-11",
-      "time": "11:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Holiday Brass Quintet",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.clevelandorchestra.com/events/holiday-brass-quintet-2026",
-      "ticketUrl": "https://secure.clevelandorchestra.com/syos/performance/24595",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "classical"
-      ]
-    },
-    {
-      "id": "cleveland-orchestra-6a05f3118862f259a0af52fa",
-      "title": "Holiday Concerts 2026",
-      "venueId": "cleveland-orchestra",
-      "room": "Mandel Concert Hall",
-      "date": "2026-12-11",
-      "time": "19:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Holiday Concerts 2026",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.clevelandorchestra.com/events/holiday-concerts-26",
-      "ticketUrl": "https://secure.clevelandorchestra.com/syos/performance/24251",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "classical"
-      ]
-    },
-    {
-      "id": "grindstone-tap-house-3696748-2026-12-11",
-      "title": "Wayne’s”s World!!!!",
-      "venueId": "grindstone-tap-house",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://grindstonetaphouse.com/events",
-      "ticketUrl": "https://grindstonetaphouse.com/events",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-19T09:32:08.806Z"
-    },
-    {
-      "id": "reithoffers-2026-12-11-vintage-treasures-holiday-pop-up-market",
-      "title": "Vintage Treasures Holiday Pop-Up Market",
-      "venueId": "reithoffers",
-      "date": "2026-12-11",
-      "time": "17:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/vintage-treasures-holiday-pop-up-market-2026-12-11-17-00",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/vintage-treasures-holiday-pop-up-market-2026-12-11-17-00",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "event"
-      ],
-      "addedAt": "2026-12-01T01:09:11.843Z"
-    },
-    {
-      "id": "reithoffers-2026-12-11-the-confessors",
-      "title": "The Confessors",
-      "venueId": "reithoffers",
-      "date": "2026-12-11",
-      "time": null,
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": "https://www.reithoffers.com/event-details-registration/the-confessors-7",
-      "ticketUrl": "https://www.reithoffers.com/event-details-registration/the-confessors-7",
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-12-08T06:52:00.955Z"
-    },
-    {
-      "id": "cleveland-museum-of-art-2026-12-11-chamber-music-in-the-atrium-a-musical-prelude-for-the-holidays",
-      "title": "Chamber Music in the Atrium: A Musical Prelude for the Holidays",
-      "venueId": "cleveland-museum-of-art",
-      "date": "2026-12-11",
-      "time": "18:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Chamber Music in the Atrium: A Musical Prelude for the Holidays",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.clevelandart.org/events/chamber-music-atrium-musical-prelude-holidays-0",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": []
-    },
-    {
-      "id": "visible-voice-books-2026-12-11-concert-series-bridge-the-gap",
-      "title": "Concert Series: Bridge the Gap",
-      "venueId": "visible-voice-books",
-      "date": "2026-12-11",
-      "time": "20:30",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Concert Series: Bridge the Gap",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.visiblevoicebooks.com/calendar-of-events/concert-series-bridge-the-gap",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "covers",
-        "classic",
-        "rock",
-        "pop",
-        "country"
-      ]
-    },
-    {
-      "id": "jenks-1929-2026-12-11-1900-cigar-box-scott",
-      "title": "Cigar Box Scott",
-      "venueId": "jenks-1929",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Cigar Box Scott",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "folk-roots",
-        "blues",
-        "bluegrass"
-      ]
-    },
-    {
-      "id": "jenks-1929-2026-12-11-2000-gypsy-relic",
-      "title": "Gypsy Relic",
-      "venueId": "jenks-1929",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Gypsy Relic",
-          "headliner": true
-        }
-      ],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [],
-      "addedAt": "2026-11-02T02:42:50.839Z"
-    },
-    {
-      "id": "velvet-jazz-trio-early-2026-12-11",
-      "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "17:30",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-jazz-trio-late-2026-12-11",
-      "title": "Jazz Trio John James, Bradford and Skip (Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-don-phillips-fri-main-2026-12-11",
-      "title": "Pianist Don Phillips (Main Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-don-phillips-fri-back-2026-12-11",
-      "title": "Pianist Don Phillips (Back Room)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "19:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-david-blazer-fri-main-2026-12-11",
-      "title": "Pianist David Blazer (Main Lounge)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
-    {
-      "id": "velvet-david-blazer-fri-back-2026-12-11",
-      "title": "Pianist David Blazer (Back Room)",
-      "venueId": "velvet-tango-room",
-      "date": "2026-12-11",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "performers": [],
-      "eventUrl": null,
-      "ticketUrl": null,
-      "source": "manual",
-      "manual": true,
-      "recurring": true,
-      "genres": [
-        "jazz"
-      ]
-    },
     {
       "id": "bop-stop-2026-12-12-bott-and-scott-present-a-holiday-big-band-concert-bop-stop",
       "title": "Bott and Scott Present: A Holiday Big Band Concert",
@@ -3941,8 +2593,7 @@
       "source": "scrape",
       "manual": false,
       "genres": [
-        "singer-songwriter",
-        "comedy"
+        "singer-songwriter"
       ],
       "addedAt": "2026-10-29T11:24:13.689Z"
     },
@@ -13342,35 +11993,6 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
-      "id": "beachland-ballroom-2026-12-25-blue-lunch-x-mas-night-latke-party",
-      "title": "Blue Lunch X-Mas Night Latke Party with Special Guest: Hank Mowery",
-      "venueId": "beachland-ballroom",
-      "date": "2026-12-25",
-      "time": "19:30",
-      "doors": "18:30",
-      "price": null,
-      "performers": [
-        {
-          "name": "Blue Lunch X-Mas Night Latke Party",
-          "headliner": true
-        },
-        {
-          "name": "Special Guest: Hank Mowery",
-          "headliner": false
-        }
-      ],
-      "eventUrl": "https://www.beachlandballroom.com/shows/blue-lunch-x-mas-night-latke-party-25-dec-464e1",
-      "ticketUrl": "https://www.beachlandballroom.com/shows/blue-lunch-x-mas-night-latke-party-25-dec-464e1#tickets",
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "blues",
-        "rnb-soul",
-        "jazz"
-      ],
-      "addedAt": "2026-11-19T09:32:08.806Z"
-    },
-    {
       "id": "no-class-2026-12-25-marquis-gaylords-odditorium-12-25-26-woke-christmas",
       "title": "MARQUIS GAYLORD'S ODDITORIUM",
       "venueId": "no-class",
@@ -13457,6 +12079,35 @@
         "dj"
       ],
       "addedAt": "2026-12-01T01:09:11.843Z"
+    },
+    {
+      "id": "beachland-ballroom-2026-12-25-blue-lunch-x-mas-night-latke-party",
+      "title": "Blue Lunch X-Mas Night Latke Party with Special Guest: Hank Mowery",
+      "venueId": "beachland-ballroom",
+      "date": "2026-12-25",
+      "time": "19:30",
+      "doors": "18:30",
+      "price": null,
+      "performers": [
+        {
+          "name": "Blue Lunch X-Mas Night Latke Party",
+          "headliner": true
+        },
+        {
+          "name": "Special Guest: Hank Mowery",
+          "headliner": false
+        }
+      ],
+      "eventUrl": "https://www.beachlandballroom.com/shows/blue-lunch-x-mas-night-latke-party-25-dec-464e1",
+      "ticketUrl": "https://www.beachlandballroom.com/shows/blue-lunch-x-mas-night-latke-party-25-dec-464e1#tickets",
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "blues",
+        "rnb-soul",
+        "jazz"
+      ],
+      "addedAt": "2026-11-19T09:32:08.806Z"
     },
     {
       "id": "velvet-jazz-trio-early-2026-12-25",
@@ -13555,7 +12206,7 @@
       "date": "2026-12-26",
       "time": "19:00",
       "doors": "18:30",
-      "price": "$25.43",
+      "price": "$31.36",
       "performers": [
         {
           "name": "Disengage",
@@ -14834,7 +13485,7 @@
     },
     {
       "id": "happy-dog-2026-12-27-ghostman-sandman",
-      "title": "Ghostman & Sandman / Swisher",
+      "title": "Ghostman & Sandman / Cloud Nothings",
       "venueId": "happy-dog",
       "date": "2026-12-27",
       "time": "21:00",
@@ -14846,12 +13497,12 @@
           "headliner": true
         },
         {
-          "name": "Swisher",
+          "name": "Cloud Nothings",
           "headliner": false
         }
       ],
-      "eventUrl": "https://app.opendate.io/e/ghostman-sandman-swisher-december-27-2026-806086?default_theme=true",
-      "ticketUrl": "https://app.opendate.io/e/ghostman-sandman-swisher-december-27-2026-806086?default_theme=true",
+      "eventUrl": "https://app.opendate.io/e/ghostman-sandman-cloud-nothings-december-27-2026-806086?default_theme=true",
+      "ticketUrl": "https://app.opendate.io/e/ghostman-sandman-cloud-nothings-december-27-2026-806086?default_theme=true",
       "source": "scrape",
       "manual": false,
       "genres": [],
@@ -22037,6 +20688,29 @@
       "addedAt": "2026-11-19T09:32:08.806Z"
     },
     {
+      "id": "beachland-ballroom-2027-01-10-beachland-brunch",
+      "title": "Beachland Brunch",
+      "venueId": "beachland-ballroom",
+      "date": "2027-01-10",
+      "time": "11:00",
+      "doors": "11:00",
+      "price": "No Cover",
+      "performers": [
+        {
+          "name": "Beachland Brunch",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.beachlandballroom.com/shows/beachland-brunch-10-jan",
+      "ticketUrl": "https://www.beachlandballroom.com/shows/beachland-brunch-10-jan#tickets",
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "event"
+      ],
+      "addedAt": "2026-12-26T09:58:35.942Z"
+    },
+    {
       "id": "beachland-ballroom-2027-01-10-bowie-oke-where-the-audience-are-the-stars",
       "title": "Bowie-Oke: Where the Audience are the Stars with Vanity Crash, Ever Green, Glass Aeros",
       "venueId": "beachland-ballroom",
@@ -29091,6 +27765,22 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
+      "id": "reithoffers-2027-01-23-dirty-blonde-band",
+      "title": "Dirty Blonde Band",
+      "venueId": "reithoffers",
+      "date": "2027-01-23",
+      "time": null,
+      "doors": null,
+      "price": null,
+      "performers": [],
+      "eventUrl": "https://www.reithoffers.com/event-details-registration/dirty-blonde-band-3",
+      "ticketUrl": "https://www.reithoffers.com/event-details-registration/dirty-blonde-band-3",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-26T09:58:35.942Z"
+    },
+    {
       "id": "visible-voice-books-2027-01-23-brent-kirby",
       "title": "Saturday Sessions: Brent Kirby",
       "venueId": "visible-voice-books",
@@ -29823,6 +28513,30 @@
       "genres": [
         "karaoke"
       ]
+    },
+    {
+      "id": "playhouse-square-2027-01-25-1100-dance-for-parkinsons-classes-4",
+      "title": "Dance for Parkinson's: Classes",
+      "venueId": "playhouse-square",
+      "date": "2027-01-25",
+      "endDate": null,
+      "time": "11:00",
+      "doors": null,
+      "price": null,
+      "room": "Playhouse Square",
+      "presentedBy": "Winter: January 4, 2027 - March 22, 2027",
+      "performers": [
+        {
+          "name": "Dance for Parkinson's: Classes",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.playhousesquare.org/events/detail/dance-for-parkinsons-classes-4",
+      "ticketUrl": "https://tickets.playhousesquare.org/online/default.asp?doWork::WScontent::loadArticle=Load&BOparam::WScontent::loadArticle::article_id=121B3322-6C4F-4AB0-9E4A-F6D32E05CAEA",
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-26T09:58:35.942Z"
     },
     {
       "id": "foundry-concert-club-2027-01-25-nerd-night-13",
@@ -53705,8 +52419,7 @@
       "manual": true,
       "id": "spotlight-cle-2027-04-09-noah-gittell",
       "genres": [
-        "singer-songwriter",
-        "comedy"
+        "singer-songwriter"
       ],
       "addedAt": "2026-11-25T13:51:05.593Z"
     },

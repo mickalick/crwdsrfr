@@ -687,6 +687,180 @@ footer a {
 	margin-bottom: 8px;
 }
 
+/* Show Time + Price: set apart from the filters the Include/Exclude setting controls */
+#calendarFilterPanel .filter-section {
+	margin-top: 8px;
+	padding: 24px;
+	border-radius: 9px;
+	background: rgba(0, 0, 0, 0.45);
+}
+
+#calendarFilterPanel .filter-section-note {
+	margin: 0 0 20px;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #ADADAD;
+}
+
+/* Half the width each, stacked on small screens (below) */
+#calendarFilterPanel .filter-ranges {
+	display: flex;
+	justify-content: space-between;
+	gap: 40px;
+}
+
+#calendarFilterPanel .filter-ranges .filter-group {
+	width: calc(50% - 12px); /* half, less half the gap */
+	min-width: 0;
+	margin-bottom: 0;
+}
+
+@media screen and (max-width: 774px) {
+	#calendarFilterPanel .filter-ranges {
+		flex-direction: column;
+		gap: 24px;
+	}
+
+	#calendarFilterPanel .filter-ranges .filter-group {
+		width: 100%;
+	}
+}
+
+.time-filter {
+	display: flex;
+	gap: 8px;
+}
+
+.time-filter select {
+	flex: 1 1 0;
+	min-width: 0;
+	margin: 0;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.time-filter select:disabled {
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.price-slider {
+	position: relative;
+	height: 32px;
+}
+
+/* Inset by half a handle, so the bar's ends line up with the handles' centers */
+.price-track {
+	position: absolute;
+	top: 14px;
+	left: 12px;
+	right: 12px;
+	height: 4px;
+	border-radius: 2px;
+	background: #555;
+}
+
+.price-fill {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	right: 0;
+	border-radius: 2px;
+	background: #F9F976;
+	transition: none; /* keeps up with the handle */
+}
+
+/* The two inputs lie on top of each other, so only their handles take clicks */
+.price-slider input[type="range"] {
+	-webkit-appearance: none;
+	appearance: none;
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: 1;
+	width: 100%;
+	height: 32px;
+	margin: 0;
+	background: none;
+	outline: none;
+	pointer-events: none;
+	transition: none;
+}
+
+.price-slider input[type="range"]::-webkit-slider-runnable-track {
+	background: none;
+}
+
+.price-slider input[type="range"]::-webkit-slider-thumb {
+	-webkit-appearance: none;
+	appearance: none;
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	border: 4px solid #111; /* matches the section's background */
+	border-radius: 50%;
+	background: #F9F976;
+	cursor: pointer;
+	pointer-events: auto;
+	touch-action: none;
+}
+
+.price-slider input[type="range"]::-moz-range-track {
+	background: none;
+}
+
+.price-slider input[type="range"]::-moz-range-thumb {
+	box-sizing: border-box;
+	width: 24px;
+	height: 24px;
+	border: 4px solid #111; /* matches the section's background */
+	border-radius: 50%;
+	background: #F9F976;
+	cursor: pointer;
+	pointer-events: auto;
+	touch-action: none;
+}
+
+.price-slider input[type="range"]:focus-visible::-webkit-slider-thumb {
+	box-shadow: 0 0 0 2px #62CBB8;
+}
+
+.price-slider input[type="range"]:focus-visible::-moz-range-thumb {
+	box-shadow: 0 0 0 2px #62CBB8;
+}
+
+.price-text {
+	margin-top: 4px;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	color: #FCFCFC;
+}
+
+/* "Hide shows without a listed price" */
+.price-listed {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	width: fit-content;
+	margin-top: 16px;
+	font-size: 14px;
+	color: #FCFCFC;
+	cursor: pointer;
+}
+
+.price-listed input {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+	accent-color: #F9F976;
+	color-scheme: dark;
+	cursor: pointer;
+}
+
 #activeFilters {
 	display: flex;
 	flex-wrap: wrap;

@@ -9,7 +9,7 @@ let calendarViewMode = 'day'; // 'day' | 'week' | 'month'
 let calendarSortMethod = 'venue-name'; // 'venue-name' | 'show-title' | 'show-time' | 'hype-count'
 let historySortMethod = 'time-desc'; // Show History's own sort: 'time-desc' | 'time-asc' | 'hype-count'
 let calendarShowGenres = true; // whether genre chips render on event tiles
-let filterMode = 'include'; // 'include' | 'exclude' — applies to every active filter category (venue name/type/area, genre)
+let filterMode = 'include'; // 'include' | 'exclude' — applies to the chip filters (venue name/type/area, genre), not Show Time or Price
 
 // Show History: the same page, listing the last HISTORY_DAYS days of shows (newest first)
 // instead of the calendar. Lives at /?history so Back, refresh and links work.
@@ -22,6 +22,20 @@ const selectedVenueIds = new Set();
 const selectedTypes = new Set();
 const selectedAreas = new Set();
 const selectedGenres = new Set();
+
+// Show Time filter: off until a qualifier is picked
+let timeQualifier = ''; // '' (off) | 'before' | 'after' | 'exact'
+let timeValue = null;   // 'HH:MM', set once a qualifier is picked
+
+// Price filter: the slider's stops, in dollars. Uneven on purpose: most listed prices are under $50,
+// so the low end gets the finer steps. The first stop is "Free or Check", the last has no upper
+// limit ("$100+"). Add, remove or change stops here and the slider follows.
+const PRICE_STOPS = [0, 5, 10, 15, 20, 25, 30, 40, 50, 75, 100];
+const PRICE_LAST = PRICE_STOPS.length - 1;
+let priceLow = 0;           // positions in PRICE_STOPS
+let priceHigh = PRICE_LAST;
+let hideUnlistedPrices = false; // the "Hide shows without a listed price" checkbox
+
 const expandedGroups = { name: false, type: false, area: false, genre: false };
 
 // Set when the calendar is opened with a link to one show (/?show=<event id>),
@@ -88,6 +102,12 @@ function saveFiltersToStorage() {
       areas: [...selectedAreas],
       genres: [...selectedGenres],
       filterMode: filterMode,
+      timeQualifier: timeQualifier,
+      timeValue: timeValue,
+      // Saved in dollars (null = that end isn't set), so changing PRICE_STOPS later can't shift a saved range
+      priceLow: priceLow > 0 ? PRICE_STOPS[priceLow] : null,
+      priceHigh: priceHigh < PRICE_LAST ? PRICE_STOPS[priceHigh] : null,
+      hideUnlistedPrices: hideUnlistedPrices,
     };
     localStorage.setItem(FILTER_STORAGE_KEY, JSON.stringify(payload));
   } catch (e) {
@@ -112,6 +132,15 @@ function loadFiltersFromStorage() {
     if (parsed.filterMode === 'include' || parsed.filterMode === 'exclude') {
       filterMode = parsed.filterMode;
     }
+    if (['before', 'after', 'exact'].includes(parsed.timeQualifier) && /^\d\d:\d\d$/.test(parsed.timeValue)) {
+      timeQualifier = parsed.timeQualifier;
+      timeValue = parsed.timeValue;
+    }
+    const low = PRICE_STOPS.indexOf(parsed.priceLow);
+    const high = PRICE_STOPS.indexOf(parsed.priceHigh);
+    priceLow = low === -1 ? 0 : low; // a stop that no longer exists goes back to the end
+    priceHigh = high === -1 ? PRICE_LAST : high;
+    hideUnlistedPrices = parsed.hideUnlistedPrices === true;
   } catch (e) {
     // Corrupt or missing data — just start with no filters
   }
@@ -291,7 +320,7 @@ function updateMatchingDates() {
   const term = currentSearch.toLowerCase().trim();
   const filtersActive = hasActiveVenueFilters();
   const genreFiltersActive = hasActiveGenreFilters();
-  if (term === '' && !filtersActive && !genreFiltersActive) return; // nothing active = no dots, default calendar view
+  if (term === '' && !filtersActive && !genreFiltersActive && !hasActiveTimeFilter() && !hasActivePriceFilter() && !hideUnlistedPrices) return; // nothing active = no dots, default calendar view
 
   const today = todayStr();
   allData.events.forEach(event => {
@@ -312,7 +341,7 @@ function updateMatchingDates() {
     const matchesVenueFilter = !filtersActive || venueMatchesFilters(allVenues?.[event.venueId]);
     const matchesGenreFilter = eventMatchesGenreFilters(event);
 
-    if (matchesSearch && matchesVenueFilter && matchesGenreFilter) {
+    if (matchesSearch && matchesVenueFilter && matchesGenreFilter && eventMatchesTimeFilter(event) && eventMatchesPriceFilter(event)) {
       matchingDates.add(event.date);
     }
   });
@@ -359,6 +388,117 @@ function eventMatchesGenreFilters(event) {
   return filterMode === 'exclude' ? !matchesAny : matchesAny;
 }
 
+// ---------- Show Time + Price filters ----------
+// Both narrow whatever the chip filters leave. Include/Exclude doesn't flip them: "before/after"
+// and the two slider handles already cover both directions, and this way "hide metal, after 8 PM" works.
+
+function hasActiveTimeFilter() {
+  return timeQualifier !== '';
+}
+
+// Times are 'HH:MM' (24-hour), so comparing them as text puts them in order.
+// A show with no start time can't be checked, so it's hidden while this filter is on.
+function eventMatchesTimeFilter(event) {
+  if (!hasActiveTimeFilter()) return true;
+  if (!event.time) return false;
+  if (timeQualifier === 'before') return event.time <= timeValue;
+  if (timeQualifier === 'after') return event.time >= timeValue;
+  return event.time === timeValue;
+}
+
+// The next full hour (from 11 PM on, that's midnight)
+function defaultTimeValue() {
+  const hour = (new Date().getHours() + 1) % 24;
+  return `${String(hour).padStart(2, '0')}:00`;
+}
+
+function hasActivePriceFilter() {
+  return priceLow > 0 || priceHigh < PRICE_LAST;
+}
+
+// Venues write prices their own way, so this takes every dollar amount in the text and
+// uses the lowest and highest: "$15 Advance, $20 Day of Show" is 15 to 20, "from $5.00" is 5.
+// Cents are dropped, so $20.06 counts as $20. No amount at all (null, "Free", "No Cover",
+// "Toy or Cash Donation") is 0, the slider's "Free or Check" end.
+function eventPriceRange(event) {
+  const text = event.price || '';
+  const amounts = [...text.matchAll(/\$\s*(\d[\d,]*)/g)].map(m => Number(m[1].replace(/,/g, '')));
+  // Pay what you can / no one turned away / "Free before 9, $10 after": can cost nothing
+  if (amounts.length === 0 || /\b(free|no cover|pwyc|notaflof)\b/i.test(text)) amounts.push(0);
+  return { low: Math.min(...amounts), high: Math.max(...amounts) };
+}
+
+// Matches when any of the show's prices falls inside the slider's range. The checkbox works on its
+// own or with the slider: it hides shows that say "Check Price" (Free, No Cover etc. are listed prices).
+function eventMatchesPriceFilter(event) {
+  if (hideUnlistedPrices && !(event.price || '').trim()) return false;
+  if (!hasActivePriceFilter()) return true;
+  const { low, high } = eventPriceRange(event);
+  const max = priceHigh === PRICE_LAST ? Infinity : PRICE_STOPS[priceHigh];
+  return high >= PRICE_STOPS[priceLow] && low <= max;
+}
+
+function timeFilterLabel() {
+  const words = { before: 'Before or at', after: 'At or after', exact: 'Exactly at' };
+  return `${words[timeQualifier]} ${formatTime(timeValue)}`;
+}
+
+function priceStopLabel(i) {
+  if (i === 0) return hideUnlistedPrices ? 'Free' : 'Free or Check'; // "Check" shows are hidden by the checkbox
+  return '$' + PRICE_STOPS[i] + (i === PRICE_LAST ? '+' : '');
+}
+
+function priceFilterLabel() {
+  if (!hasActivePriceFilter()) return 'Any price';
+  if (priceLow === priceHigh) return priceStopLabel(priceLow) + (priceLow === 0 ? ' only' : ''); // both handles at one end
+  return `${priceStopLabel(priceLow)} to ${priceStopLabel(priceHigh)}`;
+}
+
+function clearTimeFilter() {
+  timeQualifier = '';
+  timeValue = null;
+}
+
+function clearPriceFilter() {
+  priceLow = 0;
+  priceHigh = PRICE_LAST;
+}
+
+// Every half hour, plus any other start time a show has (9:15, 9:45...), so
+// "Exactly at" can reach every show
+function buildTimeOptions() {
+  const times = new Set((allData?.events ?? []).map(e => e.time).filter(Boolean));
+  for (let h = 0; h < 24; h++) {
+    const hh = String(h).padStart(2, '0');
+    times.add(`${hh}:00`).add(`${hh}:30`);
+  }
+  if (timeValue) times.add(timeValue); // a saved time stays pickable even if no show has it any more
+  document.getElementById('timeFilterValue').innerHTML = [...times].sort()
+    .map(t => `<option value="${esc(t)}">${esc(formatTime(t))}</option>`).join('');
+}
+
+// Puts the Show Time fields and the price slider in step with the values above
+function syncTimeAndPriceUI() {
+  const timeSelect = document.getElementById('timeFilterValue');
+  document.getElementById('timeFilterQualifier').value = timeQualifier;
+  timeSelect.disabled = !hasActiveTimeFilter();
+  timeSelect.value = timeValue || defaultTimeValue();
+
+  const low = document.getElementById('priceLow');
+  const high = document.getElementById('priceHigh');
+  low.max = high.max = PRICE_LAST;
+  low.value = priceLow;
+  high.value = priceHigh;
+  low.setAttribute('aria-valuetext', priceStopLabel(priceLow));
+  high.setAttribute('aria-valuetext', priceStopLabel(priceHigh));
+  low.style.zIndex = priceLow === PRICE_LAST ? 2 : ''; // both at the top end: keep the one that can still move on top
+  const fill = document.getElementById('priceFill');
+  fill.style.left = (priceLow / PRICE_LAST * 100) + '%';
+  fill.style.right = (100 - priceHigh / PRICE_LAST * 100) + '%';
+  document.getElementById('priceText').textContent = priceFilterLabel();
+  document.getElementById('hideUnlistedPrices').checked = hideUnlistedPrices;
+}
+
 // Hype/comment counts for the shows being rendered. Only fetched before rendering
 // when sorting by Most Hyped (the order depends on them); otherwise the buttons
 // load their counts after the cards appear.
@@ -403,6 +543,8 @@ async function applyFilters() {
   if (hasActiveGenreFilters()) {
     filtered = filtered.filter(event => eventMatchesGenreFilters(event));
   }
+
+  filtered = filtered.filter(event => eventMatchesTimeFilter(event) && eventMatchesPriceFilter(event));
 
   // A linked show always appears, even if a saved filter would hide it
   if (focusEventId && !filtered.some(e => e.id === focusEventId)) {
@@ -979,6 +1121,7 @@ function collapseChipRow(wrap, groupKey) {
 function refreshFilterUI() {
   saveFiltersToStorage();
   buildCalendarFilterChips();
+  syncTimeAndPriceUI();
   renderActiveFilters();
   updateMatchingDates();
   datePickerFp.redraw();
@@ -1003,6 +1146,9 @@ function renderActiveFilters() {
   selectedGenres.forEach(g => {
     active.push({ group: 'genre', value: g, label: prefix + genreLabel(g) });
   });
+  if (hasActiveTimeFilter()) active.push({ group: 'time', value: '', label: timeFilterLabel() });
+  if (hasActivePriceFilter()) active.push({ group: 'price', value: '', label: priceFilterLabel() });
+  if (hideUnlistedPrices) active.push({ group: 'unlisted', value: '', label: 'Listed prices only' });
 
   if (active.length === 0) {
     wrapper.style.display = 'none';
@@ -1018,8 +1164,16 @@ function renderActiveFilters() {
   chipsWrap.querySelectorAll('.active-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const { group, value } = chip.dataset;
-      const set = group === 'name' ? selectedVenueIds : group === 'type' ? selectedTypes : group === 'area' ? selectedAreas : selectedGenres;
-      set.delete(value);
+      if (group === 'time') {
+        clearTimeFilter();
+      } else if (group === 'price') {
+        clearPriceFilter();
+      } else if (group === 'unlisted') {
+        hideUnlistedPrices = false;
+      } else {
+        const set = group === 'name' ? selectedVenueIds : group === 'type' ? selectedTypes : group === 'area' ? selectedAreas : selectedGenres;
+        set.delete(value);
+      }
       refreshFilterUI();
     });
   });
@@ -1029,6 +1183,9 @@ function renderActiveFilters() {
     selectedTypes.clear();
     selectedAreas.clear();
     selectedGenres.clear();
+    clearTimeFilter();
+    clearPriceFilter();
+    hideUnlistedPrices = false;
     refreshFilterUI();
   });
 }
@@ -1134,6 +1291,8 @@ async function loadEvents() {
   document.getElementById('filterModeInclude').classList.toggle('active', filterMode === 'include');
   document.getElementById('filterModeExclude').classList.toggle('active', filterMode === 'exclude');
   buildCalendarFilterChips();
+  buildTimeOptions();
+  syncTimeAndPriceUI();
   renderActiveFilters();
   updateMatchingDates();
   datePickerFp.redraw();
@@ -1325,6 +1484,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
   document.getElementById('filterModeInclude').addEventListener('click', () => setFilterMode('include'));
   document.getElementById('filterModeExclude').addEventListener('click', () => setFilterMode('exclude'));
+
+  // Show Time: picking a qualifier turns the filter on and unlocks the time field
+  document.getElementById('timeFilterQualifier').addEventListener('change', function() {
+    timeQualifier = this.value;
+    if (timeQualifier && !timeValue) timeValue = defaultTimeValue();
+    refreshFilterUI();
+  });
+  document.getElementById('timeFilterValue').addEventListener('change', function() {
+    timeValue = this.value;
+    refreshFilterUI();
+  });
+
+  // Price: the text and bar follow the handle as it moves; the shows update when it's let go
+  const priceLowInput = document.getElementById('priceLow');
+  const priceHighInput = document.getElementById('priceHigh');
+  priceLowInput.addEventListener('input', function() {
+    priceLow = Math.min(Number(this.value), priceHigh); // handles can't cross
+    // ...and only meet at the two ends ("Free or Check only", "$100+")
+    if (priceLow === priceHigh && priceLow > 0 && priceLow < PRICE_LAST) priceLow--;
+    syncTimeAndPriceUI();
+  });
+  priceHighInput.addEventListener('input', function() {
+    priceHigh = Math.max(Number(this.value), priceLow);
+    if (priceHigh === priceLow && priceHigh > 0 && priceHigh < PRICE_LAST) priceHigh++;
+    syncTimeAndPriceUI();
+  });
+  priceLowInput.addEventListener('change', refreshFilterUI);
+  priceHighInput.addEventListener('change', refreshFilterUI);
+  document.getElementById('hideUnlistedPrices').addEventListener('change', function() {
+    hideUnlistedPrices = this.checked;
+    refreshFilterUI();
+  });
 
   document.getElementById('calendarSortMethod').addEventListener('change', function() {
     calendarSortMethod = this.value;
