@@ -801,4 +801,8 @@ body.boardModalOpen {
 		flex-direction: column;
 		gap: 24px;
 	}
+
+	.venueRadarButton {
+		margin: 0 auto;
+	}
 }
