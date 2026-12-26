@@ -659,10 +659,9 @@
 			? `<a href="/venues/${escapeHtml(event.venueId)}/" target="_blank" rel="noopener">${escapeHtml(venueName)}</a>`
 			: '';
 		const timeDisplay = formatTime(event.time);
-		const titleLink = safeUrl(event.eventUrl) || safeUrl(venue?.eventsUrl);
-		const titleHtml = titleLink
-			? `<a href="${titleLink}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>`
-			: escapeHtml(event.title);
+		// Opens the calendar on that show's date with its modal open (events.js reads ?show=).
+		// The link to the venue's own page is in that modal.
+		const titleHtml = `<a href="/?show=${encodeURIComponent(event.id)}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>`;
 
 		// Details on the left; the show's hype button goes on the right (mountEventHypes)
 		return `
@@ -679,18 +678,6 @@
 	// from venue sites, so both are escaped before going into HTML
 	function escapeHtml(str) {
 		return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
-	}
-
-	// Only lets http(s) links through (blocks javascript: links). Returns '' for anything else.
-	// Same as events.js.
-	function safeUrl(url) {
-		if (!url) return '';
-		try {
-			const parsed = new URL(url, window.location.origin);
-			return /^https?:$/.test(parsed.protocol) ? escapeHtml(parsed.href) : '';
-		} catch (e) {
-			return '';
-		}
 	}
 
 	// `unit` is one of window.BoardMedia.mediaUnitsForItem()'s per-shot
