@@ -439,7 +439,7 @@ function eventMatchesPriceFilter(event) {
 }
 
 function timeFilterLabel() {
-  const words = { before: 'Before or at', after: 'At or after', exact: 'Exactly at' };
+  const words = { before: 'Before or by', after: 'At or after', exact: 'Exactly at' };
   return `${words[timeQualifier]} ${formatTime(timeValue)}`;
 }
 
