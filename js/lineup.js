@@ -1,11 +1,12 @@
 /*
  * js/lineup.js — the Lineup page (/lineup/).
  *
- *   Ripples           show/hide list: updates about your posts and comments (my_ripples).
- *                     Clear, mute (with Undo), Clear All; opening one clears it.
- *   Hyped & Upcoming  show/hide list: shows you've hyped that haven't happened yet, soonest first,
- *                     with the same hype + comment buttons as the calendar.
- *   Waves             what's new with the acts, venues and SRFRs (members) you've hyped in the
+ *   Hyped & Upcoming  show/hide list (starts closed): shows you've hyped that haven't happened yet,
+ *                     soonest first, with the same hype + comment buttons as the calendar.
+ *   Ripples           show/hide list (starts open only if there are new ones): updates about your
+ *                     posts and comments (my_ripples). Clear, mute (with Undo), Clear All; opening
+ *                     one clears it.
+ *   Waves             show/hide list (starts open): what's new with the acts, venues and SRFRs (members) you've hyped in the
  *                     last WAVE_DAYS days: newly added shows, Board posts tagged with them, your
  *                     SRFRs' posts, and the acts/venues they hyped. Search (act, venue, username) +
  *                     Acts / Venues / SRFRs checkboxes (saved in this browser; the search isn't).
@@ -189,7 +190,7 @@
 	function venueUrl(id) { return '/venues/' + encodeURIComponent(id) + '/'; }
 
 	// ------------------------------------------------------------------
-	// Show/hide section (same behavior as Messages: closed when empty)
+	// Show/hide section (starts closed; each section decides whether to open itself)
 	// ------------------------------------------------------------------
 
 	// Heading icon (artwork set in lineup.css: .lnHeadIcon[data-icon=…])
@@ -455,14 +456,12 @@
 		// Without this, a failed load would look like every hype was gone
 		if (cat.eventsFailed) {
 			sec.body.appendChild(el('p', 'lnNote', 'Your hyped shows couldn\'t load right now. Try refreshing the page.'));
-			sec.setOpen(true);
 			return;
 		}
 		const { data, error } = await core.sb.from('item_hypes').select('item_id').eq('kind', 'event');
 		if (error) {
 			console.error('[lineup]', error);
 			sec.body.appendChild(el('p', 'lnNote', 'Your hyped shows couldn\'t load right now.'));
-			sec.setOpen(true);
 			return;
 		}
 		const today = todayStr();
@@ -506,7 +505,7 @@
 		sec.setCount(shows.length);
 		view.draw();
 		if (!shows.length) list.appendChild(el('li', 'lnEmpty', 'No upcoming shows hyped yet. Hype shows on the calendar to see them here.'));
-		sec.setOpen(shows.length > 0);
+		// Always starts closed (accordion()'s default); the count in the heading shows what's inside
 	}
 
 	// ------------------------------------------------------------------
@@ -714,15 +713,9 @@
 	}
 
 	async function renderWaves(cat) {
-		const mount = els.waves;
-		mount.replaceChildren();
-		const wavesHead = el('h2', 'lnWavesTitle');
-		wavesHead.id = 'lnWavesTop';
-		wavesHead.tabIndex = -1; // so the end-of-feed icon can move focus back up here
-		wavesHead.append(headIcon('waves'), 'Waves');
-		mount.appendChild(wavesHead);
-		mount.appendChild(el('p', 'lnNote', 'The latest from your hyped Venues, Acts, and SRFRs. Displays up to ' + WAVE_DAYS + ' days of activity.'));
-		if (cat.eventsFailed) mount.appendChild(el('p', 'lnNote', 'Newly added shows couldn\'t load right now. Try refreshing the page.'));
+		const sec = accordion(els.waves, 'waves', 'Waves', 'waves', 'The latest from your hyped Venues, Acts, and SRFRs. Displays up to ' + WAVE_DAYS + ' days of activity.');
+		sec.setOpen(true); // always starts open (before loading, so "Loading waves…" is visible)
+		if (cat.eventsFailed) sec.body.appendChild(el('p', 'lnNote', 'Newly added shows couldn\'t load right now. Try refreshing the page.'));
 		// Search: act names, venue names and usernames (resets each visit, like the Board's)
 		const search = el('div', 'lnSearch');
 		const searchInput = el('input', 'lnSearchInput');
@@ -749,7 +742,7 @@
 		const more = el('button', 'lineupButton lnLoadMore', 'Load More');
 		more.type = 'button';
 		more.hidden = true;
-		mount.append(search, filterBar, list, more);
+		sec.body.append(search, filterBar, list, more);
 		list.appendChild(el('li', 'lnEmpty', 'Loading waves…'));
 
 		const kinds = loadWaveFilters();
@@ -826,8 +819,8 @@
 			top.appendChild(headIcon('waves'));
 			top.addEventListener('click', function () {
 				const still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-				wavesHead.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-				wavesHead.focus({ preventScroll: true });
+				sec.toggle.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+				sec.toggle.focus({ preventScroll: true });
 			});
 			li.append(el('p', 'lnNote', 'You\'ve reached shore.'), el('p', 'lnNote', 'Check back soon for more waves.'), top);
 			return li;
@@ -836,11 +829,15 @@
 		let groupSeq = 0; // ids for the show lists' aria-controls
 		function waveCard(w) {
 			// Same order as before: the SRFR's line first, then the act's, then the venue's (whichever are checked)
-			const line = ['srfr', 'act', 'venue'].filter(function (k) { return kinds.has(k) && w.cats[k]; }).map(function (k) { return w.cats[k]; })[0];
+			const kind = ['srfr', 'act', 'venue'].filter(function (k) { return kinds.has(k) && w.cats[k]; })[0];
 			// The line has its own links (usernames, acts, venues); the post or show under it is a link too
 			const li = el('li', 'lnWave');
 			const head = el('div', 'lnWaveHead');
-			head.appendChild(richLine('lnCardLine', line));
+			// Icon for the kind of update the line is about (artwork set in lineup.css: .lnWaveIcon[data-icon=…])
+			const icon = el('span', 'icon lnWaveIcon');
+			icon.dataset.icon = kind;
+			icon.setAttribute('aria-hidden', 'true');
+			head.append(icon, richLine('lnCardLine', w.cats[kind]));
 			li.appendChild(head);
 			if (w.post) {
 				const a = el('a', 'lnPreviewLink');

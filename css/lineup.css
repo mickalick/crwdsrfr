@@ -134,7 +134,7 @@
 	outline-offset: 2px;
 }
 
-/* ---------------- Ripples / Hyped & Upcoming (show/hide) ---------------- */
+/* ---------------- Hyped & Upcoming / Ripples / Waves (show/hide) ---------------- */
 
 .lnSection {
 	padding: 24px 0;
@@ -152,8 +152,7 @@
 	cursor: pointer;
 }
 
-.lnSectionTitle,
-.lnWavesTitle {
+.lnSectionTitle {
 	margin: 0 !important;
 	font-family: "Bebas Neue", sans-serif;
 	font-size: 28px;
@@ -174,12 +173,6 @@
 }
 
 /* Icon in front of each heading (follows the heading's color) */
-.lnWavesTitle {
-	display: flex;
-	align-items: center;
-	gap: 10px;
-}
-
 .icon.lnHeadIcon {
 	flex-shrink: 0;
 	width: 24px;
@@ -476,11 +469,7 @@ a.lnRippleLink {
 /* ---------------- Waves ---------------- */
 
 .lnWavesSection {
-	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 12px;
-	padding: 28px 0 8px;
+	padding: 24px 0 8px; /* last section: no line under it */
 }
 
 /* Waves search (same look as the Board's search, a little shorter) */
@@ -656,6 +645,48 @@ a.lnRippleLink {
 	border-radius: 9px;
 }
 
+/* Icon + line at the top of each wave */
+.lnWaveHead {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+}
+
+.lnWaveHead .lnCardLine {
+	flex: 1;
+	min-width: 0; /* lets long names wrap instead of pushing the card wider */
+}
+
+/* What the wave is about: venue, act or SRFR */
+.icon.lnWaveIcon {
+	flex-shrink: 0;
+	width: 20px;
+	height: 20px;
+	background-color: #F9F976;
+	-webkit-mask-size: contain;
+	mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+	mask-position: center;
+	transition: none;
+}
+
+.lnWaveIcon[data-icon="venue"] {
+	-webkit-mask-image: url('../images/icons/place.svg');
+	mask-image: url('../images/icons/place.svg');
+}
+
+.lnWaveIcon[data-icon="act"] {
+	-webkit-mask-image: url('../images/icons/acts.svg');
+	mask-image: url('../images/icons/acts.svg');
+}
+
+.lnWaveIcon[data-icon="srfr"] {
+	-webkit-mask-image: url('../images/icons/user.svg');
+	mask-image: url('../images/icons/user.svg');
+}
+
 /* Usernames in Waves: primary blue, link to their profile */
 .lnUser {
 	color: #62CBB8 !important;
@@ -808,13 +839,9 @@ a.lnRippleLink {
 	outline-offset: 2px;
 }
 
-/* Where "back to top" lands: a little room above the heading, no focus ring on the heading */
-#lnWavesTop {
+/* Where "back to top" lands: a little room above the heading */
+#lnToggle-waves {
 	scroll-margin-top: 24px;
-}
-
-#lnWavesTop:focus {
-	outline: none;
 }
 
 .lnWavesEndTitle {
