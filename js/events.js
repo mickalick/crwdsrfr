@@ -749,12 +749,21 @@ function renderDateSeparator(dateStr, container, beforeNode) {
   );
 }
 
+// "12 shows": at the top of the list in Day view, under each date in Week, Month and Past
+function renderResultsCount(count, container, beforeNode) {
+  const el = document.createElement('p');
+  el.className = 'resultsCount';
+  el.textContent = `${count} ${count === 1 ? 'show' : 'shows'}`;
+  container.insertBefore(el, beforeNode);
+}
+
 function renderEvents(events) {
+  events = events.filter(e => allData.venues[e.venueId]); // no venue = no card, so don't count it either
   const container = document.getElementById('calendarCards');
 
   // stop(true) drops any fades still waiting, so only the newest results are drawn
   $(container).stop(true).fadeTo(150, 0, function() {
-    container.querySelectorAll('.venueCard, .dateSeparator').forEach(el => el.remove());
+    container.querySelectorAll('.venueCard, .dateSeparator, .resultsCount').forEach(el => el.remove());
     document.getElementById('emptyState').style.display = 'none';
     document.getElementById('withResults').style.display = 'block';
 
@@ -768,6 +777,7 @@ function renderEvents(events) {
       days.forEach(dateStr => {
         const dayEvents = events.filter(e => e.date === dateStr);
         renderDateSeparator(dateStr, container, calendarEnd);
+        renderResultsCount(dayEvents.length, container, calendarEnd);
         if (renderHistoryCards(dayEvents, container, calendarEnd)) anyRendered = true;
       });
     } else if (calendarViewMode === 'week' || calendarViewMode === 'month') {
@@ -776,9 +786,11 @@ function renderEvents(events) {
         if (dayEvents.length === 0) return;
         anyRendered = true;
         renderDateSeparator(dateStr, container, calendarEnd);
+        renderResultsCount(dayEvents.length, container, calendarEnd);
         renderVenueCards(dayEvents, container, calendarEnd);
       });
     } else {
+      if (events.length > 0) renderResultsCount(events.length, container, calendarEnd);
       anyRendered = renderVenueCards(events, container, calendarEnd);
     }
 

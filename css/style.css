@@ -1146,6 +1146,20 @@ body.hide-genres .eventGenres {
 	text-align: center;
 }
 
+/* "12 shows": top of the list in Day view, under each date in Week, Month and Past */
+.resultsCount {
+	margin: 0 0 16px;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #ADADAD;
+	text-align: center;
+}
+
+.dateSeparator + .resultsCount {
+	margin-top: -12px; /* closes up the date's own bottom margin */
+}
+
 .icon {
 	display: inline-block;
 	width: 24px;
