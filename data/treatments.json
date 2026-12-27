@@ -4,13 +4,19 @@
 			"id": "winter-lights",
 			"enabled": true,
 			"start": "2026-12-24",
-			"end": "2026-12-31"
+			"end": "2026-12-27"
 		},
 		{
 			"id": "winter-snow",
 			"enabled": true,
 			"start": "2026-12-24",
 			"end": "2026-12-31"
+		},
+		{
+			"id": "nye-fireworks",
+			"enabled": true,
+			"start": "2027-01-01",
+			"end": "2027-01-03"
 		}
 	]
 }

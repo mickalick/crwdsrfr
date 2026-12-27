@@ -717,6 +717,13 @@ body.boardModalOpen {
 
 /* --- Responsive (matches board.css breakpoints) ---------------------------- */
 
+
+@media screen and (max-width: 1080px) {
+	.venueRadarButton {
+		margin: 0 auto;
+	}
+}
+
 @media screen and (max-width: 984px) {
 	#venueSettingsBar .filter-toggle {
 		margin-right: 3%;
@@ -800,9 +807,5 @@ body.boardModalOpen {
 	#venueRadarLists {
 		flex-direction: column;
 		gap: 24px;
-	}
-
-	.venueRadarButton {
-		margin: 0 auto;
 	}
 }

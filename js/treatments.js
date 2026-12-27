@@ -19,9 +19,11 @@
 
 	// Each one gets its own empty layer behind the hero's text. draw(layer, width, height) runs
 	// once the hero is visible, and again whenever the hero changes size.
+	// motionOnly: skipped entirely for visitors who have reduced motion turned on.
 	const TREATMENTS = {
 		'winter-lights': { className: 'trtLights', draw: drawLights },
-		'winter-snow': { className: 'trtSnow', draw: drawSnow }
+		'winter-snow': { className: 'trtSnow', draw: drawSnow, motionOnly: true },
+		'nye-fireworks': { className: 'trtFireworks', draw: drawFireworks, motionOnly: true }
 	};
 
 	const hero = document.getElementById('hero');
@@ -45,8 +47,9 @@
 		})
 		.then(function (data) {
 			const day = today();
+			const lessMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 			const active = data.treatments.filter(function (t) {
-				return Object.hasOwn(TREATMENTS, t.id) && isRunning(t, day);
+				return Object.hasOwn(TREATMENTS, t.id) && isRunning(t, day) && !(lessMotion && TREATMENTS[t.id].motionOnly);
 			});
 			if (active.length) start(active);
 		})
@@ -146,5 +149,113 @@
 			flake.style.setProperty('--delay', (-rest * speed) + 's'); // spread out from the first frame
 			layer.appendChild(flake);
 		}
+	}
+
+	// ---------- fireworks ----------
+
+	// One firework at a time: a streak rises, then bursts into sparks that fade out.
+	// The same 21 elements are reused every time, so nothing builds up while the page is open.
+	const FIREWORK_COLORS = ['#F9F976', '#62CBB8', '#FF6B5E', '#FFFFFF'];
+	const SPARKS = 20;
+
+	// Each shape returns where spark i ends up: a direction, and a distance from 0 (center) to 1 (edge)
+	const FIREWORK_SHAPES = {
+		round: function (i) { // every other spark stops short, so the middle fills in
+			return { angle: (i / SPARKS) * Math.PI * 2 + Math.random() * 0.25, reach: (i % 2 ? 0.35 : 0.8) + Math.random() * 0.25 };
+		},
+		star: function (i) { // five points: 10 corners, plus one spark halfway along each side
+			const corner = function (n) {
+				const angle = (n / 10) * Math.PI * 2 - Math.PI / 2;
+				const reach = n % 2 ? 0.45 : 1.1;
+				return { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach };
+			};
+			const a = corner(Math.floor(i / 2));
+			const b = corner(Math.floor(i / 2) + i % 2);
+			const x = (a.x + b.x) / 2;
+			const y = (a.y + b.y) / 2;
+			return { angle: Math.atan2(y, x), reach: Math.hypot(x, y) };
+		},
+		rings: function (i) { // a ring of 13 around a white ring of 7
+			return i < 13
+				? { angle: (i / 13) * Math.PI * 2, reach: 1 }
+				: { angle: ((i - 13) / 7) * Math.PI * 2, reach: 0.5, color: '#FFFFFF' };
+		}
+	};
+	const SPECIAL_SHAPES = ['star', 'rings']; // take turns
+
+	function drawFireworks(layer, width, height) {
+		layer.fireworksSize = { width: width, height: height }; // read at each launch, so resizing just works
+		if (layer.childElementCount) return;
+
+		const rocket = document.createElement('span');
+		const burst = document.createElement('span');
+		rocket.className = 'trtRocket';
+		burst.className = 'trtBurst';
+		for (let i = 0; i < SPARKS; i++) burst.appendChild(document.createElement('span'));
+		layer.append(rocket, burst);
+
+		let launched = 0;
+		let specials = 0;
+		let nextSpecial = 5;
+		let timer = null;
+		let onScreen = false;
+		let color = null;
+
+		function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+		function launch() {
+			timer = setTimeout(launch, 3000 + Math.random() * 1000); // every 3 to 4 seconds
+
+			launched++;
+			let shape = 'round';
+			if (launched === nextSpecial) {
+				shape = SPECIAL_SHAPES[specials++ % SPECIAL_SHAPES.length];
+				nextSpecial += Math.random() < 0.5 ? 5 : 6;
+			}
+
+			const size = layer.fireworksSize;
+			color = pick(FIREWORK_COLORS.filter(function (c) { return c !== color; })); // never the same twice in a row
+			const radius = Math.min(100, size.width * 0.17) * (0.85 + Math.random() * 0.3);
+			// Left half, then right half, so two in a row are never in the same spot
+			const x = size.width * ((launched % 2 ? 0.1 : 0.55) + Math.random() * 0.35);
+			const y = size.height * (0.25 + Math.random() * 0.2);
+
+			layer.style.setProperty('--spark', color);
+			rocket.style.left = burst.style.left = x + 'px';
+			rocket.style.top = burst.style.top = y + 'px';
+
+			// Only transform and opacity are animated: the two things phones can do cheaply
+			rocket.animate([
+				{ transform: 'translateY(' + (size.height - y) + 'px)', opacity: 0.9 },
+				{ opacity: 0.9, offset: 0.8 },
+				{ transform: 'translateY(0)', opacity: 0 }
+			], { duration: 900, easing: 'ease-out' }).onfinish = function () { explode(shape, radius); };
+		}
+
+		function explode(shape, radius) {
+			Array.from(burst.children).forEach(function (spark, i) {
+				const end = FIREWORK_SHAPES[shape](i);
+				const dx = Math.cos(end.angle) * end.reach * radius;
+				const dy = Math.sin(end.angle) * end.reach * radius;
+				spark.style.color = end.color || '';
+				spark.animate([
+					{ transform: 'translate(0, 0)', opacity: 1, easing: 'cubic-bezier(0.1, 0.7, 0.3, 1)' },
+					{ transform: 'translate(' + dx + 'px, ' + dy + 'px)', opacity: 1, offset: 0.55, easing: 'ease-in' },
+					{ transform: 'translate(' + dx + 'px, ' + (dy + 18) + 'px) scale(0.4)', opacity: 0 }
+				], { duration: 1600 });
+			});
+		}
+
+		// Stop launching when nobody can see it: hero scrolled away, or tab in the background
+		function update() {
+			const run = onScreen && !document.hidden;
+			if (run && !timer) timer = setTimeout(launch, 1000);
+			if (!run) { clearTimeout(timer); timer = null; }
+		}
+		new IntersectionObserver(function (entries) {
+			onScreen = entries[entries.length - 1].isIntersecting;
+			update();
+		}).observe(layer);
+		document.addEventListener('visibilitychange', update);
 	}
 })();

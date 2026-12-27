@@ -99,9 +99,49 @@
 }
 
 
-/* Visitors who ask for less motion get the same look, holding still */
+/* ---------- Fireworks ---------- */
+
+.trtFireworks {
+	height: 100%;
+}
+
+/* Invisible until the script animates them. --spark is the current firework's color. */
+.trtRocket, .trtBurst > span {
+	position: absolute;
+	opacity: 0;
+	background: currentColor;
+	box-shadow: 0 0 6px 1px currentColor;
+}
+
+.trtRocket {
+	color: var(--spark);
+	width: 3px;
+	height: 14px;
+	margin-left: -1.5px;
+	border-radius: 2px;
+}
+
+.trtBurst {
+	position: absolute;
+	color: var(--spark);
+}
+
+.trtBurst > span {
+	width: 4px;
+	height: 4px;
+	margin: -2px 0 0 -2px;
+	border-radius: 50%;
+}
+
+
+/* Reduced motion: the lights hold still, and anything that's all movement is left out.
+   (The script skips those too; this covers someone turning the setting on mid-visit.) */
 @media (prefers-reduced-motion: reduce) {
-	.trtBulb::after, .trtFlake {
+	.trtBulb::after {
 		animation: none;
+	}
+
+	.trtSnow, .trtFireworks {
+		display: none;
 	}
 }
