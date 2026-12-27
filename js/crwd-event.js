@@ -219,7 +219,7 @@
 					</div>
 				</div>
 				<section class="boardModalShow" data-el="performers" aria-labelledby="eventModalPerformersTitle" hidden>
-					<h3 class="boardModalShowTitle" id="eventModalPerformersTitle">Performers</h3>
+					<h3 class="boardModalShowTitle" id="eventModalPerformersTitle">Acts</h3>
 					<ul class="boardModalActs" data-el="performerList"></ul>
 				</section>
 				<div class="boardModalFooter">

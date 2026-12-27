@@ -1516,6 +1516,22 @@ header.isBelowBanner {
 	top: var(--annBannerHeight);
 }
 
+/* ---- Modal: close button ---- */
+/* Stays pinned to the top-right corner while the announcements scroll underneath, like
+   .boardModalClose. Sticky is measured from inside the panel's top padding (40px), so -32px lands
+   it 8px from the top; the margins stop it from pushing the title down. Announcements only:
+   the other account modals keep the plain .crwdModalClose. */
+.crwdModalPanel:has(.annList) .crwdModalClose {
+	position: sticky;
+	top: -32px;
+	right: auto;
+	width: 40px;
+	height: 40px;
+	margin: -32px -24px -8px auto;
+	background-color: rgba(16, 16, 16, 0.75);
+	border-radius: 50%;
+}
+
 /* ---- Modal: collapsible list ---- */
 .annList {
 	display: flex;
@@ -1648,6 +1664,8 @@ header.isBelowBanner {
 }
 
 @media screen and (max-width: 535px) {
+	/* The panel's top padding is 32px here */
+	.crwdModalPanel:has(.annList) .crwdModalClose { top: -24px; margin: -24px -10px -16px auto; }
 	.annBannerOpen { justify-content: flex-start; padding-left: 16px; font-size: 14px; }
 	.annToggle { padding: 14px 16px; }
 	.annPanel { padding: 0 16px 16px; }
