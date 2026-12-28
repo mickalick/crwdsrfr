@@ -135,19 +135,30 @@
 		return index;
 	}
 
-	// The show's performers as [{ name, slug, genres }]. Acts excluded from the Acts page are
-	// dropped; performers acts.json doesn't know are just a name (no link, no genres).
+	// Is this name or alias in the show's title, as whole words? Same rule as the Acts page (acts.js):
+	// names of 3 letters or fewer have to be the entire title, to avoid false matches.
+	function titleHas(title, needle) {
+		const text = normalize(title);
+		if (needle.length <= 3) return text === needle;
+		if (!text.includes(needle)) return false; // cheap check first; building a regex is slow
+		return new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(title);
+	}
+
+	// The show's acts that are on the Acts page, as [{ name, slug, genres }]: its listed performers,
+	// then any act named in its title ("Jam Night! Hosted by Joshua Donato"). Anyone acts.json
+	// doesn't know, or that's excluded from the Acts page, is left out.
 	function performersFor(event, acts) {
 		const index = actIndex(acts);
 		const seen = new Set();
 		const list = [];
-		(event.performers || []).forEach((performer) => {
-			const match = index.get(normalize(performer && performer.name));
+		const add = (match) => {
 			if (!match || String(match.act.exclude).toLowerCase() === 'yes') return;
 			if (seen.has(match.slug)) return; // the same act listed twice
 			seen.add(match.slug);
 			list.push({ name: match.act.name, slug: match.slug, genres: match.act.genres || [] });
-		});
+		};
+		(event.performers || []).forEach((performer) => add(index.get(normalize(performer && performer.name))));
+		index.forEach((match, needle) => { if (titleHas(event.title, needle)) add(match); });
 		return list;
 	}
 
