@@ -2263,41 +2263,6 @@
       "addedAt": "2026-12-04T03:19:01.782Z"
     },
     {
-      "title": "Yours Truly: A Night of Jazz + R&B",
-      "performers": [
-        {
-          "name": "Anthony Saxson",
-          "headliner": true
-        },
-        {
-          "name": "Frank Alowishus",
-          "headliner": false
-        },
-        {
-          "name": "DJ Leek",
-          "headliner": false
-        },
-        {
-          "name": "Bobby Booshay",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-17",
-      "time": "19:00",
-      "doors": null,
-      "price": "From $24.09",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-17-yours-truly",
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-11-11T22:50:35.637Z"
-    },
-    {
       "title": "Comedy Showcase",
       "performers": [
         {
@@ -2430,6 +2395,41 @@
       "id": "hyde-park-beachwood-2026-12-17-shawna-roxanne",
       "genres": [],
       "addedAt": "2026-12-03T11:50:06.921Z"
+    },
+    {
+      "title": "Yours Truly: A Night of Jazz + R&B",
+      "performers": [
+        {
+          "name": "Anthony Saxson",
+          "headliner": true
+        },
+        {
+          "name": "Frank Alowishus",
+          "headliner": false
+        },
+        {
+          "name": "DJ Leek",
+          "headliner": false
+        },
+        {
+          "name": "Bobby Booshay",
+          "headliner": false
+        }
+      ],
+      "date": "2026-12-17",
+      "time": "19:00",
+      "doors": null,
+      "price": "From $24.09",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "shooters",
+      "source": "manual",
+      "manual": true,
+      "id": "shooters-2026-12-17-yours-truly",
+      "genres": [
+        "dj"
+      ],
+      "addedAt": "2026-11-11T22:50:35.637Z"
     },
     {
       "id": "grog-shop-2026-12-17-mustard-plug-s-annual-ska-liday-show",
@@ -3314,29 +3314,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "title": "DRAKE NIGHT W/ DJ SPADE",
-      "performers": [
-        {
-          "name": "DJ SPADE",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-18",
-      "time": "22:00",
-      "doors": null,
-      "price": "From $18.63",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-18-drake-night",
-      "genres": [
-        "dj"
-      ],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
       "title": "phase:zero featuring Lady Witch",
       "performers": [
         {
@@ -3629,6 +3606,29 @@
         "acoustic"
       ],
       "addedAt": "2026-12-03T11:50:06.921Z"
+    },
+    {
+      "title": "DRAKE NIGHT W/ DJ SPADE",
+      "performers": [
+        {
+          "name": "DJ SPADE",
+          "headliner": true
+        }
+      ],
+      "date": "2026-12-18",
+      "time": "22:00",
+      "doors": null,
+      "price": "From $18.63",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "shooters",
+      "source": "manual",
+      "manual": true,
+      "id": "shooters-2026-12-18-drake-night",
+      "genres": [
+        "dj"
+      ],
+      "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
       "id": "grog-shop-2026-12-18-post-saga",
@@ -4940,27 +4940,6 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "title": "Night Cap: RICH",
-      "performers": [
-        {
-          "name": "Rich",
-          "headliner": true
-        }
-      ],
-      "date": "2026-12-19",
-      "time": "22:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-19-rich",
-      "genres": [],
-      "addedAt": "2026-11-25T13:51:05.593Z"
-    },
-    {
       "title": "Lake Erie Love Collective",
       "performers": [
         {
@@ -5291,6 +5270,27 @@
         "dance-disco"
       ],
       "addedAt": "2026-12-14T09:57:04.482Z"
+    },
+    {
+      "title": "Night Cap: RICH",
+      "performers": [
+        {
+          "name": "Rich",
+          "headliner": true
+        }
+      ],
+      "date": "2026-12-19",
+      "time": "22:00",
+      "doors": null,
+      "price": "Free",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "shooters",
+      "source": "manual",
+      "manual": true,
+      "id": "shooters-2026-12-19-rich",
+      "genres": [],
+      "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
       "id": "grog-shop-2026-12-19-rent-for-cheryl-plastic-wildflowers-zach-angeloni",
@@ -6744,18 +6744,6 @@
       "addedAt": "2026-11-02T02:42:50.839Z"
     },
     {
-      "id": "fairview-tavern-2026-12-20-randy-v",
-      "venueId": "fairview-tavern",
-      "title": "Randy V,",
-      "date": "2026-12-20",
-      "time": "16:30",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
-    },
-    {
       "title": "Tom Brady Acoustic",
       "performers": [
         {
@@ -6800,6 +6788,18 @@
         "dj"
       ],
       "addedAt": "2026-12-01T01:09:11.843Z"
+    },
+    {
+      "id": "fairview-tavern-2026-12-20-randy-v",
+      "venueId": "fairview-tavern",
+      "title": "Randy V,",
+      "date": "2026-12-20",
+      "time": "16:30",
+      "doors": null,
+      "price": null,
+      "url": "https://thefairviewtavern.com/livemusicincleveland",
+      "genres": [],
+      "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
       "id": "grindstone-tap-house-3806362-2026-12-20",
@@ -9427,35 +9427,6 @@
       "addedAt": "2026-12-10T10:45:09.829Z"
     },
     {
-      "title": "THE DAY AFTER VIBE",
-      "performers": [
-        {
-          "name": "smallz",
-          "headliner": true
-        },
-        {
-          "name": "Nic Nacc",
-          "headliner": false
-        },
-        {
-          "name": "Yomi Yom",
-          "headliner": false
-        }
-      ],
-      "date": "2026-12-26",
-      "time": "22:00",
-      "doors": null,
-      "price": "Free",
-      "eventUrl": null,
-      "ticketUrl": null,
-      "venueId": "shooters",
-      "source": "manual",
-      "manual": true,
-      "id": "shooters-2026-12-26-the-day-after-vibe",
-      "genres": [],
-      "addedAt": "2026-12-15T00:49:47.656Z"
-    },
-    {
       "title": "Lauren Flax",
       "performers": [
         {
@@ -9806,6 +9777,35 @@
         "tribute"
       ],
       "addedAt": "2026-12-22T18:24:22.983Z"
+    },
+    {
+      "title": "THE DAY AFTER VIBE",
+      "performers": [
+        {
+          "name": "smallz",
+          "headliner": true
+        },
+        {
+          "name": "Nic Nacc",
+          "headliner": false
+        },
+        {
+          "name": "Yomi Yom",
+          "headliner": false
+        }
+      ],
+      "date": "2026-12-26",
+      "time": "22:00",
+      "doors": null,
+      "price": "Free",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "shooters",
+      "source": "manual",
+      "manual": true,
+      "id": "shooters-2026-12-26-the-day-after-vibe",
+      "genres": [],
+      "addedAt": "2026-12-15T00:49:47.656Z"
     },
     {
       "id": "grog-shop-2026-12-26-disengage",
@@ -10515,28 +10515,6 @@
       ]
     },
     {
-      "id": "hofbrauhaus-2026-12-27-fbsrwwfz3z8tljf-2t792-rxan9-l8k5a-bxnfz-a47rm-cdy6l-bfwrp-jh27h-g2bkb-cr5hf-z7kjy-995gy-5tnd6-ynnse-c5wbr-wy3l3-wddc2-3adrp-5ar3y-6372b-l8d4f-pkcwy-x9794-4xe33-x6elg-gb34w-t6b2f-zaeef-crtkh",
-      "title": "Live Music: Aaron Dussing",
-      "venueId": "hofbrauhaus-cleveland",
-      "date": "2026-12-27",
-      "time": "14:00",
-      "doors": null,
-      "price": null,
-      "performers": [
-        {
-          "name": "Live Music: Aaron Dussing",
-          "headliner": true
-        }
-      ],
-      "eventUrl": "https://www.hofbrauhauscleveland.com/events/fbsrwwfz3z8tljf-2t792-rxan9-l8k5a-bxnfz-a47rm-cdy6l-bfwrp-jh27h-g2bkb-cr5hf-z7kjy-995gy-5tnd6-ynnse-c5wbr-wy3l3-wddc2-3adrp-5ar3y-6372b-l8d4f-pkcwy-x9794-4xe33-x6elg-gb34w-t6b2f-zaeef-crtkh",
-      "ticketUrl": null,
-      "source": "scrape",
-      "manual": false,
-      "genres": [
-        "polka"
-      ]
-    },
-    {
       "id": "forest-city-brewery-2026-12-27-kelly-matt-meredith-live-at-forest-city",
       "title": "Kelly, Matt & Meredith Live at Forest City",
       "venueId": "forest-city-brewery",
@@ -10680,6 +10658,28 @@
         "dj"
       ],
       "addedAt": "2026-11-08T03:51:02.461Z"
+    },
+    {
+      "id": "hofbrauhaus-2026-12-27-fbsrwwfz3z8tljf-2t792-rxan9-l8k5a-bxnfz-a47rm-cdy6l-bfwrp-jh27h-g2bkb-cr5hf-z7kjy-995gy-5tnd6-ynnse-c5wbr-wy3l3-wddc2-3adrp-5ar3y-6372b-l8d4f-pkcwy-x9794-4xe33-x6elg-gb34w-t6b2f-zaeef-crtkh",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2026-12-27",
+      "time": "14:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/fbsrwwfz3z8tljf-2t792-rxan9-l8k5a-bxnfz-a47rm-cdy6l-bfwrp-jh27h-g2bkb-cr5hf-z7kjy-995gy-5tnd6-ynnse-c5wbr-wy3l3-wddc2-3adrp-5ar3y-6372b-l8d4f-pkcwy-x9794-4xe33-x6elg-gb34w-t6b2f-zaeef-crtkh",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ]
     },
     {
       "id": "bent-mace-2026-12-27-acid-87-slugg",
@@ -13020,7 +13020,7 @@
       "addedAt": "2026-11-08T03:51:02.461Z"
     },
     {
-      "title": "New Year's Eve at Nano w/ Unknownphrazes",
+      "title": "New Years Naughty List w/ Unknownphrazes",
       "performers": [
         {
           "name": "Unknownphrazes",
@@ -13041,6 +13041,29 @@
         "dj"
       ],
       "addedAt": "2026-12-22T18:24:22.983Z"
+    },
+    {
+      "title": "New Year’s Eve w/ DJ Nu-Era",
+      "performers": [
+        {
+          "name": "DJ Nu-Era",
+          "headliner": true
+        }
+      ],
+      "date": "2026-12-31",
+      "time": "22:00",
+      "doors": null,
+      "price": null,
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "bird-of-paradise",
+      "source": "manual",
+      "manual": true,
+      "id": "bird-of-paradise-2026-12-31-nye",
+      "genres": [
+        "dj"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "title": "Kristin Pepper",
@@ -17323,18 +17346,6 @@
       "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
-      "id": "fairview-tavern-2027-01-09-cuyahoga-slim",
-      "venueId": "fairview-tavern",
-      "title": "Cuyahoga Slim,",
-      "date": "2027-01-09",
-      "time": "21:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
-    },
-    {
       "title": "Big in Japan",
       "performers": [
         {
@@ -17435,6 +17446,27 @@
       "id": "time-warp-2027-01-09-ladies-night",
       "genres": [],
       "addedAt": "2026-11-08T03:51:02.461Z"
+    },
+    {
+      "title": "Lea Marra & The River Boys",
+      "performers": [
+        {
+          "name": "Lea Marra & The River Boys",
+          "headliner": true
+        }
+      ],
+      "date": "2027-01-09",
+      "time": "20:00",
+      "doors": "19:00",
+      "price": "$12 adv, $15 door",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "irishtown-bend-taproom",
+      "source": "manual",
+      "manual": true,
+      "id": "irishtown-bend-taproom-2027-01-09-lea-marra",
+      "genres": [],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "title": "Eli Moon presents \"Sorry for Interrupting\" + More",
@@ -22879,16 +22911,29 @@
       "addedAt": "2026-12-03T11:49:22.805Z"
     },
     {
-      "id": "fairview-tavern-2027-01-21-classic-rock-duo-jim-eroc",
-      "venueId": "fairview-tavern",
-      "title": "Classic Rock Duo, Jim & Eroc",
+      "title": "Bill Fox & Greg Smith",
+      "performers": [
+        {
+          "name": "Bill Fox",
+          "headliner": true
+        },
+        {
+          "name": "Greg Smith",
+          "headliner": false
+        }
+      ],
       "date": "2027-01-21",
-      "time": "19:00",
+      "time": "21:00",
       "doors": null,
       "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "spotlight-cle",
+      "source": "manual",
+      "manual": true,
+      "id": "spotlight-cle-2027-01-21-bill-fox-greg-smith",
       "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "title": "Hot Jazz 7",
@@ -23589,20 +23634,6 @@
       "source": "scrape",
       "manual": false,
       "genres": []
-    },
-    {
-      "id": "fairview-tavern-2027-01-22-furious-george-hartwig",
-      "venueId": "fairview-tavern",
-      "title": "Furious George Hartwig,",
-      "date": "2027-01-22",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [
-        "covers"
-      ],
-      "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
       "title": "FM 77",
@@ -24618,18 +24649,6 @@
       "addedAt": "2026-12-10T10:45:09.829Z"
     },
     {
-      "id": "fairview-tavern-2027-01-23-presence",
-      "venueId": "fairview-tavern",
-      "title": "Presence,",
-      "date": "2027-01-23",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
-    },
-    {
       "title": "Follow the Sun",
       "performers": [
         {
@@ -24882,6 +24901,27 @@
       "genres": [
         "dj"
       ]
+    },
+    {
+      "id": "rocket-arena-2027-01-24-cleveland-monsters",
+      "title": "UH Rainbow Babies & Children's Associate Board",
+      "venueId": "rocket-arena",
+      "date": "2027-01-24",
+      "time": "16:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Cleveland Monsters",
+          "headliner": true
+        }
+      ],
+      "eventUrl": null,
+      "ticketUrl": "https://seatgeek.com/cleveland-monsters-tickets/minor-league-hockey/2027-01-24-4-pm/18639218",
+      "source": "seatgeek",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-11-17T11:41:45.311Z"
     },
     {
       "id": "bop-stop-2027-01-24-good-sounds-collective-bop-stop",
@@ -27156,18 +27196,6 @@
       ]
     },
     {
-      "id": "fairview-tavern-2027-01-29-terry-lee-goffee",
-      "venueId": "fairview-tavern",
-      "title": "Terry Lee Goffee,",
-      "date": "2027-01-29",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
-    },
-    {
       "title": "Rock The House LIVE",
       "performers": [
         {
@@ -28329,6 +28357,29 @@
       "addedAt": "2026-12-17T11:23:32.072Z"
     },
     {
+      "id": "hofbrauhaus-2027-01-31-r6wbfrfxb9km773-ssrwy-mtx2k",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-01-31",
+      "time": "14:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/r6wbfrfxb9km773-ssrwy-mtx2k",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "sixty6-2027-01-31-r-r-rhythms-band-2027-01-31",
       "title": "R&R Rhythms Band",
       "venueId": "the-sixty6",
@@ -29078,6 +29129,50 @@
         "covers"
       ],
       "addedAt": "2026-11-04T18:22:12.127Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-03-yhma73yj886bclr-amp5w-s9rhp-6ty6s-j3smd-da59c-ydczn-twn77-rsf46-t2s8s-f396t-7mwyt-29rla-zpbay-ch8h6-jljkl-687et-an8s5-9438m-57x5z-f7b75-m95t7-955g4-4l3tn-tty8g-plsfa-p9f9n-c2azc-g6pkz",
+      "title": "Live Music: Joey Tomsick & The Shotskis",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-03",
+      "time": "17:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Joey Tomsick & The Shotskis",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/yhma73yj886bclr-amp5w-s9rhp-6ty6s-j3smd-da59c-ydczn-twn77-rsf46-t2s8s-f396t-7mwyt-29rla-zpbay-ch8h6-jljkl-687et-an8s5-9438m-57x5z-f7b75-m95t7-955g4-4l3tn-tty8g-plsfa-p9f9n-c2azc-g6pkz",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-03-winterzwickel-tapping-3lkww-rbwbt",
+      "title": "Smoked Helles Keg Tapping",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-03",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Smoked Helles Keg Tapping",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/winterzwickel-tapping-3lkww-rbwbt",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "imposters-theater-2027-02-03-acting-level-1-fundamentals-of-acting",
@@ -29913,6 +30008,29 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
+      "id": "hofbrauhaus-2027-02-05-dlbk4lxn9hclynh",
+      "title": "Live Music: Joey Tomsick & The Shotskis",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-05",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Joey Tomsick & The Shotskis",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/dlbk4lxn9hclynh",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "sixty6-2027-02-05-line-dance-is-my-therapy-2027-02-05",
       "title": "Line Dance Is My Therapy",
       "venueId": "the-sixty6",
@@ -30064,6 +30182,27 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-25T11:59:21.513Z"
+    },
+    {
+      "title": "AR/CO - Slice of Summer",
+      "performers": [
+        {
+          "name": "AR/CO",
+          "headliner": true
+        }
+      ],
+      "date": "2027-02-05",
+      "time": "22:00",
+      "doors": null,
+      "price": "From $24.09",
+      "eventUrl": null,
+      "ticketUrl": null,
+      "venueId": "shooters",
+      "source": "manual",
+      "manual": true,
+      "id": "shooters-2027-02-05-arco",
+      "genres": [],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "title": "Three Day Weekend",
@@ -30409,6 +30548,29 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-22T18:24:22.983Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-06-glsbjhcj3t6zbrk-llhye-f6elz-b2mkn-px5d5-txcht-l8zam-lwate-yfm8j-pzlxc-n7lnx-2t8r4-bamhr-s9fp5-4n88x-xwl3s-bb9wb-xlsg8-3tf5w-fl52g-axs5t",
+      "title": "Live Music: Brian Papesh Party Band",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-06",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Brian Papesh Party Band",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/glsbjhcj3t6zbrk-llhye-f6elz-b2mkn-px5d5-txcht-l8zam-lwate-yfm8j-pzlxc-n7lnx-2t8r4-bamhr-s9fp5-4n88x-xwl3s-bb9wb-xlsg8-3tf5w-fl52g-axs5t",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "sixty6-2027-02-06-vince-robinson-the-jazz-poets-2027-02-06",
@@ -30918,6 +31080,29 @@
       "addedAt": "2026-12-22T18:24:22.983Z"
     },
     {
+      "id": "hofbrauhaus-2027-02-07-r6wbfrfxb9km773-ssrwy-mtx2k-lprrf",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-07",
+      "time": "14:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/r6wbfrfxb9km773-ssrwy-mtx2k-lprrf",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "sixty6-2027-02-07-150-trio-2027-02-07",
       "title": "150 Trio",
       "venueId": "the-sixty6",
@@ -31412,6 +31597,29 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-11-11T22:50:35.637Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-09-dlbk4lxn9hclynh-eyzhf",
+      "title": "Live Music: Joey Tomsick & The Shotskis",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-09",
+      "time": "18:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Joey Tomsick & The Shotskis",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/dlbk4lxn9hclynh-eyzhf",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "cleveland-orchestra-6a5519d5507438dfbf67f6d3",
@@ -32462,6 +32670,29 @@
       "addedAt": "2026-11-19T09:32:08.806Z"
     },
     {
+      "id": "hofbrauhaus-2027-02-12-r6wbfrfxb9km773-ssrwy-39gte-zkcrn",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-12",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/r6wbfrfxb9km773-ssrwy-39gte-zkcrn",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "sixty6-2027-02-12-karaoke-night-2027-02-12",
       "title": "Karaoke Night",
       "venueId": "the-sixty6",
@@ -32946,6 +33177,29 @@
       ]
     },
     {
+      "id": "hofbrauhaus-2027-02-13-pejs743al64l8j9-h2c7c-pgkbb-pcexp-n72dj-2ys6a-fnrxm-ec5jz-7pdsm-jsrbp-gamxm-lyk9l-bnas9-e6m9w-4ysh5-xlft8-gefnl-zx296",
+      "title": "Live Music: The Zolkas",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-13",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: The Zolkas",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/pejs743al64l8j9-h2c7c-pgkbb-pcexp-n72dj-2ys6a-fnrxm-ec5jz-7pdsm-jsrbp-gamxm-lyk9l-bnas9-e6m9w-4ysh5-xlft8-gefnl-zx296",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "cleveland-orchestra-6a7a151ac40bd85838821f04",
       "title": "All Tchaikovsky",
       "venueId": "cleveland-orchestra",
@@ -33030,18 +33284,6 @@
         "blues"
       ],
       "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
-      "id": "fairview-tavern-2027-02-13-mike-oneskos-blues-band",
-      "venueId": "fairview-tavern",
-      "title": "Mike Onesko's Blues Band,",
-      "date": "2027-02-13",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
       "title": "Into the Blue - ELO Tribute",
@@ -33247,6 +33489,29 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-17T11:23:32.072Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-14-r6wbfrfxb9km773-ssrwy-mtx2k-lprrf-tw256",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-14",
+      "time": "14:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/r6wbfrfxb9km773-ssrwy-mtx2k-lprrf-tw256",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "cleveland-orchestra-6a67ac797632bceac09058e5",
@@ -34721,6 +34986,29 @@
       "addedAt": "2026-11-25T13:51:05.593Z"
     },
     {
+      "id": "hofbrauhaus-2027-02-19-dlbk4lxn9hclynh-8zya4",
+      "title": "Live Music: Joey Tomsick & The Shotskis",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-19",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Joey Tomsick & The Shotskis",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/dlbk4lxn9hclynh-8zya4",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
       "id": "no-class-2027-02-19-disfigurement",
       "title": "DISFIGUREMENT",
       "venueId": "no-class",
@@ -35188,6 +35476,50 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-11-17T11:41:45.311Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-20-hermes-chili-bowl-classic-5k-7mcjc-4kcjn",
+      "title": "Hermes Chili Bowl Classic 5k",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-20",
+      "time": "08:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Hermes Chili Bowl Classic 5k",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/hermes-chili-bowl-classic-5k-7mcjc-4kcjn",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [],
+      "addedAt": "2026-12-28T19:28:43.500Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-20-glsbjhcj3t6zbrk-llhye-f6elz-b2mkn-px5d5-txcht-l8zam-lwate-yfm8j-pzlxc-n7lnx-2t8r4-bamhr-s9fp5-4n88x-xwl3s-bb9wb-xlsg8-3tf5w-fl52g-axs5t-6bnzz",
+      "title": "Live Music: Brian Papesh Party Band",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-20",
+      "time": "19:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Brian Papesh Party Band",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/glsbjhcj3t6zbrk-llhye-f6elz-b2mkn-px5d5-txcht-l8zam-lwate-yfm8j-pzlxc-n7lnx-2t8r4-bamhr-s9fp5-4n88x-xwl3s-bb9wb-xlsg8-3tf5w-fl52g-axs5t-6bnzz",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "bent-mace-2027-02-20-apthous-ulceration-sliced-open-cement-splice-bombs-war-violence",
@@ -35871,6 +36203,29 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-10-29T11:24:13.689Z"
+    },
+    {
+      "id": "hofbrauhaus-2027-02-21-r6wbfrfxb9km773-ssrwy-mtx2k-lprrf-m4lkw",
+      "title": "Live Music: Aaron Dussing",
+      "venueId": "hofbrauhaus-cleveland",
+      "date": "2027-02-21",
+      "time": "14:00",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Live Music: Aaron Dussing",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://www.hofbrauhauscleveland.com/events/r6wbfrfxb9km773-ssrwy-mtx2k-lprrf-m4lkw",
+      "ticketUrl": null,
+      "source": "scrape",
+      "manual": false,
+      "genres": [
+        "polka"
+      ],
+      "addedAt": "2026-12-28T19:28:43.500Z"
     },
     {
       "id": "cleveland-orchestra-6a55178adbf437b9eb0b1013",
@@ -39597,18 +39952,6 @@
       "addedAt": "2026-11-11T22:50:35.637Z"
     },
     {
-      "id": "fairview-tavern-2027-03-05-rbf-cleveland",
-      "venueId": "fairview-tavern",
-      "title": "RBF Cleveland,",
-      "date": "2027-03-05",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
-    },
-    {
       "title": "Coey Redd",
       "performers": [
         {
@@ -40002,18 +40345,6 @@
       "manual": false,
       "genres": [],
       "addedAt": "2026-12-24T08:15:28.340Z"
-    },
-    {
-      "id": "fairview-tavern-2027-03-06-nativity-in-black",
-      "venueId": "fairview-tavern",
-      "title": "Nativity In Black,",
-      "date": "2027-03-06",
-      "time": "20:00",
-      "doors": null,
-      "price": null,
-      "url": "https://thefairviewtavern.com/livemusicincleveland",
-      "genres": [],
-      "addedAt": "2026-12-14T09:57:04.482Z"
     },
     {
       "title": "Rewind: 2000s Rave",
