@@ -2515,7 +2515,20 @@
     "genres": [
       "dj"
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Website",
+        "value": "https://wildbuiltmusic.carrd.co/"
+      },
+      {
+        "label": "Instagram",
+        "value": "https://www.instagram.com/buffy.dj/"
+      },
+      {
+        "label": "Soundcloud",
+        "value": "https://soundcloud.com/buffy_dj"
+      }
+    ],
     "exclude": "no",
     "local": "yes"
   },
@@ -5944,14 +5957,28 @@
     "local": "no"
   },
   "lamar-z": {
-    "name": "Lamar Z",
+    "name": "lamar_Z",
     "aliases": [
-      "Lamar Z"
+      "Lamar Z",
+      "lamar_z"
     ],
     "genres": [
       "dj"
     ],
-    "links": [],
+    "links": [
+      {
+        "label": "Website",
+        "value": "https://lamarz.music/"
+      },
+      {
+        "label": "Instagram",
+        "value": "https://www.instagram.com/_lamar_z/"
+      },
+      {
+        "label": "Soundcloud",
+        "value": "https://soundcloud.com/lamar_z"
+      }
+    ],
     "exclude": "no",
     "local": "yes"
   },
