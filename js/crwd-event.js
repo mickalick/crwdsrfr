@@ -142,16 +142,11 @@
 		const seen = new Set();
 		const list = [];
 		(event.performers || []).forEach((performer) => {
-			const name = String((performer && performer.name) || '').trim();
-			if (!name) return;
-			const match = index.get(normalize(name));
-			if (match && String(match.act.exclude).toLowerCase() === 'yes') return;
-			const key = match ? 'act:' + match.slug : 'name:' + normalize(name);
-			if (seen.has(key)) return; // the same act listed twice
-			seen.add(key);
-			list.push(match
-				? { name: match.act.name, slug: match.slug, genres: match.act.genres || [] }
-				: { name: name, slug: null, genres: [] });
+			const match = index.get(normalize(performer && performer.name));
+			if (!match || String(match.act.exclude).toLowerCase() === 'yes') return;
+			if (seen.has(match.slug)) return; // the same act listed twice
+			seen.add(match.slug);
+			list.push({ name: match.act.name, slug: match.slug, genres: match.act.genres || [] });
 		});
 		return list;
 	}
@@ -170,8 +165,8 @@
 		const list = performersFor(current.event, acts);
 		list.forEach((performer) => {
 			const li = el('li', 'boardModalAct');
-			const name = el(performer.slug ? 'a' : 'span', 'eventModalPerformer', performer.name);
-			if (performer.slug) name.href = '/acts/#' + encodeURIComponent(performer.slug);
+			const name = el('a', 'eventModalPerformer', performer.name);
+			name.href = '/acts/#' + encodeURIComponent(performer.slug);
 			li.appendChild(name);
 			if (performer.genres.length) {
 				const chips = el('span', 'boardModalGenres');

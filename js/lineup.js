@@ -672,7 +672,7 @@
 			}
 			g.shows.sort(function (a, b) { return a.order < b.order ? -1 : a.order > b.order ? 1 : 0; });
 			const n = g.shows.length;
-			const line = [n === 1 ? 'New show added ' : n + ' new shows added ', g.kind === 'act' ? 'for ' : 'at ', { b: g.name, href: g.href }];
+			const line = [{ b: g.name, href: g.href }, n === 1 ? ' added a new show' : ' added ' + n + ' new shows'];
 			return { key: g.key, time: g.time, cats: { [g.kind]: line }, group: g };
 		}).filter(function (w) { return w.group.shows.length; });
 	}
