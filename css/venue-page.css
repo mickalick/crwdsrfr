@@ -100,39 +100,9 @@
 
 /* ---------------- Posts tab ---------------- */
 
-.venuePostsSort {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-}
-
-/* Count on the left; Sort by + New Post on the right */
+/* Count on the left, New Post on the right */
 .venuePostsBar .profileHistoryCount {
 	margin-right: auto;
-}
-
-.venuePostsSort label {
-	font-family: "Space Mono", monospace;
-	font-size: 14px;
-	color: #ADADAD;
-}
-
-.venuePostsSort select {
-	width: auto;
-	margin: 0;
-	padding: 10px 12px;
-	background: #101010;
-	border: 1px solid rgba(249, 249, 118, 0.25);
-	border-radius: 9px;
-	color: #F9F976;
-	font-family: "Plus Jakarta Sans", sans-serif;
-	font-size: 16px;
-	cursor: pointer;
-}
-
-.venuePostsSort select:focus-visible {
-	outline: 2px solid #62CBB8;
-	outline-offset: 2px;
 }
 
 /* On a profile the name is plain text; here it links to whoever posted */
@@ -290,11 +260,5 @@
 	#venueDetails .profileTabs {
 		justify-content: flex-start;
 		gap: 24px;
-	}
-
-	/* Count + New Post on the first line, Sort by under them */
-	.venuePostsBar .venuePostsSort {
-		order: 1;
-		width: 100%;
 	}
 }

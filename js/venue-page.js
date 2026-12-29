@@ -478,7 +478,6 @@ const postsMore = document.getElementById('venuePostsMore');
 let postsReady = null;    // promise, set the first time the tab opens
 let venuePosts = [];      // Board items, newest first
 let postStats = {};       // post id → { hypes, comments, hyped }
-let postsSort = 'recent'; // 'recent' | 'hyped' | 'commented' (always All Time)
 let postsShown = POSTS_PER_PAGE;
 
 function loadVenuePosts() {
@@ -500,7 +499,6 @@ async function fetchVenuePosts() {
   }
   if (!venuePosts.length) { postsMessage('No Board posts are tagged with this venue yet.'); return; }
   document.getElementById('venuePostsCount').textContent = countLabel(venuePosts.length, 'tagged post');
-  document.getElementById('venuePostsSortWrap').hidden = venuePosts.length < 2; // nothing to sort
   renderPosts();
 }
 
@@ -512,19 +510,10 @@ function statsFor(id) {
   return postStats[id] || { hypes: 0, comments: 0, hyped: false };
 }
 
-// Ties go to the newest post, like the Board's own sort
-function sortedPosts() {
-  const newest = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
-  const field = { hyped: 'hypes', commented: 'comments' }[postsSort];
-  return venuePosts.slice().sort((a, b) =>
-    (field ? statsFor(b.id)[field] - statsFor(a.id)[field] : 0) || newest(a, b));
-}
-
 function renderPosts() {
   closePostMenu();
-  const list = sortedPosts();
-  postsBox.replaceChildren(...list.slice(0, postsShown).map(postCard));
-  postsMore.hidden = list.length <= postsShown;
+  postsBox.replaceChildren(...venuePosts.slice(0, postsShown).map(postCard));
+  postsMore.hidden = venuePosts.length <= postsShown;
 }
 
 function postCard(post) {
@@ -694,10 +683,9 @@ async function openPost(post) {
   const [venueLookup, actsList, genres] = await Promise.all([
     BoardMedia.fetchVenueLookup(), BoardMedia.fetchActsList(), BoardMedia.fetchGenreMeta()
   ]);
-  const list = sortedPosts(); // previous/next follow the order on the page
   CrwdPost.open({
-    items: list.map(item => BoardMedia.withActs(item, actsList)),
-    index: Math.max(0, list.indexOf(post)),
+    items: venuePosts.map(item => BoardMedia.withActs(item, actsList)),
+    index: Math.max(0, venuePosts.indexOf(post)),
     context: { venueLookup, genreMeta: genres },
     getStats: statsFor,
     onStatsChange: (id, next) => {
@@ -723,12 +711,6 @@ document.getElementById('venueNewPost').addEventListener('click', () => {
   CrwdComposer.open({ destination: 'board', venueId: venueId });
 });
 
-document.getElementById('venuePostsSort').addEventListener('change', e => {
-  postsSort = e.target.value;
-  postsShown = POSTS_PER_PAGE;
-  renderPosts();
-});
-
 postsMore.addEventListener('click', () => {
   const firstNew = postsShown;
   postsShown += POSTS_PER_PAGE;
@@ -745,9 +727,6 @@ async function openLinkedPost() {
   const post = venuePosts.find(p => p.id === m[1]);
   if (post) openPost(post);
 }
-
-// The browser may restore an earlier sort choice on refresh; start from Most Recent every time
-document.getElementById('venuePostsSort').value = postsSort;
 
 // ---------- Accounts: last, because it uses everything above ----------
 if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
