@@ -61,6 +61,7 @@
 	let hypes = null;         // loaded the first time the Hyped tab opens
 	let postsFilter = 'all';  // 'all' | 'board' | 'profile'
 	let hypedFilter = 'event';// 'event' | 'act' | 'venue' | 'srfr' (SRFRs: owner only)
+	let historyOpen = {};     // History years opened/closed by hand: { '2025': true }; the rest use the default
 	let loadedForUser;        // which signed-in user the page was rendered for
 	const jsonCache = {};
 
@@ -193,6 +194,7 @@
 		closeMoreMenu();
 		posts = null;
 		hypes = null;
+		historyOpen = {};
 
 		if (!core.enabled) {
 			showState('Profiles are unavailable right now. Please try again in a bit.');
@@ -451,7 +453,7 @@
 		return section;
 	}
 
-	// "12 shows" + Add Shows (owner), then one tile per show, like the Hyped tab's venues.
+	// "12 shows" + Add Shows (owner), then the shows grouped by year: one tile per show, like the Hyped tab's venues.
 	// The owner's tiles have a ✕ instead of the hype button.
 	function renderHistoryTab() {
 		const v = viewed;
@@ -471,9 +473,53 @@
 				: at(v.username) + ' hasn\'t added any shows yet.');
 		} else {
 			list.replaceChildren();
-			shows.forEach(function (h) { list.appendChild(historyTile(h)); });
+			// Already sorted newest first, so the years come out in order too, with undated shows last
+			const years = new Map();
+			shows.forEach(function (h) {
+				const year = String(h.date || '').split('-')[0]; // split directly; never through UTC
+				if (!years.has(year)) years.set(year, []);
+				years.get(year).push(h);
+			});
+			let first = true;
+			years.forEach(function (yearShows, year) {
+				list.appendChild(historyYear(year, yearShows, first));
+				first = false;
+			});
 		}
 		if (isOwner && notShared) list.prepend(el('li', 'profileHypedPrivate', 'You are not currently sharing your show history.'));
+	}
+
+	// One year's shows under a heading that opens/closes them, like the Edit Profile sections.
+	// Only the first (most recent) year starts open. A year opened or closed by hand stays that way
+	// when the list is redrawn after adding or removing a show.
+	function historyYear(year, shows, isFirst) {
+		const key = year || 'undated';
+		const li = el('li', 'profileHistoryYear');
+		const heading = el('h2', 'profileHistoryYearHeading');
+		const toggle = el('button', 'profileSectionToggle');
+		toggle.type = 'button';
+		toggle.setAttribute('aria-controls', 'profileHistoryYear-' + key);
+		const chevron = el('span', 'profileSectionChevron');
+		chevron.setAttribute('aria-hidden', 'true');
+		toggle.append(el('span', null, year || 'No Date'), chevron);
+		heading.appendChild(toggle);
+
+		const tiles = el('ul', 'profileHyped profileHistoryYearShows');
+		tiles.id = 'profileHistoryYear-' + key;
+		shows.forEach(function (h) { tiles.appendChild(historyTile(h)); });
+
+		function setOpen(open) {
+			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+			tiles.hidden = !open;
+		}
+		setOpen(key in historyOpen ? historyOpen[key] : isFirst);
+		toggle.addEventListener('click', function () {
+			historyOpen[key] = tiles.hidden;
+			setOpen(historyOpen[key]);
+		});
+
+		li.append(heading, tiles);
+		return li;
 	}
 
 	function historyTile(h) {
@@ -1936,7 +1982,8 @@
 			btn.addEventListener('click', async function () {
 				kit.showError(err, '');
 				kit.setBusy(btn, true, 'Removing…');
-				const place = Array.from(els.historyTab.querySelectorAll('.isShow')).indexOf(tile);
+				const openShows = '.profileHistoryYearShows:not([hidden]) .isShow'; // tiles in closed years can't take focus
+				const place = Array.from(els.historyTab.querySelectorAll(openShows)).indexOf(tile);
 				try {
 					const about = await latestAbout();
 					const shows = savedShows(about).slice();
@@ -1952,7 +1999,7 @@
 				}
 				kit.close();
 				// Keep the keyboard in place: the ✕ that moved into this spot, else the one above, else Add Shows
-				const left = els.historyTab.querySelectorAll('.isShow .composerMediaTool');
+				const left = els.historyTab.querySelectorAll(openShows + ' .composerMediaTool');
 				(left[place] || left[place - 1] || els.addShows).focus();
 			});
 		});

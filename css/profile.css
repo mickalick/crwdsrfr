@@ -1001,6 +1001,31 @@
 	flex-shrink: 0;
 }
 
+/* History years: the heading's button and chevron are the Edit Profile sections' (.profileSectionToggle) */
+.profileHistoryYearHeading {
+	margin: 0 !important; /* style.css sizes headings on small screens */
+	color: #F9F976;
+}
+
+.profileHistoryYear .profileSectionToggle {
+	padding: 8px 0;
+	font-family: "Bebas Neue", sans-serif;
+	font-size: 28px;
+	font-weight: 400;
+	line-height: 1;
+	letter-spacing: 0.02em;
+}
+
+.profileHistoryYear .profileSectionToggle:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+.profileHistoryYearShows {
+	margin: 6px 0 12px;
+}
+
 .profileHypedItem.isPast .profileHypedLink {
 	opacity: 0.6;
 }
