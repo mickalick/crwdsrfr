@@ -65,6 +65,8 @@ function renderVenueEvents(events) {
   const container = document.getElementById('calendarCards');
   const calendarEnd = document.getElementById('calendarEnd');
   container.querySelectorAll('.venueCard').forEach(el => el.remove());
+  document.getElementById('venueShowsCount').textContent = countLabel(events.length, 'upcoming show');
+  document.getElementById('venueShowsBar').hidden = events.length === 0;
 
   if (events.length === 0) {
     document.getElementById('emptyState').style.display = 'block';
@@ -183,44 +185,183 @@ async function loadVenueEvents() {
   openLinkedShow();
 }
 
-async function initMap() {
-  const mapEl = document.getElementById('venueMap');
-  if (!mapEl) return;
+function make(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text != null) node.textContent = text;
+  return node;
+}
 
-  const lat = parseFloat(mapEl.dataset.lat);
-  const lng = parseFloat(mapEl.dataset.lng);
-  const name = mapEl.dataset.name;
+// "1 upcoming show", "12 upcoming shows"
+function countLabel(n, label) {
+  return `${n.toLocaleString()} ${label}${n === 1 ? '' : 's'}`;
+}
 
-  const { Map } = await google.maps.importLibrary("maps");
-  const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+// ---------- Tabs: Shows, Posts, More ----------
+const venueTabs = ['Shows', 'Posts', 'More'].map(name => ({
+  name,
+  tab: document.getElementById('venueTab' + name),
+  panel: document.getElementById('venuePanel' + name)
+}));
 
-  const map = new Map(mapEl, {
-    center: { lat, lng },
-    zoom: 15,
-    mapId: "CRWDSRFR_VENUE_MAP",
-    disableDefaultUI: true,
-    zoomControl: true,
-    gestureHandling: 'cooperative'
+function selectTab(name) {
+  venueTabs.forEach(t => {
+    const on = t.name === name;
+    t.tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    t.tab.tabIndex = on ? 0 : -1;
+    t.panel.hidden = !on;
   });
-
-  new AdvancedMarkerElement({ map, position: { lat, lng }, title: name });
+  if (name === 'Posts') loadVenuePosts(); // loads the first time it's opened
 }
 
-// Hype button under "Visit Site" (js/crwd-social.js). Same button and behavior
-// as the act modal's. Runs once accounts are ready, and again if someone signs
-// in or out, so "already hyped" always matches whoever is signed in.
-async function mountVenueHype() {
-  const slot = document.getElementById('venueHype');
-  if (!slot || !venueId) return;
-  const stats = (await CrwdSocial.loadStats('venue', [venueId]))[venueId];
-  slot.replaceChildren(CrwdSocial.hypeButton({
-    type: 'venue',
-    id: venueId,
-    hypes: stats.hypes,
-    hyped: stats.hyped,
-    large: true
-  }));
+venueTabs.forEach(t => {
+  t.tab.addEventListener('click', () => selectTab(t.name));
+  // Left/right arrows move between the tabs (wrapping around)
+  t.tab.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const shown = venueTabs.filter(x => !x.tab.hidden);
+    const next = shown[(shown.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1) + shown.length) % shown.length];
+    selectTab(next.name);
+    next.tab.focus();
+  });
+});
+
+// ---------- "View on Map" modal ----------
+// Google Maps only loads the first time it's opened, so visits that never open it don't count as map loads.
+const MAPS_URL = 'https://maps.googleapis.com/maps/api/js?key=AIzaSyCS8ONBEUoe9Z3U7jjR3RKD_d-gYH4vIIs&callback=initMap&v=weekly&libraries=marker';
+const mapModal = document.getElementById('venueMapModal');
+const mapOpenButton = document.getElementById('venueMapOpen');
+let mapStarted = false;
+
+function openMapModal() {
+  const address = document.getElementById('venueAddress').textContent.trim();
+  document.getElementById('venueMapTitle').textContent = document.querySelector('#venueHero h1').textContent;
+  document.getElementById('venueMapAddress').textContent = address;
+  document.getElementById('venueDirections').href =
+    'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(address);
+  mapModal.hidden = false;
+  document.body.classList.add('boardModalOpen');
+  document.getElementById('venueMapTitle').focus({ preventScroll: true });
+  loadMap();
 }
+
+function closeMapModal() {
+  mapModal.hidden = true;
+  document.body.classList.remove('boardModalOpen');
+  mapOpenButton.focus({ preventScroll: true });
+}
+
+function loadMap() {
+  if (mapStarted) return;
+  mapStarted = true;
+  document.getElementById('venueMap').replaceChildren();
+  const script = document.createElement('script');
+  script.src = MAPS_URL;
+  script.async = true;
+  script.onerror = () => {
+    script.remove();
+    mapFailed();
+  };
+  document.head.appendChild(script);
+}
+
+function mapFailed() {
+  mapStarted = false; // opening the modal again retries
+  document.getElementById('venueMap').replaceChildren(make('p', 'venueMapError', "The map couldn't load right now."));
+}
+
+// Google's loader calls this by name once its script has loaded (callback=initMap)
+window.initMap = async function () {
+  const mapEl = document.getElementById('venueMap');
+  const position = { lat: parseFloat(mapEl.dataset.lat), lng: parseFloat(mapEl.dataset.lng) };
+  try {
+    const { Map } = await google.maps.importLibrary('maps');
+    const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+    const map = new Map(mapEl, {
+      center: position,
+      zoom: 15,
+      mapId: 'CRWDSRFR_VENUE_MAP',
+      disableDefaultUI: true,
+      zoomControl: true,
+      gestureHandling: 'cooperative'
+    });
+    new AdvancedMarkerElement({ map, position, title: document.getElementById('venueMapTitle').textContent });
+  } catch (e) {
+    console.warn('venue-page.js: map failed', e);
+    mapFailed();
+  }
+};
+
+mapOpenButton.addEventListener('click', openMapModal);
+mapModal.querySelector('.boardModalClose').addEventListener('click', closeMapModal);
+mapModal.querySelector('.boardModalBackdrop').addEventListener('click', closeMapModal);
+document.addEventListener('keydown', e => {
+  if (mapModal.hidden) return;
+  if (e.key === 'Escape') { closeMapModal(); return; }
+  if (e.key !== 'Tab') return;
+  // Keep Tab inside the modal: Close is first, Get Directions is last
+  const first = mapModal.querySelector('.boardModalClose');
+  const last = document.getElementById('venueDirections');
+  const at = document.activeElement;
+  if (e.shiftKey && (at === first || at.id === 'venueMapTitle')) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+});
+
+// ---------- Hype button in the hero: same look and behavior as a profile's ----------
+// Loads once accounts are ready, and again if someone signs in or out, so "Hyped" always
+// matches whoever is signed in.
+const venueHype = {
+  button: document.getElementById('venueHype'),
+  hyped: false,
+  count: 0,
+  busy: false,
+  ready: null // promise of the latest load
+};
+
+function renderVenueHype() {
+  const name = document.querySelector('#venueHero h1').textContent;
+  document.getElementById('venueHypeLabel').textContent = venueHype.hyped ? 'Hyped' : 'Hype';
+  document.getElementById('venueHypeCount').textContent = venueHype.count.toLocaleString();
+  venueHype.button.classList.toggle('isActive', venueHype.hyped);
+  venueHype.button.setAttribute('aria-pressed', venueHype.hyped ? 'true' : 'false');
+  venueHype.button.setAttribute('aria-label', (venueHype.hyped ? 'Stop hyping ' : 'Hype ') + name);
+}
+
+function loadVenueHype() {
+  const load = CrwdSocial.loadStats('venue', [venueId]).then(all => {
+    if (venueHype.ready !== load) return; // someone signed in or out meanwhile
+    venueHype.hyped = !!all[venueId].hyped;
+    venueHype.count = Number(all[venueId].hypes) || 0;
+    renderVenueHype();
+  }).catch(e => console.warn('venue-page.js: could not load hypes', e));
+  venueHype.ready = load;
+}
+
+async function toggleVenueHype() {
+  if (!CrwdUI.requireSignIn() || venueHype.busy) return;
+  venueHype.busy = true;
+  await venueHype.ready; // clicked before we knew whether it's already hyped
+  const was = venueHype.hyped;
+  const set = hyped => {
+    venueHype.count = Math.max(0, venueHype.count + (hyped ? 1 : -1));
+    venueHype.hyped = hyped;
+    renderVenueHype();
+  };
+  set(!was);
+
+  const table = CrwdCore.sb.from('item_hypes');
+  const { error } = await (was
+    ? table.delete().eq('user_id', CrwdCore.user.id).eq('kind', 'venue').eq('item_id', venueId)
+    : table.insert({ kind: 'venue', item_id: venueId }));
+  venueHype.busy = false;
+
+  if (error && error.code !== '23505') { // 23505 = already hyped, which is the state we wanted
+    set(was);
+    alert(CrwdCore.friendlyError(error).message);
+  }
+}
+
+venueHype.button.addEventListener('click', toggleVenueHype);
 
 // ---------- Hype + comment buttons on each show (same as the calendar) ----------
 // Fills each show's .eventSocial slot; counts for every show load in one batch.
@@ -328,93 +469,302 @@ function eventContext(event) {
   return [event.title, venueInfo?.name, day].filter(Boolean).join(' · ');
 }
 
-if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
-  document.body.classList.add('socialOn'); // holds the buttons' space while counts load
-  // Signing in or out changes what you've hyped: refresh both the venue's button and the shows'
-  CrwdCore.onChange(() => {
-    mountVenueHype();
-    showStats.clear(); // its "already hyped" flags belong to the previous user
-    attachEventSocial();
-    if (window.CrwdEvent) CrwdEvent.refresh();
+// ---------- Posts tab: Board posts tagged with this venue ----------
+// Same cards as a profile's Posts tab (js/profile.js), and the same post modal (js/crwd-post.js).
+const POSTS_PER_PAGE = 20;
+const POST_TYPE_LABEL = { shot: 'Shot', gallery: 'Gallery', discussion: 'Discussion' };
+const postsBox = document.getElementById('venuePosts');
+const postsMore = document.getElementById('venuePostsMore');
+let postsReady = null;    // promise, set the first time the tab opens
+let venuePosts = [];      // Board items, newest first
+let postStats = {};       // post id → { hypes, comments, hyped }
+let postsSort = 'recent'; // 'recent' | 'hyped' | 'commented' (always All Time)
+let postsShown = POSTS_PER_PAGE;
+
+function loadVenuePosts() {
+  if (!postsReady) postsReady = fetchVenuePosts();
+  return postsReady;
+}
+
+async function fetchVenuePosts() {
+  postsMessage('Loading posts…');
+  try {
+    await CrwdCore.ready; // so "already hyped" reflects whoever is signed in
+    venuePosts = await BoardMedia.fetchBoardMedia(venueId);
+    if (venuePosts.length) postStats = await CrwdSocial.loadStats('post', venuePosts.map(p => p.id));
+  } catch (e) {
+    console.warn('venue-page.js: could not load Board posts', e);
+    postsMessage("Posts couldn't load right now.");
+    postsReady = null; // opening the tab again retries
+    return;
+  }
+  if (!venuePosts.length) { postsMessage('No Board posts are tagged with this venue yet.'); return; }
+  document.getElementById('venuePostsCount').textContent = countLabel(venuePosts.length, 'tagged post');
+  document.getElementById('venuePostsSortWrap').hidden = venuePosts.length < 2; // nothing to sort
+  renderPosts();
+}
+
+function postsMessage(text) {
+  postsBox.replaceChildren(make('p', 'profileEmpty', text));
+}
+
+function statsFor(id) {
+  return postStats[id] || { hypes: 0, comments: 0, hyped: false };
+}
+
+// Ties go to the newest post, like the Board's own sort
+function sortedPosts() {
+  const newest = (a, b) => new Date(b.createdAt) - new Date(a.createdAt);
+  const field = { hyped: 'hypes', commented: 'comments' }[postsSort];
+  return venuePosts.slice().sort((a, b) =>
+    (field ? statsFor(b.id)[field] - statsFor(a.id)[field] : 0) || newest(a, b));
+}
+
+function renderPosts() {
+  closePostMenu();
+  const list = sortedPosts();
+  postsBox.replaceChildren(...list.slice(0, postsShown).map(postCard));
+  postsMore.hidden = list.length <= postsShown;
+}
+
+function postCard(post) {
+  const card = make('article', 'profilePost');
+  card.id = 'post-' + post.id;
+
+  const head = make('div', 'profilePostHead');
+  if (post.author && post.author.username) {
+    const author = make('a', 'profilePostUser', '@' + post.author.username);
+    author.href = CrwdCore.profileUrl(post.author.username);
+    if (post.author.max_badge && window.CrwdUI && CrwdUI.maxBadge) author.appendChild(CrwdUI.maxBadge());
+    head.appendChild(author);
+  }
+  const where = make('span', 'profilePostWhere');
+  const time = make('time', 'profilePostDate',
+    new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }));
+  time.dateTime = post.createdAt;
+  where.append(time, postMenu(post));
+  head.appendChild(where);
+  card.appendChild(head);
+
+  // Title opens the full post; so does clicking anywhere else on the card
+  const title = make('button', 'profilePostTitle', post.title);
+  title.type = 'button';
+  card.appendChild(title);
+  if (post.opener) card.appendChild(make('p', 'profilePostBody', post.opener));
+
+  // A post with a cover shows just the cover; otherwise up to 4 of its photos/videos
+  const media = post.media || [];
+  const pictures = (post.hero ? [post.hero] : media)
+    .map(m => m.thumbnail || (m.type === 'video' ? null : m.url))
+    .filter(Boolean)
+    .slice(0, 4);
+  if (pictures.length) {
+    const grid = make('div', 'profilePostMedia');
+    grid.dataset.count = String(pictures.length);
+    pictures.forEach(src => {
+      const img = make('img');
+      img.src = src;
+      img.alt = '';
+      img.loading = 'lazy';
+      grid.appendChild(img);
+    });
+    if (media.length > 1) {
+      const stack = make('span', 'boardTileStackBadge'); // more than one shot (board.css)
+      stack.setAttribute('aria-hidden', 'true');
+      grid.appendChild(stack);
+    }
+    card.appendChild(grid);
+  }
+
+  card.appendChild(make('div', 'profilePostFoot'));
+  renderPostFoot(card, post);
+
+  card.addEventListener('click', e => {
+    if (!e.target.closest('a, .profilePostMore')) openPost(post); // the ⋮ menu does its own thing
+  });
+  return card;
+}
+
+// Post type on the left; hype + comment counts on the right (display only: open the post to use them)
+function renderPostFoot(card, post) {
+  const counts = make('span', 'profilePostCounts');
+  const s = statsFor(post.id);
+  [[s.hypes, 'iconHype', 'hype'], [s.comments, 'iconComment', 'comment']].forEach(([n, iconClass, word]) => {
+    if (!(n > 0)) return;
+    const badge = make('span', 'profilePostCount');
+    badge.setAttribute('aria-label', `${n} ${word}${n === 1 ? '' : 's'}`);
+    const icon = make('span', 'icon ' + iconClass);
+    icon.setAttribute('aria-hidden', 'true');
+    badge.append(icon, Number(n).toLocaleString());
+    counts.appendChild(badge);
+  });
+  card.querySelector('.profilePostFoot')
+    .replaceChildren(make('span', 'profilePostType', POST_TYPE_LABEL[post.postType] || 'Post'), counts);
+}
+
+// ---------- Post ⋮ menu: Share, plus Report on other people's posts (same as the post modal's) ----------
+let openMenu = null; // { button, menu } of the menu that's open, if any
+
+function postMenu(post) {
+  const wrap = make('div', 'profilePostMore');
+  const button = make('button', 'profilePostMoreButton');
+  button.type = 'button';
+  button.setAttribute('aria-label', 'Post options');
+  button.setAttribute('aria-haspopup', 'true');
+  button.setAttribute('aria-expanded', 'false');
+  button.appendChild(make('span', 'icon iconKebab'));
+  const menu = make('ul', 'profileMoreMenu profilePostMenu');
+  menu.hidden = true;
+
+  const item = (label, onClick, danger) => {
+    const li = make('li');
+    const b = make('button', 'profileMoreItem' + (danger ? ' isDanger' : ''), label);
+    b.type = 'button';
+    b.addEventListener('click', () => { closePostMenu(); onClick(); });
+    li.appendChild(b);
+    menu.appendChild(li);
+  };
+  item('Share Post', () => sharePost(post, button));
+  const mine = CrwdCore.user && CrwdCore.user.id === post.authorId;
+  if (!mine) {
+    // Opens the report form, or sign-in first when signed out
+    item('Report Post', () => CrwdSocial.openReport({
+      type: 'post', id: post.id, who: post.author ? '@' + post.author.username : null
+    }), true);
+  }
+
+  button.addEventListener('click', e => {
+    const wasOpen = openMenu && openMenu.menu === menu;
+    closePostMenu();
+    if (wasOpen) return;
+    menu.hidden = false;
+    button.setAttribute('aria-expanded', 'true');
+    button.classList.add('open');
+    openMenu = { button, menu };
+    if (e.detail === 0) menu.querySelector('button').focus({ preventScroll: true }); // keyboard users
+  });
+  wrap.append(button, menu);
+  return wrap;
+}
+
+function closePostMenu(returnFocus = false) {
+  if (!openMenu) return;
+  const { button, menu } = openMenu;
+  openMenu = null;
+  menu.hidden = true;
+  button.setAttribute('aria-expanded', 'false');
+  button.classList.remove('open');
+  if (returnFocus) button.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', e => {
+  if (openMenu && !openMenu.button.parentNode.contains(e.target)) closePostMenu();
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closePostMenu(true);
+});
+
+// Shared links go to the Board, where the post always lives
+function postLink(post) {
+  return window.location.origin + '/board/#' + encodeURIComponent(post.id);
+}
+
+// Phones get the system share sheet; everything else copies the link
+async function sharePost(post, button) {
+  const url = postLink(post);
+  if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
+    try { await navigator.share({ title: post.title, url }); } catch (e) { /* closed the sheet */ }
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+  } catch (e) {
+    window.prompt('Copy this link:', url);
+    return;
+  }
+  const note = make('span', 'profilePostNote', 'Link copied');
+  note.setAttribute('role', 'status');
+  button.parentNode.appendChild(note);
+  setTimeout(() => note.classList.add('isLeaving'), 1400);
+  setTimeout(() => note.remove(), 1800);
+}
+
+async function openPost(post) {
+  if (!window.CrwdPost) return;
+  const [venueLookup, actsList, genres] = await Promise.all([
+    BoardMedia.fetchVenueLookup(), BoardMedia.fetchActsList(), BoardMedia.fetchGenreMeta()
+  ]);
+  const list = sortedPosts(); // previous/next follow the order on the page
+  CrwdPost.open({
+    items: list.map(item => BoardMedia.withActs(item, actsList)),
+    index: Math.max(0, list.indexOf(post)),
+    context: { venueLookup, genreMeta: genres },
+    getStats: statsFor,
+    onStatsChange: (id, next) => {
+      postStats[id] = next;
+      const card = document.getElementById('post-' + id);
+      if (card) renderPostFoot(card, venuePosts.find(p => p.id === id));
+    },
+    hashFor: item => '#post-' + item.id,
+    shareUrl: postLink
   });
 }
 
-// ---------- From the Board (js/board.js) ----------
-// One row of Board posts tagged with this venue, newest first: one thumbnail per post,
-// linked to that post on the Board. The rest sit behind "X more on the Board". Links open in a new tab.
-const boardRowNarrow = window.matchMedia('(max-width: 774px)'); // same breakpoint as .venueBoardGrid in style.css
-
-// The post's cover, or its first shot with a preview image if the cover has none
-// (a video, usually). null = nothing to show (discussions).
-function boardThumbFor(post) {
-  const cover = BoardMedia.getCoverMedia(post);
-  if (!cover || cover.thumbnail) return cover;
-  return BoardMedia.mediaUnitsForItem(post).find(unit => unit.thumbnail) || cover;
+// Signed in or out: which posts you've hyped changes
+async function refreshPostStats() {
+  if (!venuePosts.length) return;
+  postStats = await CrwdSocial.loadStats('post', venuePosts.map(p => p.id));
+  renderPosts();
+  if (window.CrwdPost && CrwdPost.refresh) CrwdPost.refresh();
 }
 
-// Titles are written by members, so this sets text/attributes instead of building HTML
-function boardThumbLink({ post, thumb }) {
-  const link = document.createElement('a');
-  link.className = 'venueBoardThumb';
-  link.href = `/board/#${encodeURIComponent(post.id)}`;
-  link.target = '_blank';
-  link.rel = 'noopener';
-  link.title = post.title;
-  link.setAttribute('aria-label', post.title);
-  if (thumb.thumbnail) {
-    const img = document.createElement('img');
-    img.src = thumb.thumbnail;
-    img.alt = '';
-    img.loading = 'lazy';
-    link.appendChild(img);
-  }
-  if (thumb.type === 'video') {
-    const play = document.createElement('span');
-    play.className = 'venueBoardPlay';
-    link.appendChild(play);
-  }
-  return link;
+// Signed out, the form opens sign-in instead. New posts wait for approval, so the list doesn't change.
+document.getElementById('venueNewPost').addEventListener('click', () => {
+  CrwdComposer.open({ destination: 'board', venueId: venueId });
+});
+
+document.getElementById('venuePostsSort').addEventListener('change', e => {
+  postsSort = e.target.value;
+  postsShown = POSTS_PER_PAGE;
+  renderPosts();
+});
+
+postsMore.addEventListener('click', () => {
+  const firstNew = postsShown;
+  postsShown += POSTS_PER_PAGE;
+  renderPosts();
+  postsBox.children[firstNew].querySelector('.profilePostTitle').focus({ preventScroll: true });
+});
+
+// Page loaded with #post-<id> (e.g. Back from someone's profile): reopen that post
+async function openLinkedPost() {
+  const m = /^#post-([\w-]+)$/.exec(window.location.hash);
+  if (!m) return;
+  selectTab('Posts');
+  await loadVenuePosts();
+  const post = venuePosts.find(p => p.id === m[1]);
+  if (post) openPost(post);
 }
 
-async function loadVenueBoard() {
-  const grid = document.getElementById('venueBoardGrid');
-  const msg = document.getElementById('venueBoardMsg');
-  const more = document.getElementById('venueBoardMore');
-  if (!grid || !msg || !more) return;
+// The browser may restore an earlier sort choice on refresh; start from Most Recent every time
+document.getElementById('venuePostsSort').value = postsSort;
 
-  let shots;
-  try {
-    const posts = await BoardMedia.fetchBoardMedia(venueId);
-    shots = posts.map(post => ({ post, thumb: boardThumbFor(post) })).filter(shot => shot.thumb);
-  } catch (e) {
-    console.warn('venue-page.js: could not load Board posts', e);
-    msg.textContent = "Couldn't load shots right now.";
-    return;
-  }
-
-  if (shots.length === 0) {
-    msg.textContent = 'Nothing tagged yet';
-    return;
-  }
-
-  function render() {
-    const perRow = boardRowNarrow.matches ? 4 : 6;
-    const left = shots.length - perRow;
-    grid.replaceChildren(...shots.slice(0, perRow).map(boardThumbLink));
-    more.hidden = left <= 0;
-    more.textContent = `${left} more on the Board`;
-  }
-
-  more.href = `/board/?venue=${encodeURIComponent(venueId)}`;
-  msg.hidden = true;
-  grid.hidden = false;
-  render();
-  boardRowNarrow.addEventListener('change', render); // the row holds fewer on small screens
+// ---------- Accounts: last, because it uses everything above ----------
+if (window.CrwdSocial && window.CrwdCore && CrwdCore.enabled) {
+  document.body.classList.add('socialOn'); // holds the buttons' space while counts load
+  venueHype.button.hidden = false;
+  document.getElementById('venueNewPost').hidden = !window.CrwdComposer;
+  // Signing in or out changes what you've hyped: refresh both the venue's button and the shows'
+  CrwdCore.onChange(() => {
+    loadVenueHype();
+    showStats.clear(); // its "already hyped" flags belong to the previous user
+    attachEventSocial();
+    if (window.CrwdEvent) CrwdEvent.refresh();
+    refreshPostStats();
+  });
+} else {
+  document.getElementById('venueHypesStat').hidden = true; // accounts are off: no hypes to show
 }
-
-// Google's loader calls this by name once the API script finishes loading —
-// same convention venue-map.js already uses.
-window.initMap = initMap;
 
 loadVenueEvents();
-loadVenueBoard();
+openLinkedPost();

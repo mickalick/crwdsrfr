@@ -8,7 +8,12 @@
     "address": "2785 Euclid Heights Blvd, Cleveland Heights, OH 44106",
     "area": "Cleveland Heights",
     "lat": 41.508361,
-    "lng": -81.5804398
+    "lng": -81.5804398,
+    "coverImage": null,
+    "phone": "216-321-5588",
+    "links": [{ "label": "Instagram", "url": "https://www.instagram.com/thegrogshop/" }, { "label": "Facebook", "url": "https://www.facebook.com/grogshop" }],
+    "about": ["The Grog Shop opened in September of 1992 in the Coventry Rd. neighborhood of Cleveland Heights. Though expanded in size when moved to it’s current location in 2003, the club maintains the intimacy and raw character it has always been known for. We have a full bar with an extensive list of micro-brews, imports, and domestic beer, and of course plenty of liquor.", "", "We strive to showcase live music 7 days a week, 365 days a year. The Grog Shop has played host to countless local, national, and international touring acts for over twenty years, booking all ranges of indie rock, hip-hop, hardcore, jam, reggae, metal, electronic, comedy… You get the idea."],
+    "aboutSource": "https://grogshop.gs/about"
   },
   {
     "id": "the-agora",
@@ -19,7 +24,11 @@
     "address": "5000 Euclid Ave, Cleveland, OH 44103",
     "area": "MidTown",
     "lat": 41.50338199999999,
-    "lng": -81.6541697
+    "lng": -81.6541697,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "rocket-arena",
@@ -30,7 +39,11 @@
     "address": "400 Huron Rd E, Cleveland, OH 44115",
     "area": "Downtown",
     "lat": 41.497129,
-    "lng": -81.688645
+    "lng": -81.688645,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "beachland-ballroom",
@@ -41,7 +54,11 @@
     "address": "15711 Waterloo Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5714165,
-    "lng": -81.5704374
+    "lng": -81.5704374,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-huntington",
@@ -52,7 +69,11 @@
     "address": "28001 Lake Rd, Bay Village, OH 44140",
     "area": "Bay Village",
     "lat": 41.4890547,
-    "lng": -81.92963689999999
+    "lng": -81.92963689999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-euclid-beach",
@@ -63,7 +84,11 @@
     "address": "16301 Lakeshore Blvd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5828974,
-    "lng": -81.56935349999999
+    "lng": -81.56935349999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-edgewater",
@@ -74,7 +99,11 @@
     "address": "Edgewater Pk Lower Lot Dr, Cleveland, OH 44102",
     "area": "Edgewater",
     "lat": 41.4910869,
-    "lng": -81.7342072
+    "lng": -81.7342072,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-emerald-necklace",
@@ -85,7 +114,11 @@
     "address": "1500 Scenic Park Dr, Lakewood, OH 44107",
     "area": "Lakewood",
     "lat": 41.481098,
-    "lng": -81.8313972
+    "lng": -81.8313972,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-galley",
@@ -96,7 +129,11 @@
     "address": "5601 N Marginal Rd, Cleveland, OH 44114",
     "area": "Glenville",
     "lat": 41.5305037,
-    "lng": -81.652422
+    "lng": -81.652422,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "metroparks-merwins-wharf",
@@ -107,7 +144,11 @@
     "address": "1785 Merwin Ave, Cleveland, OH 44113",
     "area": "Irishtown Bend",
     "lat": 41.4893085,
-    "lng": -81.7026339
+    "lng": -81.7026339,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "rockin-on-the-river",
@@ -118,7 +159,11 @@
     "address": "421 Black River Ln, Lorain, OH 44052",
     "area": "Lorain",
     "lat": 41.4677599,
-    "lng": -82.17476239999999
+    "lng": -82.17476239999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cain-park",
@@ -129,7 +174,11 @@
     "address": "14591 Superior Rd, Cleveland Heights, OH 44118",
     "area": "Cleveland Heights",
     "lat": 41.5071297,
-    "lng": -81.560671
+    "lng": -81.560671,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "happy-dog",
@@ -140,7 +189,11 @@
     "address": "5801 Detroit Ave, Cleveland, OH 44102",
     "area": "Detroit Shoreway",
     "lat": 41.4848048,
-    "lng": -81.72652029999999
+    "lng": -81.72652029999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "mahalls",
@@ -151,7 +204,11 @@
     "address": "13200 Madison Ave, Lakewood, OH 44107",
     "area": "Lakewood",
     "lat": 41.4772835,
-    "lng": -81.7811796
+    "lng": -81.7811796,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "bop-stop",
@@ -163,6 +220,10 @@
     "area": "Ohio City",
     "lat": 41.489898,
     "lng": -81.71178119999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "jazz"
     ]
@@ -176,7 +237,11 @@
     "address": "2325 Elm St, Cleveland, OH 44113",
     "area": "Flats West Bank",
     "lat": 41.496102,
-    "lng": -81.7078354
+    "lng": -81.7078354,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "jacobs-pavilion",
@@ -187,7 +252,11 @@
     "address": "2014 Sycamore St, Cleveland, OH 44113",
     "area": "Flats West Bank",
     "lat": 41.4962961,
-    "lng": -81.7030652
+    "lng": -81.7030652,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "music-box",
@@ -198,7 +267,11 @@
     "address": "1148 Main Ave, Cleveland, OH 44113",
     "area": "Flats West Bank",
     "lat": 41.4982204,
-    "lng": -81.70702279999999
+    "lng": -81.70702279999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "winchester-music-tavern",
@@ -209,7 +282,11 @@
     "address": "12112 Madison Ave, Lakewood, OH 44107",
     "area": "Lakewood",
     "lat": 41.4772112,
-    "lng": -81.7736499
+    "lng": -81.7736499,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "fwd-nightclub",
@@ -220,7 +297,11 @@
     "address": "1176 Front Ave, Cleveland, OH 44113",
     "area": "Flats East Bank",
     "lat": 41.4999356,
-    "lng": -81.7080354
+    "lng": -81.7080354,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "collision-bend-cleveland",
@@ -231,7 +312,11 @@
     "address": "1250 Old River Rd, Cleveland, OH 44113",
     "area": "Flats East Bank",
     "lat": 41.4987861,
-    "lng": -81.7040533
+    "lng": -81.7040533,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "collision-bend-euclid",
@@ -242,7 +327,11 @@
     "address": "1261 Babbitt Rd, Euclid, OH 44132",
     "area": "Euclid",
     "lat": 41.5909546,
-    "lng": -81.5086279
+    "lng": -81.5086279,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "mercury-music-lounge",
@@ -253,7 +342,11 @@
     "address": "18206 Detroit Ave, Lakewood, OH 44107",
     "area": "Lakewood",
     "lat": 41.483978,
-    "lng": -81.8242667
+    "lng": -81.8242667,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "rock-hall",
@@ -264,7 +357,11 @@
     "address": "1100 Rock and Roll Blvd, Cleveland, OH 44114",
     "area": "North Coast Harbor",
     "lat": 41.5085418,
-    "lng": -81.6953688
+    "lng": -81.6953688,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "playhouse-square",
@@ -275,7 +372,11 @@
     "address": "1501 Euclid Ave, Cleveland, OH 44115",
     "area": "Downtown",
     "lat": 41.501152,
-    "lng": -81.681128
+    "lng": -81.681128,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "foundry-concert-club",
@@ -286,7 +387,11 @@
     "address": "4256 Pearl Rd, Cleveland, OH 44109",
     "area": "Old Brooklyn",
     "lat": 41.4397738,
-    "lng": -81.7066973
+    "lng": -81.7066973,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "dunlaps-corner-bar",
@@ -297,7 +402,11 @@
     "address": "3258 W 32nd St, Cleveland, OH 44109",
     "area": "Clark Fulton",
     "lat": 41.4653622,
-    "lng": -81.7044098
+    "lng": -81.7044098,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "welcome-to-the-farm",
@@ -309,6 +418,10 @@
     "area": "Flats East Bank",
     "lat": 41.4996444,
     "lng": -81.70729879999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "country"
     ]
@@ -323,6 +436,10 @@
     "area": "Downtown",
     "lat": 41.4992947,
     "lng": -81.6900662,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "comedy"
     ]
@@ -336,7 +453,11 @@
     "address": "3401 Tuttle Rd, Shaker Heights, OH 44122",
     "area": "Shaker Heights",
     "lat": 41.4673159,
-    "lng": -81.5368047
+    "lng": -81.5368047,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "treelawn",
@@ -347,7 +468,11 @@
     "address": "15335 Waterloo Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5706596,
-    "lng": -81.5733357
+    "lng": -81.5733357,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "hofbrauhaus-cleveland",
@@ -358,7 +483,11 @@
     "address": "1550 Chester Ave, Cleveland, OH 44114",
     "area": "Downtown",
     "lat": 41.5028927,
-    "lng": -81.68110709999999
+    "lng": -81.68110709999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "coda",
@@ -369,7 +498,11 @@
     "address": "2247 Professor Ave, Cleveland, OH 44113",
     "area": "Tremont",
     "lat": 41.4816052,
-    "lng": -81.6863691
+    "lng": -81.6863691,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "prosperity-social-club",
@@ -380,7 +513,11 @@
     "address": "1109 Starkweather Ave, Cleveland, OH 44113",
     "area": "Tremont",
     "lat": 41.4771892,
-    "lng": -81.6898741
+    "lng": -81.6898741,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "the-sixty6",
@@ -391,7 +528,11 @@
     "address": "1966 E 66th St, Cleveland, OH 44103",
     "area": "MidTown",
     "lat": 41.5056042,
-    "lng": -81.6448116
+    "lng": -81.6448116,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "jolly-scholar",
@@ -402,7 +543,11 @@
     "address": "11111 Euclid Ave, Cleveland, OH 44106",
     "area": "University Circle",
     "lat": 41.5074066,
-    "lng": -81.60832649999999
+    "lng": -81.60832649999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "the-ivy",
@@ -413,7 +558,11 @@
     "address": "1212 W 6th St, Cleveland, OH 44113",
     "area": "Downtown",
     "lat": 41.5009647,
-    "lng": -81.700116
+    "lng": -81.700116,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "bent-mace",
@@ -424,7 +573,11 @@
     "address": "1709 Alvin Ave, Cleveland, OH 44109",
     "area": "Old Brooklyn",
     "lat": 41.4267869,
-    "lng": -81.6931464
+    "lng": -81.6931464,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "bside-liquor-lounge",
@@ -435,7 +588,11 @@
     "address": "2785 Euclid Heights Blvd, Cleveland Heights, OH 44106",
     "area": "Cleveland Heights",
     "lat": 41.508361,
-    "lng": -81.5804398
+    "lng": -81.5804398,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "no-class",
@@ -446,7 +603,11 @@
     "address": "11213 Detroit Ave, Cleveland, OH, 44102",
     "area": "Edgewater",
     "lat": 41.4825948,
-    "lng": -81.7655317
+    "lng": -81.7655317,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cleveland-orchestra",
@@ -458,6 +619,10 @@
     "area": "University Circle",
     "lat": 41.5062527,
     "lng": -81.6094664,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "classical"
     ]
@@ -471,7 +636,11 @@
     "address": "2135 Columbus Rd, Cleveland, OH 44113",
     "area": "Ohio City",
     "lat": 41.4832518,
-    "lng": -81.70015769999999
+    "lng": -81.70015769999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "the-grove",
@@ -482,7 +651,11 @@
     "address": "425 North Commons Blvd, Mayfield Village, OH 44143",
     "area": "Mayfield Village",
     "lat": 41.5615684,
-    "lng": -81.4408481
+    "lng": -81.4408481,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "nelson-ledges",
@@ -493,7 +666,11 @@
     "address": "12001 State Route 282, Garrettsville, OH, 44231",
     "area": "Garrettsville",
     "lat": 41.3205873,
-    "lng": -81.0364809
+    "lng": -81.0364809,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "imposters-theater",
@@ -505,6 +682,10 @@
     "area": "Ohio City",
     "lat": 41.4779872,
     "lng": -81.7206772,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "comedy"
     ]
@@ -518,7 +699,11 @@
     "address": "826 Front St, Berea, OH 44017",
     "area": "Berea",
     "lat": 41.3880486,
-    "lng": -81.8522869
+    "lng": -81.8522869,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "reithoffers",
@@ -529,7 +714,11 @@
     "address": "17711 Ravenna Rd, Chagrin Falls, OH 44023",
     "area": "Chagrin Falls",
     "lat": 41.3886252,
-    "lng": -81.2156801
+    "lng": -81.2156801,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "flat-iron-cafe",
@@ -540,7 +729,11 @@
     "address": "1114 Center Street, Cleveland, OH, 44113",
     "area": "Flats East Bank",
     "lat": 41.494302,
-    "lng": -81.70186269999999
+    "lng": -81.70186269999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cleveland-museum-of-art",
@@ -551,7 +744,11 @@
     "address": "11150 East Boulevard, Cleveland, OH, 44106",
     "area": "University Circle",
     "lat": 41.5079123,
-    "lng": -81.6119848
+    "lng": -81.6119848,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "visible-voice-books",
@@ -562,7 +759,11 @@
     "address": "4601 Lorain Ave, Cleveland, OH, 44102",
     "area": "Ohio City",
     "lat": 41.47830130000001,
-    "lng": -81.7182938
+    "lng": -81.7182938,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "near-west-theatre",
@@ -574,6 +775,10 @@
     "area": "Detroit Shoreway",
     "lat": 41.4842311,
     "lng": -81.7316618,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "theater"
     ]
@@ -587,7 +792,11 @@
     "address": "1884 Front Street, Cuyahoga Falls, Ohio, 44221",
     "area": "Cuyahoga Falls",
     "lat": 41.1320363,
-    "lng": -81.4838063
+    "lng": -81.4838063,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "fairview-tavern",
@@ -598,7 +807,11 @@
     "address": "21867 Lorain Rd, Fairview Park, OH 44126",
     "area": "Fairview Park",
     "lat": 41.4418622,
-    "lng": -81.86226099999999
+    "lng": -81.86226099999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "odeon",
@@ -609,7 +822,11 @@
     "address": "1295 Old River Rd. Cleveland, OH 44113",
     "area": "Flats East Bank",
     "lat": 41.4984968,
-    "lng": -81.7028723
+    "lng": -81.7028723,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cebars",
@@ -620,7 +837,11 @@
     "address": "595 E 185th St, Cleveland, OH 44119",
     "area": "Collinwood",
     "lat": 41.5913921,
-    "lng": -81.5496103
+    "lng": -81.5496103,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "paninis-westlake",
@@ -631,7 +852,11 @@
     "address": "23800 Detroit Rd, Westlake, OH 44145",
     "area": "Westlake",
     "lat": 41.47187599999999,
-    "lng": -81.8834825
+    "lng": -81.8834825,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "whiskey-island",
@@ -642,7 +867,11 @@
     "address": "2800 Whiskey Island Dr, Cleveland, OH 44102",
     "area": "Edgewater",
     "lat": 41.4988435,
-    "lng": -81.71510459999999
+    "lng": -81.71510459999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cavottas-garden-bar",
@@ -653,7 +882,11 @@
     "address": "19603 Nottingham Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.570671,
-    "lng": -81.54166579999999
+    "lng": -81.54166579999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "sound-stage-tavern",
@@ -664,7 +897,11 @@
     "address": "30525 Euclid Ave, Wickliffe, OH 44092",
     "area": "Wickliffe",
     "lat": 41.6199269,
-    "lng": -81.4549414
+    "lng": -81.4549414,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "smedleys",
@@ -675,7 +912,11 @@
     "address": "17004 Lorain Ave, Cleveland, OH 44111",
     "area": "Kamms Corners",
     "lat": 41.4505778,
-    "lng": -81.81571559999999
+    "lng": -81.81571559999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "seeing-double",
@@ -686,7 +927,11 @@
     "address": "26880 Brookpark Ext, North Olmsted, OH 44070",
     "area": "North Olmsted",
     "lat": 41.419936,
-    "lng": -81.921787
+    "lng": -81.921787,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "huntington-bank-field",
@@ -697,7 +942,11 @@
     "address": "100 Alfred Lerner Way, Cleveland, OH 44114",
     "area": "North Coast Harbor",
     "lat": 41.50671,
-    "lng": -81.7011023
+    "lng": -81.7011023,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "chagrin-tavern",
@@ -708,7 +957,11 @@
     "address": "196 E Island Dr, Eastlake, OH 44095",
     "area": "Eastlake",
     "lat": 41.67345220000001,
-    "lng": -81.4293148
+    "lng": -81.4293148,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "shooters",
@@ -719,7 +972,11 @@
     "address": "1148 Main Ave, Cleveland, OH 44113",
     "area": "Flats West Bank",
     "lat": 41.4982204,
-    "lng": -81.70702279999999
+    "lng": -81.70702279999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "crobar",
@@ -731,6 +988,10 @@
     "area": "AsiaTown",
     "lat": 41.5135601,
     "lng": -81.66972849999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "dj"
     ]
@@ -745,6 +1006,10 @@
     "area": "Woodmere",
     "lat": 41.4631684,
     "lng": -81.4738763,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "jazz"
     ]
@@ -758,7 +1023,11 @@
     "address": "308 Euclid Ave, Cleveland, OH 44114",
     "area": "Downtown",
     "lat": 41.4990907,
-    "lng": -81.69064259999999
+    "lng": -81.69064259999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "blossom-music-center",
@@ -769,7 +1038,11 @@
     "address": "1145 W Steels Corners Rd, Cuyahoga Falls, OH 44223",
     "area": "Cuyahoga Falls",
     "lat": 41.1860594,
-    "lng": -81.5520051
+    "lng": -81.5520051,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "bar-32",
@@ -780,7 +1053,11 @@
     "address": "100 LakeSide Ave East, Floor 32, Cleveland, OH 44114",
     "area": "Downtown",
     "lat": 41.5029144,
-    "lng": -81.6955564
+    "lng": -81.6955564,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "local-bar-strongsville",
@@ -791,7 +1068,11 @@
     "address": "14751 Pearl Rd, Strongsville, OH 44136",
     "area": "Strongsville",
     "lat": 41.3076835,
-    "lng": -81.8333123
+    "lng": -81.8333123,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "quintanas-speakeasy",
@@ -802,7 +1083,11 @@
     "address": "2200 S Taylor Rd, Cleveland Heights, OH 44118",
     "area": "Cleveland Heights",
     "lat": 41.4997934,
-    "lng": -81.5563557
+    "lng": -81.5563557,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "spirits-willoughby",
@@ -813,7 +1098,11 @@
     "address": "3872 Erie St, Willoughby, OH 44094",
     "area": "Willoughby",
     "lat": 41.6445782,
-    "lng": -81.4067774
+    "lng": -81.4067774,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "treehouse",
@@ -824,7 +1113,11 @@
     "address": "820 College Ave, Cleveland, OH 44113",
     "area": "Tremont",
     "lat": 41.4807336,
-    "lng": -81.6855581
+    "lng": -81.6855581,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "time-warp",
@@ -835,7 +1128,11 @@
     "address": "26261 Center Ridge Rd, Westlake, OH 44145",
     "area": "Westlake",
     "lat": 41.4524085,
-    "lng": -81.9114038
+    "lng": -81.9114038,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "no-surf-fest",
@@ -846,7 +1143,11 @@
     "address": "3550 W 117th St, Cleveland, OH 44111",
     "area": "West Park",
     "lat": 41.4558241,
-    "lng": -81.7710898
+    "lng": -81.7710898,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "public-square",
@@ -857,7 +1158,11 @@
     "address": "50 Public Square, Cleveland, OH 44113",
     "area": "Downtown",
     "lat": 41.4985131,
-    "lng": -81.69386999999999
+    "lng": -81.69386999999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "1928-public-house",
@@ -868,7 +1173,11 @@
     "address": "18590 Bagley Rd, Middleburg Heights, OH 44130",
     "area": "Middleburg Heights",
     "lat": 41.3725768,
-    "lng": -81.8311822
+    "lng": -81.8311822,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "little-rose",
@@ -879,7 +1188,11 @@
     "address": "14206 Lorain Ave. Cleveland, Ohio 44111",
     "area": "West Park",
     "lat": 41.4548534,
-    "lng": -81.7927247
+    "lng": -81.7927247,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "spotlight-cle",
@@ -890,7 +1203,11 @@
     "address": "8701 Madison Ave, Cleveland, OH 44102",
     "area": "Detroit Shoreway",
     "lat": 41.4769988,
-    "lng": -81.744315
+    "lng": -81.744315,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "sticks-pub",
@@ -901,7 +1218,11 @@
     "address": "24131 Briardale Ave, Euclid, OH 44123",
     "area": "Euclid",
     "lat": 41.6085603,
-    "lng": -81.5158821
+    "lng": -81.5158821,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "mgk-day",
@@ -912,7 +1233,11 @@
     "address": "515 Erieside Ave, Cleveland, OH 44114",
     "area": "North Coast Harbor",
     "lat": 41.5079838,
-    "lng": -81.700138
+    "lng": -81.700138,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "crocker-park",
@@ -923,7 +1248,11 @@
     "address": "177 Market St, Westlake, OH 44145",
     "area": "Westlake",
     "lat": 41.4604385,
-    "lng": -81.9521177
+    "lng": -81.9521177,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "little-italy-feast",
@@ -934,7 +1263,11 @@
     "address": "12021 Mayfield Rd, Cleveland, OH 44106",
     "area": "University Circle",
     "lat": 41.5089282,
-    "lng": -81.59877259999999
+    "lng": -81.59877259999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "heights-music-hop",
@@ -945,7 +1278,11 @@
     "address": "497 Cedar Rd, Cleveland Heights, OH 44118",
     "area": "Cleveland Heights",
     "lat": 41.50134630000001,
-    "lng": -81.5652578
+    "lng": -81.5652578,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "progressive-field",
@@ -956,7 +1293,11 @@
     "address": "2401 Ontario St, Cleveland, Ohio 44115",
     "area": "Downtown",
     "lat": 41.4970287,
-    "lng": -81.68423419999999
+    "lng": -81.68423419999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "velvet-tango-room",
@@ -968,6 +1309,10 @@
     "area": "Ohio City",
     "lat": 41.4839022,
     "lng": -81.7001318,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "jazz"
     ]
@@ -981,7 +1326,11 @@
     "address": "11633 Clifton Blvd, Cleveland, OH, 44102",
     "area": "Edgewater",
     "lat": 41.4871985,
-    "lng": -81.76840539999999
+    "lng": -81.76840539999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "wild-eagle-downtown",
@@ -992,7 +1341,11 @@
     "address": "921 Huron Road East, Cleveland, OH, 44115",
     "area": "Downtown",
     "lat": 41.4996786,
-    "lng": -81.68506769999999
+    "lng": -81.68506769999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "wild-eagle-broadview-heights",
@@ -1003,7 +1356,11 @@
     "address": "5001 East Royalton Road, Broadview Heights, OH, 44147",
     "area": "Broadview Heights",
     "lat": 41.3165189,
-    "lng": -81.651464
+    "lng": -81.651464,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "wild-eagle-streetsboro",
@@ -1014,7 +1371,11 @@
     "address": "9470 OH-14, Streetsboro, OH, 44241",
     "area": "Streetsboro",
     "lat": 41.2441288,
-    "lng": -81.3545936
+    "lng": -81.3545936,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "smoke-and-mirrors",
@@ -1025,7 +1386,11 @@
     "address": "1865 W 25th St, Cleveland, OH 44113",
     "area": "Ohio City",
     "lat": 41.4859353,
-    "lng": -81.7045912
+    "lng": -81.7045912,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "mg-brewpub",
@@ -1036,7 +1401,11 @@
     "address": "1947 West 25th St, Cleveland, OH, 44113",
     "area": "Ohio City",
     "lat": 41.4850769,
-    "lng": -81.70343059999999
+    "lng": -81.70343059999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "nano-brew",
@@ -1047,7 +1416,11 @@
     "address": "1859 West 25th St, Cleveland, OH, 44113",
     "area": "Ohio City",
     "lat": 41.4860542,
-    "lng": -81.7045576
+    "lng": -81.7045576,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "bird-of-paradise",
@@ -1059,6 +1432,10 @@
     "area": "Ohio City",
     "lat": 41.484737,
     "lng": -81.7041828,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "dj"
     ]
@@ -1072,7 +1449,11 @@
     "address": "1948 West 25th St, Cleveland, OH, 44113",
     "area": "Ohio City",
     "lat": 41.484737,
-    "lng": -81.7041828
+    "lng": -81.7041828,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "irishtown-bend-taproom",
@@ -1083,7 +1464,11 @@
     "address": "1849 West 24th St, Cleveland, OH, 44113",
     "area": "Ohio City",
     "lat": 41.4861933,
-    "lng": -81.70286899999999
+    "lng": -81.70286899999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "hingetown-jazz-festival",
@@ -1095,6 +1480,10 @@
     "area": "Ohio City",
     "lat": 41.4895582,
     "lng": -81.71104799999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "jazz"
     ]
@@ -1108,7 +1497,11 @@
     "address": "26300 Chargin Boulevard, Beachwood, OH, 44122",
     "area": "Beachwood",
     "lat": 41.4644979,
-    "lng": -81.5087322
+    "lng": -81.5087322,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cleveland-national-air-show",
@@ -1120,6 +1513,10 @@
     "area": "Downtown",
     "lat": 41.5115689,
     "lng": -81.6899155,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": [],
     "defaultGenres": [
       "event"
     ]
@@ -1133,7 +1530,11 @@
     "address": "19201 E Bagley Rd, Middleburg Heights, OH, 44130",
     "area": "Middleburg Heights",
     "lat": 41.3675573,
-    "lng": -81.83824659999999
+    "lng": -81.83824659999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "cleveland-pickle-fest",
@@ -1144,7 +1545,11 @@
     "address": "301 Lakeside Ave E, Cleveland, OH 44114",
     "area": "Downtown",
     "lat": 41.50407939999999,
-    "lng": -81.6946744
+    "lng": -81.6946744,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "waterloo-arts-fest",
@@ -1155,7 +1560,11 @@
     "address": "15605 Waterloo Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5710665,
-    "lng": -81.57166649999999
+    "lng": -81.57166649999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "doinks",
@@ -1166,7 +1575,11 @@
     "address": "15519 Waterloo Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5709564,
-    "lng": -81.5721058
+    "lng": -81.5721058,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "riffs",
@@ -1177,7 +1590,11 @@
     "address": "2418 Professor Ave, Cleveland, OH",
     "area": "Tremont",
     "lat": 41.4794707,
-    "lng": -81.68488719999999
+    "lng": -81.68488719999999,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "ingenuity-fest",
@@ -1188,7 +1605,11 @@
     "address": "5401 Hamilton Avenue, Cleveland, OH 44114",
     "area": "AsiaTown",
     "lat": 41.52225240000001,
-    "lng": -81.6570254
+    "lng": -81.6570254,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "hessler-street-fair",
@@ -1199,7 +1620,11 @@
     "address": "Hessler Rd, Cleveland, OH 44106",
     "area": "University Circle",
     "lat": 41.5100346,
-    "lng": -81.6056973
+    "lng": -81.6056973,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "ob-street-fest",
@@ -1210,7 +1635,11 @@
     "address": "4450 Broadview Rd, Cleveland, OH 44109",
     "area": "Old Brooklyn",
     "lat": 41.4347213,
-    "lng": -81.6974139
+    "lng": -81.6974139,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "glamper",
@@ -1221,7 +1650,11 @@
     "address": "1052 Old River Rd, Cleveland, OH 44113",
     "area": "Flats East Bank",
     "lat": 41.4993668,
-    "lng": -81.7066493
+    "lng": -81.7066493,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "backstage-bar",
@@ -1232,7 +1665,11 @@
     "address": "17007 Lorain Ave, Cleveland, OH 44111",
     "area": "Kamms Corners",
     "lat": 41.4500439,
-    "lng": -81.8156472
+    "lng": -81.8156472,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "brite-winter",
@@ -1243,7 +1680,11 @@
     "address": "Waterloo Rd, Cleveland, OH 44110",
     "area": "Collinwood",
     "lat": 41.5682671,
-    "lng": -81.5756431
+    "lng": -81.5756431,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   },
   {
     "id": "brothers-lounge",
@@ -1254,6 +1695,10 @@
     "address": "11609 Detroit Ave, Cleveland, OH 44102",
     "area": "Edgewater",
     "lat": 41.4831132,
-    "lng": -81.7678518
+    "lng": -81.7678518,
+    "coverImage": null,
+    "phone": null,
+    "links": [],
+    "about": []
   }
 ]

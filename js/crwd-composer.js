@@ -1052,6 +1052,9 @@
 			const actsField = actPicker({ actsList: actsList });
 			const actTags = actsField.tags; // live list: { id, name }, id is null for acts not on the Acts page
 			const venueField = venuePicker({ venueLookup: venueLookup });
+			// opts.venueId: start with this venue tagged (venue pages)
+			const startVenue = (opts.venueId && venueLookup[opts.venueId] && venueLookup[opts.venueId].name) || '';
+			venueField.input.value = startVenue;
 			const date = kit.field({ label: 'Show date', name: 'show_date', type: 'date' });
 			date.input.classList.add('composerDate');
 			const tagRow = el('div', 'crwdFieldRow composerTagRow');
@@ -1642,7 +1645,7 @@
 
 			function hasWork() {
 				return !!(title.input.value.trim() || opener.input.value.trim() || closer.input.value.trim()
-					|| media.length || actTags.length || venueField.value() || date.input.value);
+					|| media.length || actTags.length || venueField.input.value.trim() !== startVenue || date.input.value);
 			}
 
 			// "Discard post?" sits on its own overlay above the whole post form, centered on

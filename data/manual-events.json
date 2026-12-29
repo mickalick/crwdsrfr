@@ -3940,41 +3940,22 @@
 
   
   {
-    "title": "The Band With No Name",
+    "title": "Tony K, Darren Frate & Steve Kortyka",
     "performers": [
       {
-        "name": "The Band With No Name",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-04",
-    "time": "20:00",
-    "doors": null,
-    "price": "$10",
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "nightjar",
-    "source": "manual",
-    "manual": true,
-    "id": "nightjar-2026-12-04-the-band-with-no-name"
-  },
-  {
-    "title": "Chris Hovan",
-    "performers": [
-      {
-        "name": "Chris Hovan",
+        "name": "Tony K",
         "headliner": true
       },
       {
-        "name": "Tim Mirth",
+        "name": "Darren Frate",
         "headliner": false
       },
       {
-        "name": "Julia McDonnell",
+        "name": "Steve Kortyka",
         "headliner": false
       }
     ],
-    "date": "2026-12-05",
+    "date": "2027-01-02",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -3983,17 +3964,44 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-05-chris-hovan"
+    "id": "nightjar-2027-01-02-tony-k"
   },
   {
-    "title": "Drew Hoschar Group",
+    "title": "Theron Brown, George Delancy & Joe Tomino",
     "performers": [
       {
-        "name": "Drew Hoschar Group",
+        "name": "Theron Brown",
+        "headliner": true
+      },
+      {
+        "name": "George Delancy",
+        "headliner": false
+      },
+      {
+        "name": "Joe Tomino",
+        "headliner": false
+      }
+    ],
+    "date": "2027-01-08",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-01-08-theron-brown"
+  },
+  {
+    "title": "Quadrumvirate",
+    "performers": [
+      {
+        "name": "Quadrumvirate",
         "headliner": true
       }
     ],
-    "date": "2026-12-11",
+    "date": "2027-01-09",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -4002,26 +4010,7 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-11-drew-hoschar-group"
-  },
-  {
-    "title": "Bobby Selvaggio Hope Quartet",
-    "performers": [
-      {
-        "name": "Bobby Selvaggio Hope Quartet",
-        "headliner": true
-      }
-    ],
-    "date": "2026-12-12",
-    "time": "20:00",
-    "doors": null,
-    "price": "$10",
-    "eventUrl": null,
-    "ticketUrl": null,
-    "venueId": "nightjar",
-    "source": "manual",
-    "manual": true,
-    "id": "nightjar-2026-12-12-bobby-selvaggio-hope-quartet"
+    "id": "nightjar-2027-01-09-quadrumvirate"
   },
   {
     "title": "Tri-C Jazz Showcase",
@@ -4031,7 +4020,7 @@
         "headliner": true
       }
     ],
-    "date": "2026-12-17",
+    "date": "2027-01-14",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -4040,17 +4029,17 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-17-tri-c-jazz-showcase"
+    "id": "nightjar-2027-01-14-tri-c-jazz-showcase"
   },
   {
-    "title": "EMP Group",
+    "title": "Eli Leder Group",
     "performers": [
       {
-        "name": "EMP Group",
+        "name": "Eli Leder Group",
         "headliner": true
       }
     ],
-    "date": "2026-12-18",
+    "date": "2027-01-15",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -4059,29 +4048,21 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-18-emp-group"
+    "id": "nightjar-2027-01-15-eli-leder-group"
   },
   {
-    "title": "John Karkosiak",
+    "title": "Joe Hunter & Tim Matson",
     "performers": [
       {
-        "name": "John Karkosiak",
+        "name": "Joe Hunter",
         "headliner": true
       },
       {
-        "name": "Anthony Taddeo",
-        "headliner": false
-      },
-      {
-        "name": "Ian Kinnaman",
-        "headliner": false
-      },
-      {
-        "name": "Max Schlenk",
+        "name": "Tim Matson",
         "headliner": false
       }
     ],
-    "date": "2026-12-19",
+    "date": "2027-01-16",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -4090,7 +4071,152 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-19-john-karkosiak"
+    "id": "nightjar-2027-01-16-joe-hunter"
+  },
+  {
+    "title": "Northcoast Jazz Collective",
+    "performers": [
+      {
+        "name": "Northcoast Jazz Collective",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-22",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-01-22-northcoast-jazz-collective"
+  },
+  {
+    "title": "Qualified",
+    "performers": [
+      {
+        "name": "Qualified",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-23",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-01-23-qualified"
+  },
+  {
+    "title": "Bill Ransom Trio",
+    "performers": [
+      {
+        "name": "Bill Ransom Trio",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-29",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-01-29-bill-ransom-trio"
+  },
+  {
+    "title": "Joshua Smith Quartet",
+    "performers": [
+      {
+        "name": "Joshua Smith Quartet",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-30",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-01-30-joshua-smith-quartet"
+  },
+  {
+    "title": "Peacox Quartet",
+    "performers": [
+      {
+        "name": "Peacox Quartet",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-05",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-05-peacox-quartet"
+  },
+  {
+    "title": "Brian Axiotis Quartet",
+    "performers": [
+      {
+        "name": "Brian Axiotis Quartet",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-06",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-06-brian-axiotis-quartet"
+  },
+  {
+    "title": "Dan Bruce",
+    "performers": [
+      {
+        "name": "Dan Bruce",
+        "headliner": true
+      },
+      {
+        "name": "Chris Coles",
+        "headliner": false
+      },
+      {
+        "name": "Kevin Martinez",
+        "headliner": false
+      },
+      {
+        "name": "Joe Tomino",
+        "headliner": false
+      }
+    ],
+    "date": "2027-02-12",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-12-dan-bruce"
   },
   {
     "title": "Alvin Frazier Group",
@@ -4100,7 +4226,7 @@
         "headliner": true
       }
     ],
-    "date": "2026-12-26",
+    "date": "2027-02-13",
     "time": "20:00",
     "doors": null,
     "price": "$10",
@@ -4109,7 +4235,102 @@
     "venueId": "nightjar",
     "source": "manual",
     "manual": true,
-    "id": "nightjar-2026-12-26-alvin-frazier-group"
+    "id": "nightjar-2027-02-13-alvin-frazier-group"
+  },
+  {
+    "title": "Tri-C Jazz Showcase",
+    "performers": [
+      {
+        "name": "Tri-C Jazz Showcase",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-18",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-18-tri-c-jazz-showcase"
+  },
+  {
+    "title": "Jennifer James Trio",
+    "performers": [
+      {
+        "name": "Jennifer James Trio",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-19",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-19-jennifer-james-trio"
+  },
+  {
+    "title": "Bobby Selvaggio Hope Quartet",
+    "performers": [
+      {
+        "name": "Bobby Selvaggio Hope Quartet",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-20",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-20-bobby-selvaggio-hope-quartet"
+  },
+  {
+    "title": "Swingbone",
+    "performers": [
+      {
+        "name": "Swingbone",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-26",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-26-swingbone"
+  },
+  {
+    "title": "Tricotism",
+    "performers": [
+      {
+        "name": "Tricotism",
+        "headliner": true
+      }
+    ],
+    "date": "2027-02-27",
+    "time": "20:00",
+    "doors": null,
+    "price": "$10",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "nightjar",
+    "source": "manual",
+    "manual": true,
+    "id": "nightjar-2027-02-27-tricotism"
   },
 
 
@@ -12261,6 +12482,14 @@
       },
       {
         "name": "Ramadan Steve",
+        "headliner": false
+      },
+      {
+        "name": "DJ Hama",
+        "headliner": false
+      },
+      {
+        "name": "Sam Supreme",
         "headliner": false
       }
     ],

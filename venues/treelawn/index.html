@@ -16,16 +16,20 @@
 		<script src="/js/crwd-social.js" defer></script>
 		<script src="/js/crwd-event.js" defer></script>
 		<script src="/js/board.js" defer></script>
+		<script src="/js/crwd-post.js" defer></script>
+		<script src="/js/crwd-composer.js" defer></script>
 		<link rel="shortcut icon" href="/images/favicon.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 		<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 		<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 		<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-		<link rel="stylesheet" href="/css/venue-map.css">
-		<!-- Event modal: keep these two in this order, after venue-map.css (it has its own copy of the modal styles) -->
+		<!-- Venue pages share the profile page's layout: venue-page.css only holds what's different, so keep it last -->
+		<link rel="stylesheet" href="/css/profile.css">
 		<link rel="stylesheet" href="/css/board.css">
 		<link rel="stylesheet" href="/css/crwd-event.css">
+		<link rel="stylesheet" href="/css/crwd-composer.css">
+		<link rel="stylesheet" href="/css/venue-page.css">
 		<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 		<script src="https://code.jquery.com/jquery-1.8.2.min.js" integrity="sha256-9VTS8JJyxvcUR+v+RTLTsd0ZWbzmafmlzMmeZO9RFyk=" crossorigin="anonymous"></script>
 		<script type="text/javascript">
@@ -83,53 +87,93 @@
 			</nav>
 		</header>
 		<div id="wrapper">
-			<section id="venueContent" class="page">
+			<section id="venueHero" class="page profileHero">
 				<div class="main">
 					<div class="breadcrumb">
 						<a href="/venues/">Venues</a>
 					</div>
-					<div id="venueTop" class="flex">
-						<div id="venueInfo" class="columnTwo">
-							<h1>The Treelawn</h1>
-							<div class="venueMetadata">
-								Collinwood | Music Hall
-							</div>
-							<div class="venueInfo">
-								<p>15335 Waterloo Rd, Cleveland, OH 44110</p>
-								<p class="venueURL"><a href="https://thetreelawn.com/" target="_blank">Visit Site <span class="icon" id="ext"></span></a></p>
-								<!-- Hype button, filled in by venue-page.js -->
-								<div id="venueHype" class="venueHype"></div>
-							</div>
+					<div class="profileHeroInner">
+						<div class="profileNames">
+							<h1 class="profileDisplayName">The Treelawn</h1>
+							<p class="profileUsername venueAreaType">Collinwood | Music Hall</p>
 						</div>
-						<div id="venueLocation" class="columnTwo">
-							<div id="venueMap" data-lat="41.5706596" data-lng="-81.5733357" data-name="The Treelawn"></div>
+						<div class="profileActions">
+							<!-- Shown by venue-page.js when accounts are on -->
+							<button type="button" id="venueHype" class="profileButton profileHypeButton" aria-pressed="false" hidden>
+								<span class="icon iconHype" aria-hidden="true"></span>
+								<span id="venueHypeLabel">Hype</span>
+							</button>
+							<!-- Future kebab menu: goes here, with the same .profileMore markup as /u/ (its styles are already loaded) -->
 						</div>
 					</div>
 				</div>
 			</section>
-			<!-- Board posts tagged with this venue, filled in by venue-page.js -->
-			<section id="venueBoard" class="page">
+			<section id="venueDetails" class="page profileContent">
 				<div class="main">
-					<h4 class="subHead"><span>From the Board:</span></h4>
-					<p id="venueBoardMsg" class="venueBoardMsg">Loading shots…</p>
-					<div id="venueBoardGrid" class="venueBoardGrid" hidden></div>
-					<a id="venueBoardMore" class="venueBoardMore" href="/board/" target="_blank" rel="noopener" hidden></a>
-				</div>
-			</section>
-			<section id="venueCalendar" class="page">
-				<div class="main">
-					<div class="venueCalendar">
-						<h4 class="subHead"><span>All upcoming shows:</span></h4>
-						<div class="calendarWrapper">
-							<div class="wave">
-								<div class="wave-top"></div>
-								<div class="wave-bottom"></div>
-							</div>
-							<div id="calendarCards">
-								<div id="calendarEnd">
-									<span id="emptyState" style="display:none;">No shows found :(</span>
-									<span id="withResults">That's all, folks<br/><a aria-label="Back to top of page" href="#top"><small>Back to Top</small></a></span>
+					<!-- Future anthem: load anthem.js, call renderAnthemCard(this, url, title), then add .hasAnthem to #venueHero -->
+					<div id="venueAnthem" class="profileAnthem profile-anthem" hidden></div>
+					<div class="profileLayout venueLayout">
+						<aside class="profileAbout venueAbout" aria-label="Venue details">
+							<dl class="profileStats">
+								<div class="profileStat">
+									<dt>Address</dt>
+									<dd>
+										<span id="venueAddress">15335 Waterloo Rd, Cleveland, OH 44110</span>
+										<button type="button" id="venueMapOpen" class="venueMapOpen" aria-haspopup="dialog"><span class="icon venueIconMap" aria-hidden="true"></span>View on Map</button>
+									</dd>
 								</div>
+								
+								<div id="venueHypesStat" class="profileStat">
+									<dt>Hypes</dt>
+									<dd id="venueHypeCount">&ndash;</dd>
+								</div>
+							</dl>
+							<ul id="venueLinks" class="profileLinks">
+								<li><a class="venueLink" href="https://thetreelawn.com/" target="_blank" rel="noopener">Website<span class="icon venueIconExt" aria-hidden="true"></span></a></li>
+								
+							</ul>
+						</aside>
+						<div class="profileTabsWrap">
+							<div class="profileTabs" role="tablist" aria-label="Venue sections">
+								<button type="button" class="profileTab" role="tab" id="venueTabShows" aria-controls="venuePanelShows" aria-selected="true">Shows</button>
+								<button type="button" class="profileTab" role="tab" id="venueTabPosts" aria-controls="venuePanelPosts" aria-selected="false" tabindex="-1">Posts</button>
+								<!-- Only shown when the venue has "about" text in venues.json -->
+								<button type="button" class="profileTab" role="tab" id="venueTabMore" aria-controls="venuePanelMore" aria-selected="false" tabindex="-1" hidden>More</button>
+							</div>
+							<div id="venuePanelShows" role="tabpanel" aria-labelledby="venueTabShows">
+								<!-- "12 upcoming shows", filled in by venue-page.js -->
+								<div id="venueShowsBar" class="profilePostsBar" hidden>
+									<span id="venueShowsCount" class="profileHistoryCount"></span>
+								</div>
+								<div id="calendarCards">
+									<div id="calendarEnd">
+										<span id="emptyState" style="display:none;">No shows found :(</span>
+										<span id="withResults">That's all, folks<br/><a aria-label="Back to top of page" href="#top"><small>Back to Top</small></a></span>
+									</div>
+								</div>
+							</div>
+							<div id="venuePanelPosts" role="tabpanel" aria-labelledby="venueTabPosts" hidden>
+								<div class="profilePostsBar venuePostsBar">
+									<span id="venuePostsCount" class="profileHistoryCount" role="status"></span>
+									<div id="venuePostsSortWrap" class="venuePostsSort" hidden>
+										<label for="venuePostsSort">Sort by</label>
+										<select id="venuePostsSort">
+											<option value="recent">Most Recent</option>
+											<option value="hyped">Most Hyped</option>
+											<option value="commented">Most Commented</option>
+										</select>
+									</div>
+									<!-- Opens the New Post form with this venue already tagged -->
+									<button type="button" id="venueNewPost" class="profileButton profileNewPost" hidden>
+										<span class="icon iconNewPost" aria-hidden="true"></span>
+										<span>New Post</span>
+									</button>
+								</div>
+								<div id="venuePosts" class="profilePosts"></div>
+								<button type="button" id="venuePostsMore" class="profileButton venuePostsMore" hidden>Load More</button>
+							</div>
+							<div id="venuePanelMore" role="tabpanel" aria-labelledby="venueTabMore" hidden>
+								<div class="profileAboutBlock venueMoreText"></div>
 							</div>
 						</div>
 					</div>
@@ -153,10 +197,22 @@
 			</footer>
 		</div>
 		
+		<!-- "View on Map" (same modal classes as the Board's; styles in board.css) -->
+		<div id="venueMapModal" class="boardModal" role="dialog" aria-modal="true" aria-labelledby="venueMapTitle" hidden>
+			<div class="boardModalBackdrop"></div>
+			<div class="boardModalContent venueMapContent">
+				<button type="button" class="boardModalClose" aria-label="Close"><span class="boardIconClose"></span></button>
+				<div class="boardModalHead">
+					<h2 id="venueMapTitle" tabindex="-1"></h2>
+					<p id="venueMapAddress" class="boardModalBy"></p>
+				</div>
+				<div id="venueMap" data-lat="41.5706596" data-lng="-81.5733357"></div>
+				<a id="venueDirections" class="profileButton venueDirections" target="_blank" rel="noopener">Get Directions<span class="icon venueIconExt" aria-hidden="true"></span></a>
+			</div>
+		</div>
+
+		<!-- Google Maps loads from here too, the first time "View on Map" is opened -->
 		<script src="/js/venue-page.js" defer></script>
-		<script async
-		  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCS8ONBEUoe9Z3U7jjR3RKD_d-gYH4vIIs&callback=initMap&v=weekly&libraries=marker">
-		</script>
 
 		<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "78badd6860d14c8a867c21a14912cdd4"}'></script><!-- End Cloudflare Web Analytics -->
 

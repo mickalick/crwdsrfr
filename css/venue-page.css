@@ -1,0 +1,300 @@
+/* =====================================================================
+   css/venue-page.css — individual venue pages (/venues/<id>/)
+   The layout, hero, tabs and post cards come from profile.css, so a change
+   there shows up here too. Only what's different for venues lives here.
+   ===================================================================== */
+
+/* ---------------- Hero ---------------- */
+
+/* No profile picture to give the hero its height */
+.profileHero#venueHero {
+	padding-bottom: 40px;
+}
+
+.profileHero#venueHero.hasAnthem {
+	padding-bottom: 88px;
+}
+
+/* "coverImage" in venues.json (the generator sets --venueCover). The black fade over it keeps the
+   text readable: lightest at the top, darkest behind the name. */
+#venueHero.hasCover {
+	background:
+		linear-gradient(to bottom, rgba(16, 16, 16, 0.6) 0%, rgba(16, 16, 16, 0.72) 45%, rgba(16, 16, 16, 0.9) 100%),
+		var(--venueCover) center / cover no-repeat,
+		#101010;
+}
+
+/* Same font as a profile's @username, in white */
+.venueAreaType {
+	color: #FFF;
+}
+
+/* ---------------- Details panel ---------------- */
+
+/* Nothing above the facts (a profile has its blurb there), so no divider */
+.venueAbout .profileStats {
+	padding-top: 0;
+	border-top: none;
+}
+
+#venueAddress {
+	display: block;
+	line-height: 1.4;
+}
+
+/* Website, extra links, phone and the More tab's source: white + underlined, teal on hover */
+.main a.venueLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 18px;
+	color: #FFF;
+	text-decoration: underline;
+	overflow-wrap: anywhere;
+}
+
+.icon.venueIconExt,
+.icon.venueIconMap {
+	flex-shrink: 0;
+	-webkit-mask: url('../images/icons/external.svg') center / contain no-repeat;
+	mask: url('../images/icons/external.svg') center / contain no-repeat;
+	background-color: #62CBB8;
+}
+
+.icon.venueIconMap {
+	width: 18px;
+	height: 18px;
+	-webkit-mask-image: url('../images/icons/map.svg');
+	mask-image: url('../images/icons/map.svg');
+	background-color: currentColor;
+}
+
+/* Opens the map modal. Smaller than the links around it */
+.venueMapOpen {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	margin-top: 8px;
+	padding: 0;
+	background: none;
+	border: none;
+	color: #F9F976;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 14px;
+	cursor: pointer;
+}
+
+.venueMapOpen:focus-visible,
+.main a.venueLink:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 3px;
+	border-radius: 4px;
+}
+
+/* ---------------- Shows tab ---------------- */
+
+/* The first show's own padding adds the rest of the space under the count */
+#venueShowsBar {
+	margin-bottom: 8px;
+}
+
+/* ---------------- Posts tab ---------------- */
+
+.venuePostsSort {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+/* Count on the left; Sort by + New Post on the right */
+.venuePostsBar .profileHistoryCount {
+	margin-right: auto;
+}
+
+.venuePostsSort label {
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	color: #ADADAD;
+}
+
+.venuePostsSort select {
+	width: auto;
+	margin: 0;
+	padding: 10px 12px;
+	background: #101010;
+	border: 1px solid rgba(249, 249, 118, 0.25);
+	border-radius: 9px;
+	color: #F9F976;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+	cursor: pointer;
+}
+
+.venuePostsSort select:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+/* On a profile the name is plain text; here it links to whoever posted */
+.main a.profilePostUser {
+	color: #ADADAD;
+}
+
+.venuePostsMore {
+	display: flex;
+	margin: 24px auto 0;
+}
+
+/* ---------------- More tab ---------------- */
+
+.venueMoreText {
+	font-size: 16px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.venueMoreText p,
+.venueMoreText ul {
+	margin: 0 0 16px;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.venueMoreText > :last-child {
+	margin-bottom: 0;
+}
+
+.venueMoreText ul {
+	padding-left: 20px;
+}
+
+.venueMoreText li + li {
+	margin-top: 6px;
+}
+
+/* style.css makes every <em> bold and teal */
+.venueMoreText em {
+	color: inherit;
+	font-weight: inherit;
+	font-style: italic;
+}
+
+/* "Source: grogshop.gs" under the text */
+.venueMoreText .venueAboutSource {
+	margin-top: 20px;
+	padding-top: 16px;
+	border-top: 1px solid #2a2a2a;
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	color: #ADADAD;
+}
+
+.main .venueAboutSource a.venueLink {
+	font-size: inherit;
+	vertical-align: bottom;
+}
+
+.venueAboutSource .icon.venueIconExt {
+	width: 16px;
+	height: 16px;
+}
+
+/* ---------------- Map modal ---------------- */
+
+.venueMapContent {
+	max-width: 720px;
+	margin: 0 20px;
+}
+
+#venueMapTitle:focus {
+	outline: none;
+}
+
+#venueMap {
+	flex-shrink: 0;
+	height: 50vh;
+	min-height: 260px;
+	background: #101010;
+	border-radius: 9px;
+	overflow: hidden;
+}
+
+/* style.css animates everything; that fights Google's own rendering */
+#venueMap,
+#venueMap * {
+	transition: none !important;
+}
+
+.venueMapError {
+	margin: 0;
+	padding: 40px 20px;
+	font-size: 16px;
+	color: #ADADAD;
+	text-align: center;
+}
+
+.venueDirections {
+	flex-shrink: 0;
+	gap: 8px;
+	margin-top: 20px;
+}
+
+/* Follows the button's text, which turns dark on hover */
+.venueDirections .icon.venueIconExt {
+	width: 20px;
+	height: 20px;
+	background-color: currentColor;
+	transition: none;
+}
+
+/* ---------------- Hover (mouse only) ---------------- */
+
+@media (hover: hover) and (pointer: fine) {
+	.venueMapOpen:hover {
+		text-decoration: underline;
+	}
+
+	.main a.venueLink:hover,
+	.main a.profilePostUser:hover {
+		color: #62CBB8;
+	}
+}
+
+/* ---------------- Responsive ---------------- */
+
+/* Show rows need more room than posts do: narrow the panel a little sooner, and stack it sooner */
+@media screen and (max-width: 1108px) {
+	.venueLayout {
+		grid-template-columns: minmax(0, 280px) minmax(0, 1fr);
+		gap: 32px;
+	}
+}
+
+@media screen and (max-width: 1000px) {
+	.venueLayout {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 40px;
+	}
+}
+
+/* Hype button drops below the name here (profile.css): center everything with it */
+@media screen and (max-width: 774px) {
+	#venueHero .breadcrumb,
+	#venueHero .profileNames {
+		text-align: center;
+	}
+}
+
+@media screen and (max-width: 535px) {
+	/* The three tabs sit together rather than spreading like a profile's four */
+	#venueDetails .profileTabs {
+		justify-content: flex-start;
+		gap: 24px;
+	}
+
+	/* Count + New Post on the first line, Sort by under them */
+	.venuePostsBar .venuePostsSort {
+		order: 1;
+		width: 100%;
+	}
+}
