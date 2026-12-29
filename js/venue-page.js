@@ -100,10 +100,10 @@ function renderVenueEvents(events) {
 
       const ticketLink = safeUrl(event.ticketUrl);
 
-      // No ticket URL: an invisible placeholder keeps the columns lined up
-      const linkHtml = ticketLink
-        ? `<div class="ticketLink"><a href="${ticketLink}" target="_blank"><span class="icon" id="opn"></span></a></div>`
-        : '<div class="ticketLink isPlaceholder" aria-hidden="true"></div>';
+      // Ticket icon, right after the price (same as the calendar). Nothing at all when there's no ticket URL.
+      const ticketHtml = ticketLink
+        ? `<a class="eventTicket" href="${ticketLink}" target="_blank" rel="noopener" aria-label="Tickets (opens in a new tab)">Tickets<span class="icon" id="ext" aria-hidden="true"></span></a>`
+        : '';
 
       // Same markup/classes as the main calendar's genre chips, so the
       // existing .eventGenres / .genre-chip CSS in style.css applies here
@@ -123,10 +123,9 @@ function renderVenueEvents(events) {
           <div class="eventInfo">
             <span class="eventName"><button type="button" class="eventNameButton" aria-haspopup="dialog">${esc(event.title)}</button></span>
             <span class="eventTime">${timeDisplay}</span>
-            <span class="eventCost">${esc(event.price ?? 'Check Price')}</span>
+            <span class="eventCost">${esc(event.price ?? 'Check Price')}${ticketHtml}</span>
             ${genresHtml}
           </div>
-          ${linkHtml}
           <div class="eventSocial"></div>
         </div>`;
     }).join('');

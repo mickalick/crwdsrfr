@@ -680,7 +680,8 @@ footer a {
 	color: #F9F976;
 	padding: 8px 0;
 	padding-left: 8px;
-	margin-right: 80px;
+	flex-basis: 100%;
+	text-align: left;
 }
 
 .filter-group {
@@ -1002,6 +1003,11 @@ footer a {
 	font-size: 16px;
 }
 
+/* Venue links on the calendar. Venue pages have a plain date here, which stays bold. */
+.venue h4 a {
+	font-weight: 400;
+}
+
 .venueEvents {
 	width: 75%;
 }
@@ -1011,10 +1017,11 @@ footer a {
 	width: 100%;
 	display: flex;
 	padding: 16px;
+	border-radius: 9px;
 }
 
 .eventInfo {
-	flex: 1; /* takes whatever the ticket link and hype/comment buttons don't */
+	flex: 1; /* takes whatever the hype/comment buttons don't */
 	min-width: 0;
 }
 
@@ -1028,6 +1035,7 @@ footer a {
 	display: flex !important;
   width: 100%;
   margin-bottom: 8px;
+  font-weight: 700;
 }
 
 .eventName a {
@@ -1040,6 +1048,7 @@ footer a {
   font-weight: 400;
   font-style: normal;
   font-size: 14px;
+  line-height: 1.75;
   color: #ADADAD;
 }
 
@@ -1049,6 +1058,31 @@ footer a {
 
 .eventCost {
 	width: 100%;
+	flex-wrap: wrap; /* when the price and Tickets link don't fit on one line, the link goes underneath */
+	align-items: center;
+	column-gap: 16px; /* only between the two, so the link lines up with the price when it's underneath */
+	overflow-wrap: anywhere; /* even a price with no spaces wraps */
+}
+
+/* "Tickets" link beside the price: teal, underlined on hover (both from ".main a").
+   The padding makes the tap target taller than the text; the negative margins cancel it out
+   so the row doesn't get taller. */
+.eventTicket {
+	display: inline-flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 4px;
+	padding: 8px;
+	margin: -8px;
+	white-space: nowrap;
+}
+
+/* Two classes, to beat ".eventInfo span"'s 40px margin */
+.eventTicket .icon {
+	flex-shrink: 0;
+	width: 16px;
+	height: 16px;
+	margin-right: 0;
 }
 
 /* Genre chips render as their own full-width flex row below the name/
@@ -1117,7 +1151,7 @@ body.hide-genres .eventGenres {
 }
 
 /* Hype + comment buttons, stacked, at the far right of each show.
-   A fixed-width column, so a growing count never pushes the ticket link over:
+   A fixed-width column, so a growing count never changes the show info's width:
    84px fits up to "999" / "1.2K", and the chips center inside it. Not scoped
    to .socialOn, so it also holds the space while counts load. */
 .eventSocial {
@@ -1817,19 +1851,10 @@ body:not(.isHistory) #historySortMethod {
 	display: none !important;
 }
 
-/* "Add to my Show History": takes the ticket link's spot. A + that turns into a yellow check. */
-.historyAdd {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	flex-shrink: 0;
-	width: 40px;
-	height: 40px;
-	margin: auto 4px;
-}
-
+/* "Add to my Show History": takes the hype button's spot. A + that turns into a yellow check. */
 .historyAddButton {
 	position: relative;
+	flex-shrink: 0;
 	width: 40px;
 	height: 40px;
 	padding: 0;
@@ -2205,6 +2230,11 @@ body:not(.isHistory) #historySortMethod {
 		font-size: 12px;
 	}
 
+	.eventTicket .icon {
+		width: 14px;
+		height: 14px;
+	}
+
 	.venueEvents {
 		width: 100%;
 	}
@@ -2240,8 +2270,7 @@ body:not(.isHistory) #historySortMethod {
 		padding: 4px 9px;
 	}
 
-	/* Show History's + button: same size as the hype/comment buttons beside it */
-	.historyAdd,
+	/* Show History's + button: same size as the comment button under it */
 	.historyAddButton {
 		width: 32px;
 		height: 32px;

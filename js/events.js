@@ -660,7 +660,8 @@ function venueCardHtml(venueId, venue, eventsHtml) {
 
 // One show's row. Clicking it opens the event modal (the title is a button so that works from
 // the keyboard too); the link to the venue's own page is in the modal.
-// In Show History the ticket link's spot holds the "Add to my Show History" button.
+// The ticket link sits beside the price. In Show History there's no ticket link, and an
+// "Add to my Show History" button takes the hype button's place.
 function eventHtml(event) {
   const showTime = formatTime(event.time);
   const doorsTime = formatTime(event.doors);
@@ -673,12 +674,16 @@ function eventHtml(event) {
 
   const ticketLink = safeUrl(event.ticketUrl);
 
-  // No ticket URL: an invisible placeholder keeps the columns lined up
-  const linkHtml = historyMode
-    ? `<div class="historyAdd"><button type="button" class="historyAddButton" aria-pressed="false" aria-label="Add to my Show History" title="Add to my Show History"></button></div>`
-    : ticketLink
-      ? `<div class="ticketLink"><a href="${ticketLink}" target="_blank"><span class="icon" id="opn"></span></a></div>`
-      : '<div class="ticketLink isPlaceholder" aria-hidden="true"></div>';
+  // Ticket icon, right after the price. Nothing at all when there's no ticket URL.
+  // The second icon (external) stays hidden until hover, then slides out to the right.
+  const ticketHtml = (ticketLink && !historyMode)
+    ? `<a class="eventTicket" href="${ticketLink}" target="_blank" rel="noopener" aria-label="Tickets (opens in a new tab)">Tickets<span class="icon" id="ext" aria-hidden="true"></span></a>`
+    : '';
+
+  // Show History only: the + button takes the hype button's spot, above comments
+  const historyAddHtml = historyMode
+    ? `<div class="crwdReactions"><button type="button" class="historyAddButton" aria-pressed="false" aria-label="Add to my Show History" title="Add to my Show History"></button></div>`
+    : '';
 
   // Rendered as its own full-width row below the name/time/price line
   // (not inline with them) so it only adds height to the event tile —
@@ -695,11 +700,10 @@ function eventHtml(event) {
       <div class="eventInfo">
         <span class="eventName"><button type="button" class="eventNameButton" aria-haspopup="dialog">${esc(event.title)}</button></span>
         <span class="eventTime">${timeDisplay}</span>
-        <span class="eventCost">${esc(event.price ?? 'Check Price')}</span>
+        <span class="eventCost">${esc(event.price ?? 'Check Price')}${ticketHtml}</span>
         ${genresHtml}
       </div>
-      ${linkHtml}
-      <div class="eventSocial"></div>
+      <div class="eventSocial">${historyAddHtml}</div>
     </div>`;
 }
 
@@ -849,7 +853,8 @@ async function attachEventSocial() {
     tileButtons.set(id, { hype, comment });
     const wrap = document.createElement('div');
     wrap.className = 'crwdReactions';
-    wrap.append(hype, comment);
+    // Past shows: the tile's + button stays, in place of hype (the event modal still has hype)
+    wrap.append(slot.querySelector('.historyAddButton') || hype, comment);
     slot.replaceChildren(wrap);
   });
 }
