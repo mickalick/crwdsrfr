@@ -894,9 +894,15 @@ function openEventModal(id, { showComments = false, onClose } = {}) {
   });
 }
 
-// Adds ?show= to the address bar, or takes it off (null). Keeps ?history.
+// Keeps the address bar in step with what's on screen: ?history, ?date= (any day after
+// today) or ?show= (a show's modal is open). Pass null when no show is open.
 function setShowInUrl(id) {
-  const query = [historyMode ? 'history' : '', id ? 'show=' + encodeURIComponent(id) : ''].filter(Boolean).join('&');
+  const query = [
+    historyMode ? 'history' : '',
+    // A show link already knows its own date, so it doesn't need both
+    !historyMode && !id && currentDateStr > todayStr() ? 'date=' + currentDateStr : '',
+    id ? 'show=' + encodeURIComponent(id) : ''
+  ].filter(Boolean).join('&');
   history.replaceState(history.state, '', window.location.pathname + (query ? '?' + query : ''));
 }
 
@@ -1019,6 +1025,7 @@ function setHistoryMode(on, push, render) {
   document.getElementById('calendarSettings').classList.remove('open');
   document.getElementById('calendarSettingsToggle').classList.remove('open');
   if (push) history.pushState({ history: on }, '', on ? '/?history' : '/');
+  if (push) setShowInUrl(null); // back to Upcoming: put the date it's on in the link again
   if (render !== false) applyFilters();
 }
 
@@ -1036,6 +1043,7 @@ window.addEventListener('popstate', function () {
   const on = new URLSearchParams(window.location.search).has('history');
   if (on !== historyMode) setHistoryMode(on, false);
   if (window.CrwdEvent) CrwdEvent.close(); // the show it was open on may not be in this view
+  setShowInUrl(null); // the date may have changed since that link was saved
 });
 
 // "OSEES … · Beachland Ballroom · Sun, Oct 19"
@@ -1063,7 +1071,23 @@ function jumpToLinkedShow() {
   updateNavArrows();
 }
 
-// ...then scroll to the show and open its modal. The yellow highlight waits until the modal
+// /?date=YYYY-MM-DD: open the calendar on that day. Past or invalid dates open today.
+function jumpToLinkedDate() {
+  const linked = new URLSearchParams(window.location.search).get('date');
+  if (linked === null || focusEventId || historyMode) return; // a show link or Past wins
+  const [y, m, d] = linked.split('-').map(Number); // local date, never via UTC
+  const date = new Date(y, m - 1, d);
+  // Comparing it back catches junk and impossible dates like Feb 31
+  if (toLocalDateStr(date) === linked && linked >= todayStr()) {
+    datePickerFp.setDate(date, false);
+    currentDateStr = linked;
+    updateCurrentLabel();
+    updateNavArrows();
+  }
+  setShowInUrl(null); // clears a date that couldn't be used
+}
+
+// (For a show link) scroll to the show and open its modal. The yellow highlight waits until the modal
 // closes, to point out where that show is on the calendar.
 function revealFocusedEvent() {
   if (!focusEventId) return;
@@ -1314,6 +1338,7 @@ async function loadEvents() {
   updateMatchingDates();
   datePickerFp.redraw();
   jumpToLinkedShow();
+  jumpToLinkedDate();
   updateNavArrows();
   applyFilters();
 }
@@ -1338,6 +1363,7 @@ function setDate(date) {
   currentDateStr = toLocalDateStr(date);
   updateCurrentLabel();
   updateNavArrows();
+  setShowInUrl(null);
   applyFilters();
 }
 
@@ -1382,6 +1408,7 @@ const datePickerFp = flatpickr('#datePicker', {
     currentDateStr = toLocalDateStr(selectedDates[0]);
     updateCurrentLabel();
     updateNavArrows();
+    setShowInUrl(null);
     applyFilters();
   }
 });
