@@ -12,9 +12,9 @@
 		<link rel="stylesheet" href="/css/crwd-ui.css">
 		<link rel="stylesheet" href="/css/crwd-composer.css"><!-- the New Post form -->
 		<!-- Accounts: these scripts must stay in this order -->
+		<script src="/js/nav.js" defer></script>
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 		<script src="/js/crwd-core.js" defer></script>
-		<script src="/js/nav.js" defer></script>
 		<script src="/js/crwd-ui.js" defer></script>
 		<script src="/js/crwd-social.js" defer></script>
 		<script src="/js/board.js" defer></script><!-- post data helpers (BoardMedia) -->
@@ -55,21 +55,6 @@
       					});
     				}
   				});
-			});
-			$(function() {
-				var header = $("header");
-				var mnuBtn = $("#menuButton");
-
-				$(window).scroll(function() {
-					var scroll = $(window).scrollTop();
-					if (scroll >= 50) {
-						header.addClass("scrolled");
-						mnuBtn.addClass("scrolled");
-					} else {
-						header.removeClass("scrolled");
-						mnuBtn.removeClass("scrolled");
-					}
-				});
 			});
 		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">

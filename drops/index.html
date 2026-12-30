@@ -10,9 +10,9 @@
 		<link rel="stylesheet" href="../css/nav.css">
 		<link rel="stylesheet" href="/css/crwd-ui.css">
 		<!-- Accounts (for the nav's sign-in menu): these scripts must stay in this order -->
+		<script src="/js/nav.js" defer></script>
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 		<script src="/js/crwd-core.js" defer></script>
-		<script src="/js/nav.js" defer></script>
 		<script src="/js/crwd-ui.js" defer></script>
 		<link rel="shortcut icon" href="../images/favicon.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
@@ -46,21 +46,6 @@
       					});
     				}
   				});
-			});
-			$(function() {
-				var header = $("header");
-				var mnuBtn = $("#menuButton");
-
-				$(window).scroll(function() {
-					var scroll = $(window).scrollTop();
-					if (scroll >= 50) {
-						header.addClass("scrolled");
-						mnuBtn.addClass("scrolled");
-					} else {
-						header.removeClass("scrolled");
-						mnuBtn.removeClass("scrolled");
-					}
-				});
 			});
 		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">

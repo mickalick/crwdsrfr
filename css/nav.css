@@ -36,7 +36,7 @@ header nav #logo {
 	cursor: pointer;
 }
 
-#menuButton.scrolled {
+header.scrolled #menuButton {
 	height: 100%;
 }
 

@@ -15,9 +15,9 @@
 		<link rel="stylesheet" href="/css/anthem.css">
 		<link rel="stylesheet" href="/css/spotlight.css">
 		<!-- Accounts: these scripts must stay in this order, before events.js -->
+		<script src="/js/nav.js" defer></script>
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 		<script src="/js/crwd-core.js" defer></script>
-		<script src="/js/nav.js" defer></script>
 		<script src="/js/crwd-ui.js" defer></script>
 		<link rel="stylesheet" href="/css/treatments.css">
 		<script src="/js/crwd-social.js" defer></script>
@@ -64,21 +64,6 @@
     				}
   				});
 			});
-			$(function() {
-				var header = $("header");
-				var mnuBtn = $("#menuButton");
-
-				$(window).scroll(function() {    
-					var scroll = $(window).scrollTop();
-					if (scroll >= 50) {
-						header.addClass("scrolled");
-						mnuBtn.addClass("scrolled");
-					} else {
-						header.removeClass("scrolled");
-						mnuBtn.removeClass("scrolled");
-					}
-				});	
-			});
 		</script>
 		<script>
 			document.addEventListener('DOMContentLoaded', function() {
@@ -108,24 +93,6 @@
 				<div id="siteNav"></div>
 			</nav>
 		</header>
-		<script>
-		(function () {
-		  const header = document.querySelector('header');
-		  const THRESHOLD = 50; // match the value in your current scroll code
-
-		  function update() {
-		    const on = window.scrollY > THRESHOLD;
-		    header.classList.toggle('scrolled', on);
-		    // nav.js adds this button later, so it may not exist yet
-		    const btn = document.getElementById('menuButton');
-		    if (btn) btn.classList.toggle('scrolled', on);
-		  }
-
-		  window.addEventListener('scroll', update, { passive: true });
-		  document.addEventListener('DOMContentLoaded', update); // catches the menu button
-		  update(); // correct even if the page is already scrolled
-		})();
-		</script>
 		<div id="wrapper">
 			<section id="hero" class="page">
 				<div class="main">

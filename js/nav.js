@@ -95,8 +95,20 @@
 			'<div id="accountNav"></div>';
 	}
 
-	// Mount immediately (not on DOMContentLoaded): deferred scripts run before jQuery's
-	// ready handlers, so the existing header-scroll code can still find #menuButton.
+	// Shrink the header once the page scrolls (.scrolled styles: each page's stylesheet, nav.css, crwd-ui.css)
+	const header = document.querySelector('header');
+	const SCROLL_THRESHOLD = 50;
+
+	function updateHeader() {
+		header.classList.toggle('scrolled', window.scrollY >= SCROLL_THRESHOLD);
+	}
+
+	if (header) {
+		window.addEventListener('scroll', updateHeader, { passive: true });
+		updateHeader(); // the visitor may have scrolled before this file loaded
+	}
+
+	// Mount immediately, so scripts that load after this one can find the menu and #accountNav
 	const mount = document.getElementById('siteNav');
 	if (!mount) return;
 	mount.outerHTML = buildMarkup();
@@ -133,16 +145,6 @@
 		closeMenu();
 		if (window.CrwdAnnouncements) window.CrwdAnnouncements.open();
 	});
-
-	// The accordion / tab / filter panel animation (js/motion.js), used by most pages.
-	// Until it loads (or if it can't), everything still opens and closes, just instantly.
-	window.CrwdMotion = {
-		slide: function (panel, opening, prepare) { panel.hidden = !opening; if (opening && prepare) prepare(); },
-		resize: function (box, change) { change(); }
-	};
-	const motionScript = document.createElement('script');
-	motionScript.src = '/js/motion.js';
-	document.head.appendChild(motionScript);
 
 	// Loaded from here so no page needs its own <script> tag for it
 	const annScript = document.createElement('script');
