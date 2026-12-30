@@ -98,6 +98,11 @@
 	margin-bottom: 8px;
 }
 
+/* No shows (so no count above it): the tabs' own margin is enough space over the message */
+#venueShowsBar[hidden] + #calendarCards > #calendarEnd {
+	margin-top: 0;
+}
+
 /* ---------------- Posts tab ---------------- */
 
 /* Count on the left, New Post on the right */

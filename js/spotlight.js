@@ -109,16 +109,30 @@
 		bar.setAttribute('role', 'tablist');
 		bar.setAttribute('aria-label', 'Spotlight sections');
 		body.appendChild(bar);
+		const panelBox = el('div', 'spotlightPanels'); // around all three, so its height can glide between them
+		body.appendChild(panelBox);
 		const tabs = {}, panels = {};
+		let current = null;
 
-		function selectTab(name, focus) {
+		function showTab(name) {
 			TABS.forEach(([key]) => {
 				const on = key === name;
 				tabs[key].setAttribute('aria-selected', on ? 'true' : 'false');
 				tabs[key].tabIndex = on ? 0 : -1;
 				panels[key].hidden = !on;
 			});
+			current = name;
+		}
+
+		function selectTab(name, focus) {
+			if (name !== current) window.CrwdMotion.resize(panelBox, () => showTab(name));
 			if (focus) tabs[name].focus();
+		}
+
+		// For songs that finish loading: glides if their tab is the one showing
+		function fill(panel, change) {
+			if (panel.hidden) change();
+			else window.CrwdMotion.resize(panelBox, change);
 		}
 
 		TABS.forEach(([key, label], i) => {
@@ -140,13 +154,13 @@
 			panel.id = 'spotlightPanel-' + key;
 			panel.setAttribute('role', 'tabpanel');
 			panel.setAttribute('aria-labelledby', tab.id);
-			body.appendChild(panel);
+			panelBox.appendChild(panel);
 		});
 
-		buildVote(panels.vote, kit, () => selectTab('suggest', true));
+		showTab('vote'); // no animation for the first one
+		buildVote(panels.vote, kit, fill, () => selectTab('suggest', true));
 		buildSuggest(panels.suggest, kit);
-		buildPast(panels.past, kit);
-		selectTab('vote');
+		buildPast(panels.past, kit, fill);
 	}
 
 	// Song title (opens the link in a new tab, so people can listen first) + the lines under it
@@ -177,7 +191,7 @@
 		try { localStorage.setItem(SORT_KEY, sort); } catch (e) { /* storage blocked: just this time */ }
 	}
 
-	async function buildVote(panel, kit, goSuggest) {
+	async function buildVote(panel, kit, fill, goSuggest) {
 		const el = kit.el;
 		const error = kit.errorBox();
 		const list = el('ul', 'spotlightList');
@@ -240,8 +254,10 @@
 			drawSort();
 		});
 		count.textContent = songs.length + (songs.length === 1 ? ' song' : ' songs') + ' to vote on';
-		head.hidden = false;
-		drawSort();
+		fill(panel, () => {
+			head.hidden = false;
+			drawSort();
+		});
 	}
 
 	// Same look and behavior as the hype button (hypeButton in js/crwd-social.js): one click votes, another
@@ -337,7 +353,7 @@
 
 	// ---- Past Spotlights ----
 	// Grouped by year, newest first. The latest year starts open.
-	async function buildPast(panel, kit) {
+	async function buildPast(panel, kit, fill) {
 		const el = kit.el;
 		const note = el('p', 'spotlightNote', 'Loading songs…');
 		panel.appendChild(note);
@@ -360,7 +376,7 @@
 			if (!years.has(year)) years.set(year, []);
 			years.get(year).push(song);
 		});
-		panel.replaceChildren(...[...years].map(([year, group], i) => yearGroup(el, year, group, i === 0)));
+		fill(panel, () => panel.replaceChildren(...[...years].map(([year, group], i) => yearGroup(el, year, group, i === 0))));
 	}
 
 	function yearGroup(el, year, songs, open) {
@@ -383,12 +399,13 @@
 			list.appendChild(row);
 		});
 
-		function setOpen(on) {
-			toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
-			list.hidden = !on;
-		}
-		toggle.addEventListener('click', () => setOpen(list.hidden));
-		setOpen(open);
+		toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+		list.hidden = !open;
+		toggle.addEventListener('click', () => {
+			const opening = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+			window.CrwdMotion.slide(list, opening);
+		});
 
 		wrap.append(heading, list);
 		return wrap;

@@ -141,6 +141,14 @@
 		return n.toLocaleString() + ' ' + word + (n === 1 ? '' : 's');
 	}
 
+	// Opens or closes an accordion with the site's shared animation (js/motion.js). Returns true if it's opening.
+	function slideToggle(toggle, panel) {
+		const opening = toggle.getAttribute('aria-expanded') !== 'true';
+		toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+		window.CrwdMotion.slide(panel, opening);
+		return opening;
+	}
+
 	// ------------------------------------------------------------------
 	// Page states (loading / not found / blocked / errors)
 	// ------------------------------------------------------------------
@@ -312,7 +320,7 @@
 		renderAbout();
 		renderHistoryTab();
 		renderMoreTab();
-		selectTab('posts');
+		showTab('posts'); // no animation: the page is just loading
 		loadPosts();
 	}
 
@@ -508,14 +516,11 @@
 		tiles.id = 'profileHistoryYear-' + key;
 		shows.forEach(function (h) { tiles.appendChild(historyTile(h)); });
 
-		function setOpen(open) {
-			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			tiles.hidden = !open;
-		}
-		setOpen(key in historyOpen ? historyOpen[key] : isFirst);
+		const startOpen = key in historyOpen ? historyOpen[key] : isFirst;
+		toggle.setAttribute('aria-expanded', startOpen ? 'true' : 'false');
+		tiles.hidden = !startOpen;
 		toggle.addEventListener('click', function () {
-			historyOpen[key] = tiles.hidden;
-			setOpen(historyOpen[key]);
+			historyOpen[key] = slideToggle(toggle, tiles);
 		});
 
 		li.append(heading, tiles);
@@ -571,7 +576,14 @@
 	};
 	function tabParts(name) { return TAB_PARTS[name]; }
 
-	function selectTab(name) {
+	// One box around the four panels, so its height can glide from one tab's to the next (js/motion.js)
+	const panelBox = el('div', 'profilePanels');
+	els.panelPosts.before(panelBox);
+	panelBox.append(els.panelPosts, els.panelHyped, els.panelHistory, els.panelMore);
+	let currentTab = null;
+
+	function showTab(name) {
+		currentTab = name;
 		TABS.forEach(function (t) {
 			const parts = tabParts(t), on = t === name;
 			parts[0].setAttribute('aria-selected', on ? 'true' : 'false');
@@ -579,6 +591,11 @@
 			parts[1].hidden = !on;
 		});
 		if (name === 'hyped' && hypes === null) loadHypes();
+	}
+
+	function selectTab(name) {
+		if (name === currentTab) { showTab(name); return; } // already there (Hyped tries again if it didn't load)
+		window.CrwdMotion.resize(panelBox, function () { showTab(name); });
 	}
 
 	function setFilter(group, attr, value) {
@@ -914,7 +931,7 @@
 		if (!viewed || viewed.id !== forProfile) return;
 		if (error) { console.error('[profile]', error); hypes = null; emptyMessage(els.hyped, 'Hypes couldn\'t load right now.'); return; }
 		hypes = data || [];
-		renderHyped();
+		renderHyped(true);
 	}
 
 	// Which Hyped lists this visitor can see. Owners see all of them, plus SRFRs (the people they've hyped),
@@ -925,7 +942,8 @@
 		return ['event', 'venue', 'act'].filter(function (kind) { return viewed[flags[kind]] !== false; });
 	}
 
-	async function renderHyped() {
+	// firstLoad: glide from "Loading…" to the list. Switching the Shows / Venues / Acts filter stays instant.
+	async function renderHyped(firstLoad) {
 		if (hypes === null) return;
 		const nouns = { event: 'shows', act: 'acts', venue: 'venues' };
 
@@ -974,9 +992,12 @@
 			return;
 		}
 
-		els.hyped.replaceChildren();
-		items.forEach(function (item) { els.hyped.appendChild(item); });
-		addNotSharingNote(kind);
+		const fill = function () {
+			els.hyped.replaceChildren();
+			items.forEach(function (item) { els.hyped.appendChild(item); });
+			addNotSharingNote(kind);
+		};
+		if (firstLoad && !els.panelHyped.hidden) window.CrwdMotion.resize(panelBox, fill); else fill();
 	}
 
 	// Your own profile, a list you've turned off in Edit Profile (e.g. "Share acts you've hyped on your profile"):
@@ -1132,12 +1153,16 @@
 	// Past shows, tucked into a closed "3 past shows" section at the end of the list
 	function pastShowsAccordion(rows) {
 		const li = el('li', 'profileHypedPast');
-		const details = el('details', 'profileHypedPastDetails');
-		details.appendChild(el('summary', 'profileHypedPastSummary', plural(rows.length, 'past show')));
+		const toggle = el('button', 'profileHypedPastToggle', plural(rows.length, 'past show'));
+		toggle.type = 'button';
+		toggle.setAttribute('aria-expanded', 'false');
+		toggle.setAttribute('aria-controls', 'profileHypedPastList');
 		const list = el('ul', 'profileHyped profileHypedPastList');
+		list.id = 'profileHypedPastList';
+		list.hidden = true;
 		rows.forEach(function (row) { list.appendChild(row); });
-		details.appendChild(list);
-		li.appendChild(details);
+		toggle.addEventListener('click', function () { slideToggle(toggle, list); });
+		li.append(toggle, list);
 		return li;
 	}
 
@@ -1575,19 +1600,23 @@
 		heading.appendChild(toggle);
 		const body = kit.el('div', 'profileSectionBody');
 		body.id = 'profileSection-' + key;
-		toggle.addEventListener('click', function () {
-			const open = toggle.getAttribute('aria-expanded') !== 'true';
-			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			body.hidden = !open;
-		});
-		form.append(heading, body);
+		toggle.addEventListener('click', function () { slideToggle(toggle, body); });
+		// The two share a block so the space between them is the body's own margin, which animates with it.
+		// As separate items in the form, its gap would pop in and out all at once.
+		const block = kit.el('div', 'profileSectionBlock');
+		block.append(heading, body);
+		form.appendChild(block);
 		return body;
 	}
 
 	// Focus a field that needs fixing, opening its section first if it's closed
 	function focusField(field) {
 		const body = field.closest('.profileSectionBody');
-		if (body && body.hidden) body.previousElementSibling.querySelector('.profileSectionToggle').click();
+		if (body && body.hidden) {
+			// Straight open, no animation: the field has to be in its final place for the scroll to land on it
+			body.previousElementSibling.querySelector('.profileSectionToggle').setAttribute('aria-expanded', 'true');
+			body.hidden = false;
+		}
 		field.focus();
 	}
 

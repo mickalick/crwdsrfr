@@ -203,7 +203,14 @@ const venueTabs = ['Shows', 'Posts', 'More'].map(name => ({
   panel: document.getElementById('venuePanel' + name)
 }));
 
-function selectTab(name) {
+// One box around the panels, so its height can glide from one tab's to the next (js/motion.js)
+const panelBox = make('div', 'profilePanels');
+venueTabs[0].panel.before(panelBox);
+panelBox.append(...venueTabs.map(t => t.panel));
+let currentTab = 'Shows';
+
+function showTab(name) {
+  currentTab = name;
   venueTabs.forEach(t => {
     const on = t.name === name;
     t.tab.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -211,6 +218,11 @@ function selectTab(name) {
     t.panel.hidden = !on;
   });
   if (name === 'Posts') loadVenuePosts(); // loads the first time it's opened
+}
+
+function selectTab(name) {
+  if (name === currentTab) { showTab(name); return; } // already there (Posts tries again if it didn't load)
+  window.CrwdMotion.resize(panelBox, () => showTab(name));
 }
 
 venueTabs.forEach(t => {
@@ -497,8 +509,12 @@ async function fetchVenuePosts() {
     return;
   }
   if (!venuePosts.length) { postsMessage('No Board posts are tagged with this venue yet.'); return; }
-  document.getElementById('venuePostsCount').textContent = countLabel(venuePosts.length, 'tagged post');
-  renderPosts();
+  const fill = () => {
+    document.getElementById('venuePostsCount').textContent = countLabel(venuePosts.length, 'tagged post');
+    renderPosts();
+  };
+  // Glides from "Loading posts…" to the posts, if this is still the tab showing
+  if (currentTab === 'Posts') window.CrwdMotion.resize(panelBox, fill); else fill();
 }
 
 function postsMessage(text) {
@@ -721,7 +737,7 @@ postsMore.addEventListener('click', () => {
 async function openLinkedPost() {
   const m = /^#post-([\w-]+)$/.exec(window.location.hash);
   if (!m) return;
-  selectTab('Posts');
+  showTab('Posts'); // no animation: the page is just loading
   await loadVenuePosts();
   const post = venuePosts.find(p => p.id === m[1]);
   if (post) openPost(post);

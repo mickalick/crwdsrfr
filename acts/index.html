@@ -109,7 +109,7 @@
 					</div>
 
 					<div id="actsFilterPanel">
-						<div class="filter-panel" id="actsFilters" style="display:none;">
+						<div class="filter-panel" id="actsFilters" hidden>
 							<div class="filter-group">
 								<div class="filter-group-label">Genre</div>
 								<div class="filter-row" id="actsGenreFilters"></div>
@@ -213,20 +213,23 @@
 						<button type="button" class="actModalTab" role="tab" id="actModalTabMore" aria-controls="actModalMore" aria-selected="false" tabindex="-1" hidden>More</button>
 					</div>
 
-					<div id="actModalShows" role="tabpanel" aria-labelledby="actModalTabShows">
-						<p id="actModalShowCount" class="actModalCount" hidden></p>
-						<ul id="actModalEvents" class="actModalEventList"></ul>
-					</div>
+					<!-- Around the three panels, so the height can glide from one tab's to the next (js/motion.js) -->
+					<div id="actModalPanels" class="actModalPanels">
+						<div id="actModalShows" role="tabpanel" aria-labelledby="actModalTabShows">
+							<p id="actModalShowCount" class="actModalCount" hidden></p>
+							<ul id="actModalEvents" class="actModalEventList"></ul>
+						</div>
 
-					<div id="actModalPosts" role="tabpanel" aria-labelledby="actModalTabPosts" hidden>
-						<div id="actModalMedia" class="actModalMediaGrid"></div>
-						<button type="button" id="actModalMediaToggle" class="actModalMediaToggle" aria-expanded="false" aria-controls="actModalMedia" hidden>Show All</button>
-					</div>
+						<div id="actModalPosts" role="tabpanel" aria-labelledby="actModalTabPosts" hidden>
+							<div id="actModalMedia" class="actModalMediaGrid"></div>
+							<button type="button" id="actModalMediaToggle" class="actModalMediaToggle" aria-expanded="false" aria-controls="actModalMedia" hidden>Show All</button>
+						</div>
 
-					<div id="actModalMore" role="tabpanel" aria-labelledby="actModalTabMore" hidden>
-						<h3 class="actModalSectionTitle">About</h3>
-						<div id="actModalAbout" class="actModalAbout"></div>
-						<a id="actModalAboutSource" class="actModalAboutSource" target="_blank" rel="noopener" hidden></a>
+						<div id="actModalMore" role="tabpanel" aria-labelledby="actModalTabMore" hidden>
+							<h3 class="actModalSectionTitle">About</h3>
+							<div id="actModalAbout" class="actModalAbout"></div>
+							<a id="actModalAboutSource" class="actModalAboutSource" target="_blank" rel="noopener" hidden></a>
+						</div>
 					</div>
 
 				</div>

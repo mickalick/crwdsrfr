@@ -1501,10 +1501,10 @@ document.addEventListener('DOMContentLoaded', function() {
   document.getElementById('nextArrow').addEventListener('click', () => stepDate(1));
   document.getElementById('calendarFilterToggle').addEventListener('click', function() {
     const panel = document.getElementById('calendarFilters');
-    const isOpen = panel.style.display !== 'none';
-    panel.style.display = isOpen ? 'none' : 'flex';
-    this.classList.toggle('active', !isOpen);
-    if (!isOpen) buildCalendarFilterChips(); // re-measure now that the panel has real layout
+    const opening = !this.classList.contains('active');
+    this.classList.toggle('active', opening);
+    // js/motion.js. The chips are re-measured once the panel has real layout, before it glides open.
+    window.CrwdMotion.slide(panel, opening, buildCalendarFilterChips);
   });
   function setViewMode(mode) {
     calendarViewMode = mode;

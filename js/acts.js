@@ -598,7 +598,7 @@
 	const modalMoreTab = document.getElementById('actModalTabMore');
 	const modalAbout = document.getElementById('actModalAbout');
 	const modalAboutSource = document.getElementById('actModalAboutSource');
-	const modalContent = modal.querySelector('.actModalContent');
+	const modalPanels = document.getElementById('actModalPanels'); // around the three tab panels
 	const modalPostsPanel = document.getElementById('actModalPosts');
 	const modalShowCount = document.getElementById('actModalShowCount');
 	const modalEventsList = document.getElementById('actModalEvents');
@@ -617,28 +617,10 @@
 		});
 	}
 
-	// Runs change(), then glides the modal from its old height to its new one. The modal is
-	// centered, so without this it jumps whenever its content gets taller or shorter.
-	let heightAnimation = null;
-	function animateModalHeight(change) {
-		const from = modalContent.offsetHeight; // mid-glide, this is wherever it's got to
-		if (heightAnimation) heightAnimation.cancel();
-		change();
-		const to = modalContent.offsetHeight;
-		if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-		// No scrollbar flashing up on the way to a height that doesn't need one
-		const overflowY = modalContent.scrollHeight > modalContent.clientHeight ? 'auto' : 'hidden';
-		heightAnimation = modalContent.animate(
-			[{ height: from + 'px', overflowY }, { height: to + 'px', overflowY }],
-			{ duration: 250, easing: 'ease' }
-		);
-	}
-
-	// Switching tabs in an open modal: the height glides while the new panel fades in (acts.css)
+	// Switching tabs in an open modal: the height glides while the new panel fades in (js/motion.js)
 	function switchModalTab(tab) {
 		if (tab.getAttribute('aria-selected') === 'true') return;
-		animateModalHeight(() => selectModalTab(tab));
+		window.CrwdMotion.resize(modalPanels, () => selectModalTab(tab));
 	}
 
 	modalTabs.forEach(tab => {
@@ -863,7 +845,7 @@
 			modalMediaToggle.hidden = posts.length <= MEDIA_COLLAPSED_LIMIT;
 		};
 		// Already on the Posts tab (slow connection): the modal grows, so glide that too
-		if (modalPostsPanel.hidden) showPosts(); else animateModalHeight(showPosts);
+		if (modalPostsPanel.hidden) showPosts(); else window.CrwdMotion.resize(modalPanels, showPosts);
 	}
 
 	function closeActModal() {
@@ -977,10 +959,10 @@
 
 		document.getElementById('actsFilterToggle').addEventListener('click', function () {
 			const panel = document.getElementById('actsFilters');
-			const isOpen = panel.style.display !== 'none';
-			panel.style.display = isOpen ? 'none' : 'flex';
-			this.classList.toggle('active', !isOpen);
-			if (!isOpen) buildActsFilterChips(); // re-measure now that the panel has real layout
+			const opening = !this.classList.contains('active');
+			this.classList.toggle('active', opening);
+			// js/motion.js. The chips are re-measured once the panel has real layout, before it glides open.
+			window.CrwdMotion.slide(panel, opening, buildActsFilterChips);
 		});
 
 		document.getElementById('actsLocalFilter').addEventListener('change', function () {

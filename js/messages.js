@@ -363,7 +363,12 @@
 			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
 			body.hidden = !open;
 		}
-		toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+		// Clicking glides it open or closed (js/motion.js). setOpen, used while the page loads, is instant.
+		toggle.addEventListener('click', function () {
+			const opening = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+			window.CrwdMotion.slide(body, opening);
+		});
 
 		// A card left the list (declined, cancelled, left, blocked)
 		function removed(card, message) {
@@ -397,7 +402,7 @@
 			if (first) {
 				list.replaceChildren();
 				if (!data.length) list.appendChild(el('li', 'msgEmpty', def.empty));
-				setOpen(data.length > 0);
+				if (data.length) setOpen(true); // (never closes it, in case it was opened while this loaded)
 			}
 			data.forEach(function (c) { list.appendChild(card(c, removed)); });
 			loaded += data.length;

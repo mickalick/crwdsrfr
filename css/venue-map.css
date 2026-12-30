@@ -130,7 +130,7 @@
 	letter-spacing: 0.05em;
 	padding: 12px 16px;
 	border-radius: 9px;
-	border: none;
+	border: 1px solid transparent; /* holds the open state's border, so nothing shifts */
 	color: #FFFFFF;
 	background: transparent;
 	cursor: pointer;
@@ -150,13 +150,23 @@
 	color: #F9F976;
 }
 
+/* flow-root keeps the panel's margin from merging with the ones around it, so the filters can glide
+   open (js/motion.js) without a jump at the start */
+#venueFilterPanel {
+	display: flow-root;
+}
+
 #venueFilterPanel .filter-panel {
-	margin-top: 16px;
 	margin-bottom: 24px;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	gap: 10px;
+}
+
+/* display: flex above would beat the hidden attribute */
+#venueFilterPanel .filter-panel[hidden] {
+	display: none;
 }
 
 #venueFilterPanel .filter-group-label {
@@ -207,7 +217,7 @@
 	flex-wrap: wrap;
 	align-items: baseline;
 	gap: 8px;
-	margin-bottom: 32px;
+	margin-bottom: 40px;
 }
 
 #venueActiveFiltersWrapper #venueActiveFiltersLabel {
@@ -254,7 +264,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-top: 40px;
+	margin-top: 16px; /* + the search bar's 24px = 40px */
 	margin-bottom: 40px;
 }
 

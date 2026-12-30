@@ -436,6 +436,12 @@
 	outline-offset: 4px;
 }
 
+/* Around the tab panels (added by profile.js / venue-page.js). flow-root keeps their margins inside,
+   so the height animation (js/motion.js) doesn't jump. */
+.profilePanels {
+	display: flow-root;
+}
+
 /* Posts tab: filter on the left, New Post (owner only) on the right */
 .profilePostsBar {
 	display: flex;
@@ -1038,27 +1044,26 @@
 	list-style: none;
 }
 
-.profileHypedPastSummary {
+.profileHypedPastToggle {
 	display: flex;
 	align-items: center;
 	gap: 10px;
+	width: 100%;
 	padding: 14px 16px;
+	background: none;
+	border: none;
 	border-radius: 9px;
 	font-family: "Space Mono", monospace;
 	font-size: 13px;
+	text-align: left;
 	color: #F9F976;
-	list-style: none; /* hides the default triangle */
 	cursor: pointer;
 	user-select: none;
-	transition: border-color 150ms ease, color 150ms ease;
-}
-
-.profileHypedPastSummary::-webkit-details-marker {
-	display: none;
+	transition: color 150ms ease;
 }
 
 /* Chevron: points right when closed, down when open */
-.profileHypedPastSummary::before {
+.profileHypedPastToggle::before {
 	content: "";
 	flex-shrink: 0;
 	width: 6px;
@@ -1070,11 +1075,11 @@
 	transition: transform 150ms ease;
 }
 
-.profileHypedPastDetails[open] > .profileHypedPastSummary::before {
+.profileHypedPastToggle[aria-expanded="true"]::before {
 	transform: rotate(45deg);
 }
 
-.profileHypedPastSummary:focus-visible {
+.profileHypedPastToggle:focus-visible {
 	outline: 2px solid #62CBB8;
 	outline-offset: 2px;
 }
@@ -1371,8 +1376,23 @@ button.profileImagePreview:focus-visible {
 	transform: rotate(-135deg);
 }
 
-/* Same spacing between fields as the form itself (.crwdForm) */
+/* Heading + its fields */
+.profileSectionBlock {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+/* Every heading is now the first thing in its block, and crwd-ui.css drops the line above a
+   :first-child heading: put it back on all but the first section */
+.crwdModal .profileSectionBlock:not(:first-child) > .crwdSection {
+	padding-top: 20px;
+	border-top: 1px solid #3a3a3a;
+}
+
+/* Same spacing between fields, and under the heading, as the form itself (.crwdForm) */
 .profileSectionBody {
+	margin-top: 20px;
 	display: flex;
 	flex-direction: column;
 	gap: 20px;
@@ -1728,12 +1748,11 @@ button.profileImagePreview:focus-visible {
 	}
 
 	a.profileHypedLink:hover,
-	.profileHypedItem.hasAction:not(.isShow):hover,
-	.profileHypedPastSummary:hover {
+	.profileHypedItem.hasAction:not(.isShow):hover {
 		border-color: #62CBB8;
 	}
 
-	.profileHypedPastSummary:hover {
+	.profileHypedPastToggle:hover {
 		text-decoration: underline;
 	}
 

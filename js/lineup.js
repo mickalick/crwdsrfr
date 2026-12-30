@@ -220,7 +220,12 @@
 			body.appendChild(note);
 		}
 		mount.append(toggle, body);
-		toggle.addEventListener('click', function () { api.setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+		// Clicking glides it open or closed (js/motion.js). setOpen, used while the page loads, is instant.
+		toggle.addEventListener('click', function () {
+			const opening = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+			window.CrwdMotion.slide(body, opening);
+		});
 		const api = {
 			toggle: toggle, body: body,
 			setCount: function (n) { label.textContent = title + (n == null ? '' : ' (' + n + ')'); },
@@ -411,7 +416,7 @@
 		}
 
 		redraw();
-		sec.setOpen(ripples.length > 0);
+		if (ripples.length) sec.setOpen(true); // (never closes it, in case it was opened while this loaded)
 	}
 
 	// "@a and @b hyped your post" + the post's title + where it links
@@ -865,16 +870,22 @@
 						item.appendChild(showLink(s, g.kind));
 						shows.appendChild(item);
 					});
-					const setOpen = function (on) {
+					const setToggle = function (on) {
 						toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
 						label.textContent = on ? 'Hide shows' : 'See all ' + g.shows.length + ' shows';
-						shows.hidden = !on;
-						if (on) openGroups.add(g.key); else openGroups.delete(g.key);
 					};
-					setOpen(open);
-					toggle.addEventListener('click', function () { setOpen(toggle.getAttribute('aria-expanded') !== 'true'); });
+					setToggle(open);
+					shows.hidden = !open;
+					toggle.addEventListener('click', function () {
+						const opening = toggle.getAttribute('aria-expanded') !== 'true';
+						setToggle(opening);
+						if (opening) openGroups.add(g.key); else openGroups.delete(g.key);
+						window.CrwdMotion.slide(shows, opening); // js/motion.js
+					});
 					li.classList.add('isGroup');
-					li.append(toggle, shows);
+					const block = el('div', 'lnShowsBlock'); // keeps the card's gap out of the animation (lineup.css)
+					block.append(toggle, shows);
+					li.appendChild(block);
 				}
 			}
 			// Time last, at the bottom right, after the line and any post or shows

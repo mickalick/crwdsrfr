@@ -104,7 +104,7 @@
 	letter-spacing: 0.05em;
 	padding: 12px 16px;
 	border-radius: 9px;
-	border: none;
+	border: 1px solid transparent; /* holds the open state's border, so nothing shifts */
 	color: #FFFFFF;
 	background: transparent;
 	cursor: pointer;
@@ -124,13 +124,23 @@
 	color: #F9F976;
 }
 
+/* flow-root keeps the panel's margin from merging with the ones around it, so the filters can glide
+   open (js/motion.js) without a jump at the start */
+#actsFilterPanel {
+	display: flow-root;
+}
+
 #actsFilterPanel .filter-panel {
-	margin-top: 16px;
 	margin-bottom: 24px;
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 	gap: 10px;
+}
+
+/* display: flex above would beat the hidden attribute */
+#actsFilterPanel .filter-panel[hidden] {
+	display: none;
 }
 
 #actsFilterPanel .filter-group-label {
@@ -283,7 +293,7 @@
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	margin-top: 24px;
+	margin-top: 0; /* the space above comes from the search bar or filters */
 	margin-bottom: 16px;
 }
 
@@ -667,15 +677,10 @@
 	color: #ADADAD;
 }
 
-/* The new tab's content fades in while the modal glides to its new height (acts.js) */
-@media (prefers-reduced-motion: no-preference) {
-	.actModalBody [role="tabpanel"] {
-		animation: actModalPanelIn 250ms ease;
-	}
-}
-
-@keyframes actModalPanelIn {
-	from { opacity: 0; }
+/* Around the tab panels. flow-root keeps their margins inside, so the height animation
+   (js/motion.js) doesn't jump. */
+.actModalPanels {
+	display: flow-root;
 }
 
 /* More tab: paragraphs and bullets built from the act's about lines */
@@ -725,6 +730,7 @@
 	font-size: 16px;
 	letter-spacing: 0.05em;
 	color: #FFF;
+	margin-top: 0;
 	margin-bottom: 12px !important;
 }
 

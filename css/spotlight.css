@@ -90,6 +90,12 @@
 	border-radius: 3px 3px 0 0;
 }
 
+/* Around the three panels. flow-root keeps their margins inside, so the height animation
+   (js/motion.js) doesn't jump at the end. */
+.spotlightPanels {
+	display: flow-root;
+}
+
 .spotlightPanel[hidden] {
 	display: none;
 }

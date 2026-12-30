@@ -125,39 +125,14 @@
 		const link = buildLink(a.link);
 		if (link) panel.appendChild(link);
 
-		function setOpen(on) {
-			toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
-			panel.hidden = !on;
-		}
-
-		// Glides the panel open or closed. The modal is centered, so it grows and shrinks smoothly
-		// along with it. Clicking again partway turns around from wherever the panel has got to.
-		let motion = null;
-		function slide(opening) {
-			const now = window.getComputedStyle(panel);
-			const from = panel.hidden
-				? { height: '0px', paddingBottom: '0px', opacity: 0 }
-				: { height: panel.offsetHeight + 'px', paddingBottom: now.paddingBottom, opacity: now.opacity };
-			if (motion) motion.cancel();
-			motion = null;
-
-			setOpen(opening);
-			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-			panel.hidden = false; // when closing, it stays until the glide is over
-			const to = opening
-				? { height: panel.offsetHeight + 'px', paddingBottom: window.getComputedStyle(panel).paddingBottom, opacity: 1 }
-				: { height: '0px', paddingBottom: '0px', opacity: 0 };
-			from.overflow = to.overflow = 'hidden';
-			motion = panel.animate([from, to], { duration: 250, easing: 'ease' });
-			motion.onfinish = function () {
-				motion = null;
-				panel.hidden = !opening;
-			};
-		}
-
-		toggle.addEventListener('click', function () { slide(toggle.getAttribute('aria-expanded') !== 'true'); });
-		setOpen(isOpen);
+		toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+		panel.hidden = !isOpen;
+		// The modal is centered, so it grows and shrinks smoothly along with the panel (js/motion.js)
+		toggle.addEventListener('click', function () {
+			const opening = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+			window.CrwdMotion.slide(panel, opening);
+		});
 
 		heading.appendChild(toggle);
 		item.append(heading, panel);

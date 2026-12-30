@@ -722,7 +722,14 @@ a.lnRippleLink {
 	text-underline-offset: 3px;
 }
 
-/* Shows added together: "See all N shows" opens the list */
+/* Shows added together: "See all N shows" opens the list. The button and list share this block so
+   the space between them is the list's own margin, which animates with it (js/motion.js). As two
+   items in .lnWave, its gap would pop in and out all at once. */
+.lnShowsBlock {
+	display: flex;
+	flex-direction: column;
+}
+
 .lnShowsToggle {
 	display: inline-flex;
 	align-items: center;
@@ -743,7 +750,7 @@ a.lnRippleLink {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
-	margin: 0;
+	margin: 10px 0 0; /* same as .lnWave's gap */
 	padding: 2px 0 0;
 	list-style: none;
 }

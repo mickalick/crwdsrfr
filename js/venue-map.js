@@ -572,10 +572,10 @@
 	document.getElementById('venueSearchReset').addEventListener('click', resetSearch);
 
 	filterToggle.addEventListener('click', function () {
-		const isOpen = filterPanel.style.display !== 'none';
-		filterPanel.style.display = isOpen ? 'none' : 'flex';
-		this.classList.toggle('active', !isOpen);
-		if (!isOpen && loaded) buildFilterChips(); // re-measure now that the panel has real layout
+		const opening = !this.classList.contains('active');
+		this.classList.toggle('active', opening);
+		// js/motion.js. The chips are re-measured once the panel has real layout, before it glides open.
+		window.CrwdMotion.slide(filterPanel, opening, loaded ? buildFilterChips : null);
 	});
 
 	// --- Init -------------------------------------------------------------------

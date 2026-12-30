@@ -122,6 +122,12 @@
 	outline-offset: -2px;
 }
 
+/* Around the panels (added by settings.js). flow-root keeps their margins inside, so the height
+   animation (js/motion.js) doesn't jump. */
+.settingsPanels {
+	display: flow-root;
+}
+
 .settingsPanel[hidden] {
 	display: none;
 }
@@ -489,11 +495,20 @@
 	transform: rotate(-135deg);
 }
 
+/* The button + its list */
+.settingsBlockedBlock {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	width: 100%;
+}
+
 .settingsBlockedBody {
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
 	width: 100%;
+	margin-top: 12px; /* same as the section's gap */
 }
 
 .settingsBlockedBody[hidden] {

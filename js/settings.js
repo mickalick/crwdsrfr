@@ -83,8 +83,14 @@
 		return TABS.filter(function (name) { return !tabParts(name).tab.hidden; });
 	}
 
-	function selectTab(name, focus) {
-		if (visibleTabs().indexOf(name) === -1) name = 'account';
+	// One box around the four panels, so its height can glide from one tab's to the next (js/motion.js)
+	const panelBox = el('div', 'settingsPanels');
+	tabParts('account').panel.before(panelBox);
+	TABS.forEach(function (t) { panelBox.appendChild(tabParts(t).panel); });
+	let currentTab = null;
+
+	function showTab(name) {
+		currentTab = name;
 		TABS.forEach(function (t) {
 			const parts = tabParts(t);
 			const on = t === name;
@@ -92,6 +98,13 @@
 			parts.tab.tabIndex = on ? 0 : -1;
 			parts.panel.hidden = !on;
 		});
+	}
+
+	// instant: no animation (while the page is loading)
+	function selectTab(name, focus, instant) {
+		if (visibleTabs().indexOf(name) === -1) name = 'account';
+		if (instant) showTab(name);
+		else if (name !== currentTab) window.CrwdMotion.resize(panelBox, function () { showTab(name); });
 		if (focus) tabParts(name).tab.focus();
 		const hash = name === 'account' ? '' : '#' + name;
 		if (window.location.hash !== hash) history.replaceState(null, '', window.location.pathname + window.location.search + hash);
@@ -303,7 +316,7 @@
 		renderMax();
 		renderNotifications();
 		renderPrivacy();
-		selectTab(window.location.hash.replace('#', '') || 'account');
+		selectTab(window.location.hash.replace('#', '') || 'account', false, true);
 	}
 
 	// ---------- Account ----------
@@ -844,13 +857,17 @@
 		const body = el('div', 'settingsBlockedBody');
 		body.id = 'settingsBlockedList';
 		body.hidden = true;
-		s.append(toggle, body, status);
+		// The button and list share a block so the space between them is the list's own margin, which
+		// animates with it (settings.css). As separate items, the section's gap would pop in and out.
+		const block = el('div', 'settingsBlockedBlock');
+		block.append(toggle, body);
+		s.append(block, status);
 		panel.appendChild(s);
 
 		toggle.addEventListener('click', function () {
-			const open = toggle.getAttribute('aria-expanded') !== 'true';
-			toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-			body.hidden = !open;
+			const opening = toggle.getAttribute('aria-expanded') !== 'true';
+			toggle.setAttribute('aria-expanded', opening ? 'true' : 'false');
+			window.CrwdMotion.slide(body, opening); // js/motion.js
 		});
 
 		const { data, error } = await core.sb.rpc('my_blocked_users');

@@ -103,6 +103,12 @@
 	outline-offset: -2px;
 }
 
+/* Around the panels (added by admin.js). flow-root keeps their margins inside, so the height
+   animation (js/motion.js) doesn't jump. */
+.adminPanels {
+	display: flow-root;
+}
+
 .adminPanel[hidden] {
 	display: none;
 }

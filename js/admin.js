@@ -170,7 +170,7 @@
 		}
 		els.state.hidden = true;
 		els.content.hidden = false;
-		selectTab(window.location.hash.replace('#', ''));
+		selectTab(window.location.hash.replace('#', ''), false, true);
 		if (!started) {
 			started = true;
 			loadAll();
@@ -180,14 +180,27 @@
 	// ---------------------------------------------------------------------------
 	// Tabs (Posts is the page's address; the others are #reports and #spotlight)
 	// ---------------------------------------------------------------------------
-	function selectTab(name, focus) {
-		if (TABS.indexOf(name) === -1) name = 'posts';
+	// One box around the three panels, so its height can glide from one tab's to the next (js/motion.js)
+	const panelBox = el('div', 'adminPanels');
+	els.panels.posts.before(panelBox);
+	TABS.forEach((t) => panelBox.appendChild(els.panels[t]));
+	let currentTab = null;
+
+	function showTab(name) {
+		currentTab = name;
 		TABS.forEach((t) => {
 			const on = t === name;
 			els.tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
 			els.tabs[t].tabIndex = on ? 0 : -1;
 			els.panels[t].hidden = !on;
 		});
+	}
+
+	// instant: no animation (when the page first shows)
+	function selectTab(name, focus, instant) {
+		if (TABS.indexOf(name) === -1) name = 'posts';
+		if (instant) showTab(name);
+		else if (name !== currentTab) window.CrwdMotion.resize(panelBox, () => showTab(name));
 		if (focus) els.tabs[name].focus();
 		const hash = name === 'posts' ? '' : '#' + name;
 		if (window.location.hash !== hash) history.replaceState(null, '', window.location.pathname + window.location.search + hash);
