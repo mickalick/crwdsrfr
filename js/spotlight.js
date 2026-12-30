@@ -19,10 +19,10 @@
 	const LOAD_TIMEOUT = 3000; // ms to wait on the database before using spotlight.json
 	const REOPEN_MS = 15 * 60 * 1000; // signed in within this long of trying to vote: reopen the modal
 
-	// Only players that start on the first click and play the whole song for everyone.
-	// Spotify and Apple Music need a second click, and only play a short preview unless you're signed in to them.
-	// (The database has the same rule: spotlight_key() in the migration.)
-	const PROVIDERS = ['youtube', 'soundcloud'];
+	// YouTube and SoundCloud start on the first click and play the whole song.
+	// Spotify and Apple Music need a second click, and usually only play a 30-second preview.
+	// (The database has the same rule: spotlight_key() in the migrations.)
+	const PROVIDERS = ['youtube', 'soundcloud', 'spotify', 'apple'];
 
 	const core = window.CrwdCore;
 	const ui = window.CrwdUI;
@@ -312,7 +312,7 @@
 		form.noValidate = true;
 		const title = kit.field({ label: 'Song', name: 'spotlight-title', maxLength: 100, autocomplete: 'off' });
 		const artist = kit.field({ label: 'Artist', name: 'spotlight-artist', maxLength: 100, autocomplete: 'off' });
-		const link = kit.field({ label: 'Link', name: 'spotlight-link', type: 'url', maxLength: 300, autocomplete: 'off', hint: 'YouTube or SoundCloud' });
+		const link = kit.field({ label: 'Link', name: 'spotlight-link', type: 'url', maxLength: 300, autocomplete: 'off', hint: 'YouTube, SoundCloud, Spotify or Apple Music. Spotify and Apple Music only play a 30-second clip unless signed in, so we prefer YouTube or SoundCloud links.' });
 		const error = kit.errorBox();
 		const sent = el('p', 'crwdNotice', 'Thanks! We\'ll give it a quick check, then put it up for voting.');
 		sent.setAttribute('role', 'status');
@@ -334,7 +334,7 @@
 				return;
 			}
 			if (!playable(song.p_url)) {
-				kit.showError(error, 'Add a YouTube or SoundCloud link to the song.');
+				kit.showError(error, 'Add a link to a song on YouTube, SoundCloud, Spotify or Apple Music.');
 				link.input.focus();
 				return;
 			}

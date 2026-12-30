@@ -767,7 +767,7 @@
 			form.noValidate = true;
 			const title = kit.field({ label: 'Song', name: 'title', maxLength: 100, autocomplete: 'off', value: song && song.title });
 			const artist = kit.field({ label: 'Artist', name: 'artist', maxLength: 100, autocomplete: 'off', value: song && song.artist });
-			const url = kit.field({ label: 'Link', name: 'url', type: 'url', maxLength: 300, autocomplete: 'off', value: song && song.url, hint: 'YouTube or SoundCloud' });
+			const url = kit.field({ label: 'Link', name: 'url', type: 'url', maxLength: 300, autocomplete: 'off', value: song && song.url, hint: 'YouTube, SoundCloud, Spotify or Apple Music' });
 			const err = kit.errorBox();
 			const label = song ? 'Save' : 'Add Song';
 			const save = kit.submitButton(label);
