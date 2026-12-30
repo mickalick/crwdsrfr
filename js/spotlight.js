@@ -7,7 +7,7 @@
  *     and past Spotlights. Admins run it all from the Admin page's Spotlight tab (js/admin.js).
  *
  * Needs, loaded first: crwd-core.js, crwd-ui.js, anthem.js.
- * Database side: the two spotlight migrations. Every rule is enforced there, not here.
+ * Database side: the three spotlight migrations. Every rule is enforced there, not here.
  * If the database has no song yet or can't be reached, the card uses data/spotlight.json instead.
  *
  * Anything people typed goes in with textContent, never innerHTML.
@@ -15,7 +15,7 @@
 (function () {
 	'use strict';
 
-	const NAME = 'SRF Spotlight';
+	const NAME = 'The SRF Spotlight';
 	const LOAD_TIMEOUT = 3000; // ms to wait on the database before using spotlight.json
 	const REOPEN_MS = 15 * 60 * 1000; // signed in within this long of trying to vote: reopen the modal
 
@@ -101,7 +101,7 @@
 		heading.setAttribute('data-autofocus', '');
 		body.append(
 			heading,
-			el('p', 'crwdModalText', 'Every week we feature one song at the top of the calendar, and the crowd helps choose it. Vote for the songs you want to hear next, or send in one of your own.')
+			el('p', 'crwdModalText', 'Every week we feature a song at the top of the calendar, with help from the CRWD SRFR community. Vote for the next spotlight, or make a suggestion - new spotlights are picked every Monday.')
 		);
 
 		// ---- Tabs (arrow keys move between them, like the Admin page's) ----
@@ -165,12 +165,37 @@
 	}
 
 	// ---- Vote ----
+	// Remembered on this device, like the comments' Newest / Oldest
+	const SORT_KEY = 'crwd-spotlight-sort';
+	const SORT_LABELS = { hyped: 'Most Hyped', newest: 'Newest' };
+
+	function savedSort() {
+		try { return localStorage.getItem(SORT_KEY) === 'newest' ? 'newest' : 'hyped'; } catch (e) { return 'hyped'; }
+	}
+
+	function saveSort(sort) {
+		try { localStorage.setItem(SORT_KEY, sort); } catch (e) { /* storage blocked: just this time */ }
+	}
+
 	async function buildVote(panel, kit, goSuggest) {
 		const el = kit.el;
 		const error = kit.errorBox();
 		const list = el('ul', 'spotlightList');
 		list.appendChild(el('li', 'spotlightNote', 'Loading songs…'));
-		panel.append(error, list);
+
+		// "12 songs to vote on" + the sort button. The button is the same as the comments' one:
+		// its label is the current order, and pressing it switches to the other.
+		const head = el('div', 'spotlightVoteHead');
+		head.hidden = true; // until there are songs
+		const count = el('span', 'spotlightNote');
+		const sorter = el('button', 'crwdCommentsSort');
+		sorter.type = 'button';
+		const sorterLabel = el('span');
+		const sorterIcon = el('span', 'icon iconSort');
+		sorterIcon.setAttribute('aria-hidden', 'true');
+		sorter.append(sorterLabel, sorterIcon);
+		head.append(count, sorter);
+		panel.append(head, error, list);
 
 		let songs;
 		try {
@@ -179,19 +204,44 @@
 			list.replaceChildren(el('li', 'spotlightNote', 'Voting isn\'t available right now. Please try again later.'));
 			return;
 		}
-		list.replaceChildren(...songs.map(song => {
-			const row = el('li', 'spotlightSong');
-			row.append(songText(el, song), voteButton(el, song, msg => kit.showError(error, msg)));
-			return row;
-		}));
 		if (!songs.length) {
 			const go = el('button', 'crwdLinkButton', 'Suggest the first one');
 			go.type = 'button';
 			go.addEventListener('click', goSuggest);
 			const li = el('li', 'spotlightNote', 'No songs to vote on yet. ');
 			li.appendChild(go);
-			list.appendChild(li);
+			list.replaceChildren(li);
+			return;
 		}
+
+		// One row per song, made once. Sorting only moves them, and voting doesn't: a song
+		// never jumps away from under the button you just pressed.
+		const rows = new Map(songs.map(song => {
+			const row = el('li', 'spotlightSong');
+			row.append(songText(el, song), voteButton(el, song, msg => kit.showError(error, msg)));
+			return [song, row];
+		}));
+		const added = song => new Date(song.added_at || 0).getTime();
+		const orders = {
+			hyped: (a, b) => b.votes - a.votes || added(a) - added(b), // ties: the one that's waited longest
+			newest: (a, b) => added(b) - added(a)
+		};
+		let sort = savedSort();
+
+		function drawSort() {
+			sorterLabel.textContent = SORT_LABELS[sort];
+			sorter.setAttribute('aria-label', 'Current sort: ' + SORT_LABELS[sort] + ', select to switch');
+			list.replaceChildren(...[...songs].sort(orders[sort]).map(song => rows.get(song)));
+		}
+
+		sorter.addEventListener('click', () => {
+			sort = sort === 'hyped' ? 'newest' : 'hyped';
+			saveSort(sort);
+			drawSort();
+		});
+		count.textContent = songs.length + (songs.length === 1 ? ' song' : ' songs') + ' to vote on';
+		head.hidden = false;
+		drawSort();
 	}
 
 	// Same look and behavior as the hype button (hypeButton in js/crwd-social.js): one click votes, another
@@ -239,8 +289,8 @@
 	function buildSuggest(panel, kit) {
 		const el = kit.el;
 		panel.append(
-			el('p', 'crwdModalText', 'Any song is welcome, but we favor local acts and acts with a show coming up around Cleveland.'),
-			el('p', 'crwdModalText', 'No account needed. We check each song before it goes up for a vote.')
+			el('p', 'crwdModalText', 'All songs are welcome - but we tend to favor local acts and those with an upcoming show.'),
+			el('p', 'crwdModalText', 'No account needed. We check each song before it goes up for voting.')
 		);
 		const form = el('form', 'crwdForm');
 		form.noValidate = true;
@@ -248,9 +298,9 @@
 		const artist = kit.field({ label: 'Artist', name: 'spotlight-artist', maxLength: 100, autocomplete: 'off' });
 		const link = kit.field({ label: 'Link', name: 'spotlight-link', type: 'url', maxLength: 300, autocomplete: 'off', hint: 'YouTube or SoundCloud' });
 		const error = kit.errorBox();
-		const sent = el('p', 'crwdNotice', 'Thanks! We\'ll take a listen, then put it up for a vote.');
+		const sent = el('p', 'crwdNotice', 'Thanks! We\'ll give it a quick check, then put it up for voting.');
 		sent.setAttribute('role', 'status');
-		const send = kit.submitButton('Send it in');
+		const send = kit.submitButton('Send');
 		form.append(title.wrap, artist.wrap, link.wrap, error, send);
 		panel.appendChild(form);
 
@@ -281,28 +331,67 @@
 			} catch (ex) {
 				kit.showError(error, ex.message);
 			}
-			kit.setBusy(send, false, 'Send it in');
+			kit.setBusy(send, false, 'Send');
 		});
 	}
 
 	// ---- Past Spotlights ----
+	// Grouped by year, newest first. The latest year starts open.
 	async function buildPast(panel, kit) {
 		const el = kit.el;
-		const list = el('ul', 'spotlightList');
-		list.appendChild(el('li', 'spotlightNote', 'Loading songs…'));
-		panel.appendChild(list);
+		const note = el('p', 'spotlightNote', 'Loading songs…');
+		panel.appendChild(note);
+
+		let songs;
 		try {
-			const songs = await call('spotlight_past');
-			list.replaceChildren(...songs.map(song => {
-				const row = el('li', 'spotlightSong');
-				const day = new Date(song.featured_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-				row.appendChild(songText(el, song, day + (song.votes > 0 ? ' · ' + song.votes + (song.votes === 1 ? ' vote' : ' votes') : '')));
-				return row;
-			}));
-			if (!songs.length) list.appendChild(el('li', 'spotlightNote', 'Nothing here yet. Once a new song takes over, the last one moves here.'));
+			songs = await call('spotlight_past');
 		} catch (e) {
-			list.replaceChildren(el('li', 'spotlightNote', 'Past Spotlights couldn\'t load right now.'));
+			note.textContent = 'Past Spotlights couldn\'t load right now.';
+			return;
 		}
+		if (!songs.length) {
+			note.textContent = 'Nothing here yet. Once a new song takes over, the last one moves here.';
+			return;
+		}
+
+		const years = new Map(); // year → its songs, in the order they came (newest first)
+		songs.forEach(song => {
+			const year = new Date(song.featured_at).getFullYear();
+			if (!years.has(year)) years.set(year, []);
+			years.get(year).push(song);
+		});
+		panel.replaceChildren(...[...years].map(([year, group], i) => yearGroup(el, year, group, i === 0)));
+	}
+
+	function yearGroup(el, year, songs, open) {
+		const wrap = el('div', 'spotlightYear');
+		const heading = el('h3', 'spotlightYearHeading');
+		const toggle = el('button', 'spotlightYearToggle', String(year));
+		toggle.type = 'button';
+		const chevron = el('span', 'spotlightYearChevron');
+		chevron.setAttribute('aria-hidden', 'true');
+		toggle.appendChild(chevron);
+		heading.appendChild(toggle);
+
+		const list = el('ul', 'spotlightList');
+		list.id = 'spotlightYear-' + year;
+		toggle.setAttribute('aria-controls', list.id);
+		songs.forEach(song => {
+			const row = el('li', 'spotlightSong');
+			const day = new Date(song.featured_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+			row.appendChild(songText(el, song, day + (song.votes > 0 ? ' · ' + song.votes + (song.votes === 1 ? ' vote' : ' votes') : '')));
+			list.appendChild(row);
+		});
+
+		function setOpen(on) {
+			toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
+			list.hidden = !on;
+		}
+		toggle.addEventListener('click', () => setOpen(list.hidden));
+		setOpen(open);
+
+		wrap.append(heading, list);
+		return wrap;
 	}
 
 	// ---------------------------------------------------------------------
