@@ -146,6 +146,16 @@
 		if (window.CrwdAnnouncements) window.CrwdAnnouncements.open();
 	});
 
+	// The accordion / tab / filter panel animation (js/motion.js), used by most pages.
+	// Until it loads (or if it can't), everything still opens and closes, just instantly.
+	window.CrwdMotion = {
+		slide: function (panel, opening, prepare) { panel.hidden = !opening; if (opening && prepare) prepare(); },
+		resize: function (box, change) { change(); }
+	};
+	const motionScript = document.createElement('script');
+	motionScript.src = '/js/motion.js';
+	document.head.appendChild(motionScript);
+
 	// Loaded from here so no page needs its own <script> tag for it
 	const annScript = document.createElement('script');
 	annScript.src = '/js/announcements.js';
