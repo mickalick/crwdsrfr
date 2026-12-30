@@ -289,7 +289,7 @@
 	function buildSuggest(panel, kit) {
 		const el = kit.el;
 		panel.append(
-			el('p', 'crwdModalText', 'All songs are welcome - but we tend to favor local acts and those with an upcoming show.'),
+			el('p', 'crwdModalText', 'All songs are welcome - but we tend to favor local acts or those with an upcoming show.'),
 			el('p', 'crwdModalText', 'No account needed. We check each song before it goes up for voting.')
 		);
 		const form = el('form', 'crwdForm');
