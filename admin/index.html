@@ -104,6 +104,7 @@
 						<div class="adminTabs" role="tablist" aria-label="Admin sections">
 							<button type="button" role="tab" id="adminTabPosts" class="adminTab" aria-selected="true" aria-controls="adminPanelPosts">Posts</button>
 							<button type="button" role="tab" id="adminTabReports" class="adminTab" aria-selected="false" aria-controls="adminPanelReports" tabindex="-1">Reports</button>
+							<button type="button" role="tab" id="adminTabSpotlight" class="adminTab" aria-selected="false" aria-controls="adminPanelSpotlight" tabindex="-1">Spotlight</button>
 						</div>
 
 						<!-- What just happened ("Approved …"), and Refresh -->
@@ -135,6 +136,36 @@
 									<span>Show closed reports too</span>
 								</label>
 								<div id="adminReportList" class="adminList"></div>
+							</section>
+						</div>
+
+						<!-- SRF Spotlight: the home page's song of the week -->
+						<div id="adminPanelSpotlight" class="adminPanel" role="tabpanel" aria-labelledby="adminTabSpotlight" hidden>
+							<section class="adminSection">
+								<h2 class="adminHeading">Current Spotlight</h2>
+								<p class="adminNote">On the home page until you pick another one.</p>
+								<div id="adminSpotCurrent" class="adminList"></div>
+							</section>
+							<section class="adminSection">
+								<h2 class="adminHeading">Waiting for Review</h2>
+								<p class="adminNote">Oldest first. Approved songs go up for a vote right away. Local Act and Upcoming Show are matched by the artist's name, so check anything that looks off.</p>
+								<div id="adminSpotPending" class="adminList"></div>
+							</section>
+							<section class="adminSection">
+								<h2 class="adminHeading">Up for a Vote</h2>
+								<p class="adminNote">Most votes first. Votes carry over until a song becomes the Spotlight.</p>
+								<button type="button" id="adminSpotAdd" class="adminButton">Add a Song</button>
+								<div id="adminSpotVoting" class="adminList"></div>
+							</section>
+							<section class="adminSection">
+								<h2 class="adminHeading">Past Spotlights</h2>
+								<p class="adminNote">Newest first, same as the Past Spotlights tab on the site.</p>
+								<div id="adminSpotPast" class="adminList"></div>
+							</section>
+							<section class="adminSection">
+								<h2 class="adminHeading">Rejected</h2>
+								<p class="adminNote">The last 20. These can't be suggested again unless you approve them.</p>
+								<div id="adminSpotRejected" class="adminList"></div>
 							</section>
 						</div>
 					</div>

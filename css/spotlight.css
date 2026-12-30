@@ -1,0 +1,196 @@
+/* =====================================================================
+   css/spotlight.css — SRF Spotlight on the home page
+   The player card itself is css/anthem.css; the modal is crwd-ui.css.
+   Only what's specific to the Spotlight lives here.
+   ===================================================================== */
+
+/* ---------------- Hero: where the search bar used to be ---------------- */
+
+#spotlight {
+	flex: 1;
+	min-width: 0;
+	max-width: 520px;   /* same as a profile's anthem */
+	margin-left: auto;
+	text-align: center;
+}
+
+#spotlight[hidden],
+#spotlightInfo[hidden] {
+	display: none;
+}
+
+/* Holds the card's height while the song loads, so the page doesn't jump */
+#spotlightCard {
+	min-height: 98px;
+}
+
+/* YouTube asks for players to be at least 200px tall */
+#spotlightCard .profile-anthem-player[data-provider="youtube"] {
+	min-height: 200px;
+}
+
+#spotlightInfo {
+	margin-top: 12px;
+	padding: 4px 8px;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 16px;
+}
+
+#spotlightInfo:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+@media screen and (max-width: 774px) {
+	#spotlight {
+		flex: none;
+		width: 100%;
+		margin: 0 auto 24px;
+	}
+}
+
+/* ---------------- Modal ---------------- */
+
+/* Tabs: same as the profile page's */
+.spotlightTabs {
+	display: flex;
+	gap: 32px;
+	margin-bottom: 20px;
+	border-bottom: 1px solid #3a3a3a;
+}
+
+.spotlightTab {
+	position: relative;
+	padding: 0 8px 10px;
+	background: none;
+	border: none;
+	color: #ADADAD;
+	font-family: "Bebas Neue", sans-serif;
+	font-size: 24px;
+	letter-spacing: 0.02em;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+
+.spotlightTab[aria-selected="true"] {
+	color: #F9F976;
+}
+
+.spotlightTab[aria-selected="true"]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 3px;
+	background: #F9F976;
+	border-radius: 3px 3px 0 0;
+}
+
+.spotlightPanel[hidden] {
+	display: none;
+}
+
+/* The two lines above the Suggest form belong together */
+.crwdModal .spotlightPanel p.crwdModalText + p.crwdModalText {
+	margin-top: -12px;
+	color: #ADADAD;
+	font-size: 14px;
+}
+
+.spotlightPanel .crwdFormError {
+	margin-bottom: 12px !important;
+}
+
+.spotlightList {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.spotlightSong {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+	padding: 12px 14px;
+	background: #101010;
+	border: 1px solid #333;
+	border-radius: 9px;
+}
+
+.spotlightSongText {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 2px;
+	min-width: 0;
+}
+
+/* Song title: opens the link in a new tab, so people can listen before voting */
+.spotlightSongTitle {
+	color: #FFF;
+	font-size: 16px;
+	font-weight: 700;
+	text-decoration: underline;
+	overflow-wrap: anywhere;
+}
+
+.spotlightSongArtist,
+.spotlightNote {
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #ADADAD;
+	overflow-wrap: anywhere;
+}
+
+.spotlightNote {
+	list-style: none;
+}
+
+.spotlightSong .crwdChip {
+	flex-shrink: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	#spotlightInfo:hover {
+		text-decoration: underline;
+	}
+
+	.spotlightTab:not([aria-selected="true"]):hover {
+		color: #FFF;
+	}
+
+	.spotlightSongTitle:hover {
+		color: #62CBB8;
+	}
+}
+
+@media screen and (max-width: 535px) {
+	.spotlightTabs {
+		gap: 12px;
+	}
+
+	.spotlightTab {
+		padding: 0 4px 10px;
+		font-size: 21px;
+	}
+}
+
+/* Narrowest phones: all three tabs still fit on one line */
+@media screen and (max-width: 398px) {
+	.spotlightTabs {
+		gap: 4px;
+		justify-content: space-between;
+	}
+
+	.spotlightTab {
+		font-size: 19px;
+	}
+}

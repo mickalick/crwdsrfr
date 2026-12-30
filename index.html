@@ -11,6 +11,9 @@
 		<link rel="stylesheet" href="/css/crwd-event.css">
 		<link rel="stylesheet" href="/css/nav.css">
 		<link rel="stylesheet" href="/css/crwd-ui.css">
+		<!-- SRF Spotlight: the player card (shared with profiles), then its own styles -->
+		<link rel="stylesheet" href="/css/anthem.css">
+		<link rel="stylesheet" href="/css/spotlight.css">
 		<!-- Accounts: these scripts must stay in this order, before events.js -->
 		<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 		<script src="/js/crwd-core.js" defer></script>
@@ -20,6 +23,9 @@
 		<script src="/js/crwd-social.js" defer></script>
 		<script src="/js/crwd-event.js" defer></script>
 		<script src="/js/treatments.js" defer></script>
+		<!-- anthem.js draws the player card; spotlight.js uses it, so keep this order -->
+		<script src="/js/anthem.js" defer></script>
+		<script src="/js/spotlight.js" defer></script>
 		<link rel="shortcut icon" href="images/favicon.png">
 		<link rel="preconnect" href="https://fonts.googleapis.com">
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -109,78 +115,27 @@
 							<p>Updated Mondays and Thursdays.</p>
 							<p>Not seeing a venue or show? <a href="contact.html">Let us know.</a></p>
 						</div>
-						<div id="searchWrapper">
-							<input type="text" id="search" name="search" placeholder="Surf by show, venue, or act">
-							<button id="searchGo" type="button" aria-label="Search" onclick="applyFilters()"><span class="icon" id="ser"></span></button>
-							<button id="searchReset" type="button" aria-label="Clear search" onclick="resetSearch()"><span class="icon" id="clr"></span></button>
+						<!-- SRF Spotlight: the community's song of the week (js/spotlight.js) -->
+						<div id="spotlight">
+							<div id="spotlightCard" class="profile-anthem"></div>
+							<button type="button" id="spotlightInfo" class="crwdLinkButton" aria-haspopup="dialog" hidden>Vote on the next Spotlight</button>
 						</div>
 					</div>
 				</div>
 			</section>
 			<section id="calendar" class="page">
 				<div class="main">
-					<!-- Show History: the last two weeks of shows, on this same page (/?history; js/events.js) -->
-					<div id="calendarControls">
-						<div id="historyBar">
-							<div id="historyToggle" aria-label="Upcoming or past shows">
-								<a class="toggle-button active" id="historyToggleUpcoming" href="/" aria-current="page">Upcoming</a>
-								<a class="toggle-button" id="historyTogglePast" href="/?history">Past</a>
-							</div>
-
+					<!-- Search + Filters: same layout as the Board, Acts and Venues pages -->
+					<div id="calendarSearchBar">
+						<div id="searchWrapper">
+							<input type="text" id="search" name="search" placeholder="Surf by show, venue, or act">
+							<button id="searchGo" type="button" aria-label="Search" onclick="applyFilters()"><span class="icon" id="ser"></span></button>
+							<button id="searchReset" type="button" aria-label="Clear search" onclick="resetSearch()"><span class="icon" id="clr"></span></button>
 						</div>
-
-						<div id="calendarSettingsBar">
-							<button type="button" class="settings-toggle" id="calendarSettingsToggle" aria-label="Open Settings">
-								<span class="icon" id="set" aria-hidden="true"></span><span class="buttonLabel">View</span>
-							</button>
-
-							<div id="calendarSettings">
-								
-								<label for="calendarSortMethod" id="calendarSortLabel">Sort by:</label>
-								<select id="calendarSortMethod" name="sort-method">
-								  <option value="venue-name">Venue Name (A-Z)</option>
-								  <option value="show-title">Show Title (A-Z)</option>
-								  <option value="show-time">Show Time (Earliest First)</option>
-								  <option value="hype-count">Hype Count (Most First)</option>
-								</select>
-
-								<!-- Show History has its own sort (js/events.js swaps which one shows) -->
-								<label for="historySortMethod" id="historySortLabel">Sort by:</label>
-								<select id="historySortMethod" name="history-sort-method">
-								  <option value="time-desc">Show Time (Recent First)</option>
-								  <option value="time-asc">Show Time (Oldest First)</option>
-								  <option value="hype-count">Hype Count (Most First)</option>
-								</select>
-
-								<span id="calendarToggleLabel">Timeframe:</span>
-								<div id="calendarToggle" role="group" aria-labelledby="calendarToggleLabel">
-									<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
-										Day
-									</button>
-									<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
-										Week
-									</button>
-									<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
-										Month
-									</button>
-								</div>
-
-								<label class="checkbox-label" for="calendarShowGenres">
-									<input type="checkbox" id="calendarShowGenres" checked>
-									Display Genres (Beta)
-								</label>
-							</div>
-
-
-							<button type="button" class="filter-toggle" id="calendarFilterToggle" aria-label="Show Filters">
-								<span class="icon" id="fil" aria-hidden="true"></span><span class="buttonLabel">Filters</span>
-							</button>
-
-						</div>
-
+						<button type="button" class="filter-toggle" id="calendarFilterToggle" aria-label="Show Filters">
+							<span class="icon" id="fil" aria-hidden="true"></span><span class="buttonLabel">Filters</span>
+						</button>
 					</div>
-
-					<p id="historyIntro" hidden>Past includes the last two weeks of shows.<br/>Surf a recent show? Add it to your Show History with the + button.</p>
 
 					<div id="calendarFilterPanel">
 
@@ -259,6 +214,66 @@
 						<h2 id="activeFiltersLabel">Applied Filters:</h2>
 						<div id="activeFilters"></div>
 					</div>
+
+					<!-- Show History: the last two weeks of shows, on this same page (/?history; js/events.js) -->
+					<div id="calendarControls">
+						<div id="historyBar">
+							<div id="historyToggle" aria-label="Upcoming or past shows">
+								<a class="toggle-button active" id="historyToggleUpcoming" href="/" aria-current="page">Upcoming</a>
+								<a class="toggle-button" id="historyTogglePast" href="/?history">Past</a>
+							</div>
+
+						</div>
+
+						<div id="calendarSettingsBar">
+							<button type="button" class="settings-toggle" id="calendarSettingsToggle" aria-label="Open Settings">
+								<span class="icon" id="set" aria-hidden="true"></span><span class="buttonLabel">View</span>
+							</button>
+
+							<div id="calendarSettings">
+								
+								<label for="calendarSortMethod" id="calendarSortLabel">Sort by:</label>
+								<select id="calendarSortMethod" name="sort-method">
+								  <option value="venue-name">Venue Name (A-Z)</option>
+								  <option value="show-title">Show Title (A-Z)</option>
+								  <option value="show-time">Show Time (Earliest First)</option>
+								  <option value="hype-count">Hype Count (Most First)</option>
+								</select>
+
+								<!-- Show History has its own sort (js/events.js swaps which one shows) -->
+								<label for="historySortMethod" id="historySortLabel">Sort by:</label>
+								<select id="historySortMethod" name="history-sort-method">
+								  <option value="time-desc">Show Time (Recent First)</option>
+								  <option value="time-asc">Show Time (Oldest First)</option>
+								  <option value="hype-count">Hype Count (Most First)</option>
+								</select>
+
+								<span id="calendarToggleLabel">Timeframe:</span>
+								<div id="calendarToggle" role="group" aria-labelledby="calendarToggleLabel">
+									<button type="button" class="toggle-button active" id="calendarToggleDay" aria-label="Day View">
+										Day
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleWeek" aria-label="Week View">
+										Week
+									</button>
+									<button type="button" class="toggle-button" id="calendarToggleMonth" aria-label="Month View">
+										Month
+									</button>
+								</div>
+
+								<label class="checkbox-label" for="calendarShowGenres">
+									<input type="checkbox" id="calendarShowGenres" checked>
+									Display Genres (Beta)
+								</label>
+							</div>
+
+
+
+						</div>
+
+					</div>
+
+					<p id="historyIntro" hidden>Past includes the last two weeks of shows.<br/>Surf a recent show? Add it to your Show History with the + button.</p>
 
 					<h4 class="subHead"><span>All shows for:</span></h4>
 					<div class="calendarWrapper">

@@ -172,6 +172,12 @@
 	display: none;
 }
 
+/* Add a Song: only as wide as its label */
+.adminSection > .adminButton {
+	align-self: flex-start;
+	margin: 4px 0;
+}
+
 /* ---------------- Buttons (same as Settings) ---------------- */
 
 .adminButton {

@@ -1,0 +1,323 @@
+/*
+ * js/spotlight.js — SRF Spotlight: the community's song of the week (home page hero)
+ *
+ *   • The card: same click-to-play card as a profile's Anthem (js/anthem.js). Once it's playing,
+ *     nothing here touches it again, so only the listener (or leaving the page) can stop it.
+ *   • The modal: what the Spotlight is, with tabs for voting (members), suggesting a song (anyone)
+ *     and past Spotlights. Admins run it all from the Admin page's Spotlight tab (js/admin.js).
+ *
+ * Needs, loaded first: crwd-core.js, crwd-ui.js, anthem.js.
+ * Database side: the two spotlight migrations. Every rule is enforced there, not here.
+ * If the database has no song yet or can't be reached, the card uses data/spotlight.json instead.
+ *
+ * Anything people typed goes in with textContent, never innerHTML.
+ */
+(function () {
+	'use strict';
+
+	const NAME = 'SRF Spotlight';
+	const LOAD_TIMEOUT = 3000; // ms to wait on the database before using spotlight.json
+	const REOPEN_MS = 15 * 60 * 1000; // signed in within this long of trying to vote: reopen the modal
+
+	// Only players that start on the first click and play the whole song for everyone.
+	// Spotify and Apple Music need a second click, and only play a short preview unless you're signed in to them.
+	// (The database has the same rule: spotlight_key() in the migration.)
+	const PROVIDERS = ['youtube', 'soundcloud'];
+
+	const core = window.CrwdCore;
+	const ui = window.CrwdUI;
+	const box = document.getElementById('spotlight');
+	const cardEl = document.getElementById('spotlightCard');
+	const infoBtn = document.getElementById('spotlightInfo');
+	if (!box || !cardEl || !infoBtn) return;
+
+	const online = !!(core && core.enabled && ui);
+
+	// ---------------------------------------------------------------------
+	// The card
+	// ---------------------------------------------------------------------
+
+	function playable(url) {
+		const embed = anthemEmbed(url || '');
+		return !!embed && PROVIDERS.includes(embed.provider);
+	}
+
+	function drawCard(song) {
+		if (cardEl.querySelector('iframe')) return; // already playing: leave it alone
+		const ok = !!song && playable(song.url);
+		box.hidden = !ok && !online; // no song and no voting: nothing to show here
+		cardEl.hidden = !ok;
+		if (!ok) return;
+		renderAnthemCard(cardEl, song.url, [song.title, song.artist].filter(Boolean).join(' — '), NAME);
+	}
+
+	async function songFromDatabase() {
+		if (!online) return null;
+		const timeout = new Promise(resolve => setTimeout(() => resolve({ data: null }), LOAD_TIMEOUT));
+		const { data, error } = await Promise.race([core.sb.rpc('spotlight_current'), timeout]);
+		if (error) console.warn('[spotlight] could not load the song', error);
+		return (data && data[0]) || null;
+	}
+
+	async function songFromFile() {
+		try {
+			const res = await fetch('/data/spotlight.json');
+			return res.ok ? await res.json() : null;
+		} catch (e) {
+			return null;
+		}
+	}
+
+	async function loadCard() {
+		let song = null;
+		try { song = await songFromDatabase(); } catch (e) { console.warn('[spotlight]', e); }
+		drawCard(song || await songFromFile());
+	}
+
+	// ---------------------------------------------------------------------
+	// The modal
+	// ---------------------------------------------------------------------
+
+	let reopenBy = 0; // set when a signed-out person tries to vote
+
+	function openModal() {
+		ui.openDialog(buildModal, { size: 'wide', centered: true });
+	}
+
+	// Database calls: returns the data, or throws an Error whose message can be shown as-is
+	async function call(name, args) {
+		const { data, error } = await core.sb.rpc(name, args);
+		if (error) throw core.friendlyError(error);
+		return data;
+	}
+
+	const TABS = [['vote', 'Vote'], ['suggest', 'Suggest'], ['past', 'Past Spotlights']];
+
+	function buildModal(body, kit) {
+		const el = kit.el;
+
+		const heading = kit.title('SRF <em>Spotlight</em>');
+		heading.tabIndex = -1; // focus starts here, so phones don't open the keyboard
+		heading.setAttribute('data-autofocus', '');
+		body.append(
+			heading,
+			el('p', 'crwdModalText', 'Every week we feature one song at the top of the calendar, and the crowd helps choose it. Vote for the songs you want to hear next, or send in one of your own.')
+		);
+
+		// ---- Tabs (arrow keys move between them, like the Admin page's) ----
+		const bar = el('div', 'spotlightTabs');
+		bar.setAttribute('role', 'tablist');
+		bar.setAttribute('aria-label', 'Spotlight sections');
+		body.appendChild(bar);
+		const tabs = {}, panels = {};
+
+		function selectTab(name, focus) {
+			TABS.forEach(([key]) => {
+				const on = key === name;
+				tabs[key].setAttribute('aria-selected', on ? 'true' : 'false');
+				tabs[key].tabIndex = on ? 0 : -1;
+				panels[key].hidden = !on;
+			});
+			if (focus) tabs[name].focus();
+		}
+
+		TABS.forEach(([key, label], i) => {
+			const tab = tabs[key] = el('button', 'spotlightTab', label);
+			tab.type = 'button';
+			tab.id = 'spotlightTab-' + key;
+			tab.setAttribute('role', 'tab');
+			tab.setAttribute('aria-controls', 'spotlightPanel-' + key);
+			tab.addEventListener('click', () => selectTab(key));
+			tab.addEventListener('keydown', e => {
+				const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+				if (!step) return;
+				e.preventDefault();
+				selectTab(TABS[(i + step + TABS.length) % TABS.length][0], true);
+			});
+			bar.appendChild(tab);
+
+			const panel = panels[key] = el('div', 'spotlightPanel');
+			panel.id = 'spotlightPanel-' + key;
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', tab.id);
+			body.appendChild(panel);
+		});
+
+		buildVote(panels.vote, kit, () => selectTab('suggest', true));
+		buildSuggest(panels.suggest, kit);
+		buildPast(panels.past, kit);
+		selectTab('vote');
+	}
+
+	// Song title (opens the link in a new tab, so people can listen first) + the lines under it
+	function songText(el, song, details) {
+		const text = el('div', 'spotlightSongText');
+		const title = el('a', 'spotlightSongTitle', song.title);
+		if (playable(song.url)) { // only ever YouTube / SoundCloud links
+			title.href = song.url;
+			title.target = '_blank';
+			title.rel = 'noopener';
+			title.setAttribute('aria-label', 'Listen to ' + song.title + ' by ' + song.artist + ' (opens in a new tab)');
+		}
+		text.append(title, el('span', 'spotlightSongArtist', song.artist));
+		if (details) text.appendChild(el('span', 'spotlightNote', details));
+		return text;
+	}
+
+	// ---- Vote ----
+	async function buildVote(panel, kit, goSuggest) {
+		const el = kit.el;
+		const error = kit.errorBox();
+		const list = el('ul', 'spotlightList');
+		list.appendChild(el('li', 'spotlightNote', 'Loading songs…'));
+		panel.append(error, list);
+
+		let songs;
+		try {
+			songs = await call('spotlight_ballot');
+		} catch (e) {
+			list.replaceChildren(el('li', 'spotlightNote', 'Voting isn\'t available right now. Please try again later.'));
+			return;
+		}
+		list.replaceChildren(...songs.map(song => {
+			const row = el('li', 'spotlightSong');
+			row.append(songText(el, song), voteButton(el, song, msg => kit.showError(error, msg)));
+			return row;
+		}));
+		if (!songs.length) {
+			const go = el('button', 'crwdLinkButton', 'Suggest the first one');
+			go.type = 'button';
+			go.addEventListener('click', goSuggest);
+			const li = el('li', 'spotlightNote', 'No songs to vote on yet. ');
+			li.appendChild(go);
+			list.appendChild(li);
+		}
+	}
+
+	// Same look and behavior as the hype button (hypeButton in js/crwd-social.js): one click votes, another
+	// takes it back. The count changes right away, and goes back if the vote couldn't be saved.
+	function voteButton(el, song, showError) {
+		const btn = el('button', 'crwdChip crwdChipHype');
+		btn.type = 'button';
+		const count = el('span', 'crwdChipCount');
+		btn.append(el('span', 'icon iconHype'), count);
+		let busy = false;
+
+		function draw() {
+			count.textContent = song.votes > 0 ? song.votes : '';
+			btn.classList.toggle('isEmpty', !(song.votes > 0));
+			btn.classList.toggle('isActive', song.voted);
+			btn.setAttribute('aria-pressed', song.voted ? 'true' : 'false');
+			btn.setAttribute('aria-label', (song.voted ? 'Remove your vote for ' : 'Vote for ') + song.title + ' (' + song.votes + (song.votes === 1 ? ' vote)' : ' votes)'));
+		}
+
+		btn.addEventListener('click', async () => {
+			if (!core.user) reopenBy = Date.now() + REOPEN_MS; // come back here after signing in
+			if (!ui.requireSignIn() || busy) return;
+			busy = true;
+			showError('');
+			const was = { votes: song.votes, voted: song.voted };
+			song.voted = !was.voted;
+			song.votes += was.voted ? -1 : 1;
+			draw();
+			btn.classList.toggle('isPopping', song.voted);
+			try {
+				song.votes = await call('vote_spotlight_song', { p_song: song.id, p_voting: song.voted }); // the real count
+			} catch (e) {
+				Object.assign(song, was);
+				showError(e.message);
+			}
+			busy = false;
+			draw();
+		});
+		btn.addEventListener('animationend', () => btn.classList.remove('isPopping'));
+		draw();
+		return btn;
+	}
+
+	// ---- Suggest ----
+	function buildSuggest(panel, kit) {
+		const el = kit.el;
+		panel.append(
+			el('p', 'crwdModalText', 'Any song is welcome, but we favor local acts and acts with a show coming up around Cleveland.'),
+			el('p', 'crwdModalText', 'No account needed. We check each song before it goes up for a vote.')
+		);
+		const form = el('form', 'crwdForm');
+		form.noValidate = true;
+		const title = kit.field({ label: 'Song', name: 'spotlight-title', maxLength: 100, autocomplete: 'off' });
+		const artist = kit.field({ label: 'Artist', name: 'spotlight-artist', maxLength: 100, autocomplete: 'off' });
+		const link = kit.field({ label: 'Link', name: 'spotlight-link', type: 'url', maxLength: 300, autocomplete: 'off', hint: 'YouTube or SoundCloud' });
+		const error = kit.errorBox();
+		const sent = el('p', 'crwdNotice', 'Thanks! We\'ll take a listen, then put it up for a vote.');
+		sent.setAttribute('role', 'status');
+		const send = kit.submitButton('Send it in');
+		form.append(title.wrap, artist.wrap, link.wrap, error, send);
+		panel.appendChild(form);
+
+		form.addEventListener('submit', async e => {
+			e.preventDefault();
+			sent.remove();
+			const song = {
+				p_title: title.input.value.trim(),
+				p_artist: artist.input.value.trim(),
+				p_url: link.input.value.trim()
+			};
+			if (!song.p_title || !song.p_artist) {
+				kit.showError(error, 'Add the song and the artist.');
+				(song.p_title ? artist : title).input.focus();
+				return;
+			}
+			if (!playable(song.p_url)) {
+				kit.showError(error, 'Add a YouTube or SoundCloud link to the song.');
+				link.input.focus();
+				return;
+			}
+			kit.showError(error, '');
+			kit.setBusy(send, true, 'Sending…');
+			try {
+				await call('suggest_spotlight_song', song);
+				form.reset();
+				form.insertBefore(sent, send);
+			} catch (ex) {
+				kit.showError(error, ex.message);
+			}
+			kit.setBusy(send, false, 'Send it in');
+		});
+	}
+
+	// ---- Past Spotlights ----
+	async function buildPast(panel, kit) {
+		const el = kit.el;
+		const list = el('ul', 'spotlightList');
+		list.appendChild(el('li', 'spotlightNote', 'Loading songs…'));
+		panel.appendChild(list);
+		try {
+			const songs = await call('spotlight_past');
+			list.replaceChildren(...songs.map(song => {
+				const row = el('li', 'spotlightSong');
+				const day = new Date(song.featured_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+				row.appendChild(songText(el, song, day + (song.votes > 0 ? ' · ' + song.votes + (song.votes === 1 ? ' vote' : ' votes') : '')));
+				return row;
+			}));
+			if (!songs.length) list.appendChild(el('li', 'spotlightNote', 'Nothing here yet. Once a new song takes over, the last one moves here.'));
+		} catch (e) {
+			list.replaceChildren(el('li', 'spotlightNote', 'Past Spotlights couldn\'t load right now.'));
+		}
+	}
+
+	// ---------------------------------------------------------------------
+	// Start
+	// ---------------------------------------------------------------------
+
+	if (online) {
+		infoBtn.hidden = false;
+		infoBtn.addEventListener('click', openModal);
+		// Signed in after trying to vote: bring the modal back
+		core.onChange(state => {
+			if (!state.user || Date.now() > reopenBy) return;
+			reopenBy = 0;
+			if (!core.needsUsername()) openModal(); // (that one shows its own "pick a username" modal)
+		});
+	}
+	loadCard();
+})();

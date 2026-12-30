@@ -4,13 +4,15 @@
               change your mind on recently reviewed ones
      Reports: open reports with what they're about; remove the post/comment,
               dismiss, or mark reviewed
+     Spotlight: the home page's song of the week. Review suggested songs, pick the
+              current one, add or fix songs, and keep the list of past ones
 
    Needs (loaded before this file): supabase-js, crwd-core.js, nav.js, crwd-ui.js,
    board.js (data helpers), and crwd-post.js for previews (falls back to a simple
    preview without it).
 
    Only admins get anything back: the database checks every read and action
-   (moderate_post, admin_reports, the delete/update policies). This page just
+   (moderate_post, admin_reports, the spotlight functions, the delete/update policies). This page just
    hides itself from everyone else.
 
    Looks and works like the Settings & Privacy page: same tabs (#reports in the
@@ -27,7 +29,8 @@
 		+ 'venue_id, venue_name, show_date, act_ids, act_names, credit, created_at, reviewed_at';
 	const REVIEWED_LIMIT = 20;
 
-	const TABS = ['posts', 'reports'];
+	const TABS = ['posts', 'reports', 'spotlight'];
+	const TAB_LABEL = { posts: 'Posts', reports: 'Reports', spotlight: 'Spotlight' };
 	const TYPE_LABEL = { shot: 'Shot', gallery: 'Gallery', discussion: 'Discussion' };
 	const DEST_LABEL = { board: 'Board', profile: 'Profile only' };
 	const REASON_LABEL = {
@@ -44,13 +47,18 @@
 		content: byId('adminContent'),
 		refresh: byId('adminRefresh'),
 		status: byId('adminStatus'),
-		tabs: { posts: byId('adminTabPosts'), reports: byId('adminTabReports') },
-		panels: { posts: byId('adminPanelPosts'), reports: byId('adminPanelReports') },
+		tabs: { posts: byId('adminTabPosts'), reports: byId('adminTabReports'), spotlight: byId('adminTabSpotlight') },
+		panels: { posts: byId('adminPanelPosts'), reports: byId('adminPanelReports'), spotlight: byId('adminPanelSpotlight') },
 		pending: byId('adminPending'),
 		reviewed: byId('adminReviewed'),
 		reportsHeading: byId('adminReportsHeading'),
 		showClosed: byId('adminShowClosed'),
-		reportList: byId('adminReportList')
+		reportList: byId('adminReportList'),
+		spotAdd: byId('adminSpotAdd'),
+		spot: {
+			current: byId('adminSpotCurrent'), pending: byId('adminSpotPending'), voting: byId('adminSpotVoting'),
+			past: byId('adminSpotPast'), rejected: byId('adminSpotRejected')
+		}
 	};
 
 	let context = null;          // { venueLookup, genreMeta, actsList } for previews
@@ -123,7 +131,7 @@
 
 	// "Posts (3)" — like the Lineup's section counts. Nothing waiting: just "Posts".
 	function setCount(name, n) {
-		els.tabs[name].textContent = (name === 'posts' ? 'Posts' : 'Reports') + (n ? ' (' + n + ')' : '');
+		els.tabs[name].textContent = TAB_LABEL[name] + (n ? ' (' + n + ')' : '');
 	}
 
 	// Where a post lives on the site
@@ -170,7 +178,7 @@
 	}
 
 	// ---------------------------------------------------------------------------
-	// Tabs (Posts is the page's address; Reports is #reports)
+	// Tabs (Posts is the page's address; the others are #reports and #spotlight)
 	// ---------------------------------------------------------------------------
 	function selectTab(name, focus) {
 		if (TABS.indexOf(name) === -1) name = 'posts';
@@ -218,7 +226,7 @@
 		say('');
 		els.refresh.disabled = true;
 		els.refresh.textContent = 'Refreshing…';
-		await Promise.all([loadPosts(), loadReports()]);
+		await Promise.all([loadPosts(), loadReports(), loadSpotlight()]);
 		els.refresh.disabled = false;
 		els.refresh.textContent = 'Refresh';
 	}
@@ -607,6 +615,173 @@
 			});
 		});
 	}
+
+	// ---------------------------------------------------------------------------
+	// Spotlight
+	// ---------------------------------------------------------------------------
+	const SPOT_EMPTY = {
+		current: 'No Spotlight yet. Pick one from the songs up for a vote.',
+		pending: 'All caught up. Nothing is waiting for review.',
+		voting: 'Nothing to vote on yet. Add a song to get it going.',
+		past: 'Nothing here yet. Songs move here when you pick a new one.',
+		rejected: 'Nothing rejected.'
+	};
+
+	let favored = null; // { local: Set of names, shows: [{ title, names }] }, for the Local Act / Upcoming Show tags
+
+	// Names as they're compared: "The Linda Lindas!" and "linda lindas" are the same act
+	function nameKey(name) {
+		return String(name || '').toLowerCase().replace(/['’]/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim().replace(/^the /, '');
+	}
+
+	async function loadFavored() {
+		if (favored) return;
+		const get = (url) => fetch(url).then((res) => (res.ok ? res.json() : null)).catch(() => null);
+		const [acts, calendar] = await Promise.all([get('/data/acts.json'), get('/data/events.json')]);
+		const now = new Date();
+		const today = [now.getFullYear(), String(now.getMonth() + 1).padStart(2, '0'), String(now.getDate()).padStart(2, '0')].join('-');
+		favored = {
+			// acts.json: { id: { name, aliases, local: 'yes' | 'no' | 'TODO', … } }
+			local: new Set(Object.values(acts || {})
+				.filter((a) => a.local === 'yes')
+				.flatMap((a) => [a.name].concat(a.aliases || []))
+				.map(nameKey).filter(Boolean)),
+			shows: ((calendar && calendar.events) || [])
+				.filter((e) => e.date >= today)
+				.map((e) => ({ title: ' ' + nameKey(e.title) + ' ', names: (e.performers || []).map((p) => nameKey(p && p.name)) }))
+		};
+	}
+
+	function isLocal(artist) {
+		return !!favored && favored.local.has(nameKey(artist));
+	}
+
+	// Listed as a performer, or named in a show's title (very short names would match by accident)
+	function hasShow(artist) {
+		const key = nameKey(artist);
+		return !!favored && !!key && favored.shows.some((s) => s.names.includes(key) || (key.length > 3 && s.title.includes(' ' + key + ' ')));
+	}
+
+	async function loadSpotlight() {
+		const [{ data, error }] = await Promise.all([core.sb.rpc('admin_spotlight_songs'), loadFavored()]);
+		if (error) {
+			Object.values(els.spot).forEach((list) => list.replaceChildren());
+			els.spot.current.replaceChildren(errorNote('Spotlight songs couldn\'t load: ' + friendly(error)));
+			return;
+		}
+		const songs = data || [];                         // oldest first
+		const by = (status) => songs.filter((s) => s.status === status);
+		const newest = (key) => (a, b) => new Date(b[key] || 0) - new Date(a[key] || 0);
+		const featured = by('featured').sort(newest('featured_at'));
+		const groups = {
+			current: featured.slice(0, 1),
+			pending: by('pending'),
+			voting: by('approved').sort((a, b) => b.votes - a.votes), // ties stay oldest first, like the modal
+			past: featured.slice(1),
+			rejected: by('rejected').sort(newest('reviewed_at'))
+		};
+		Object.keys(groups).forEach((group) => {
+			els.spot[group].replaceChildren(...groups[group].map((song) => songCard(song, group)));
+			if (!groups[group].length) els.spot[group].appendChild(emptyNote(SPOT_EMPTY[group]));
+		});
+		setCount('spotlight', groups.pending.length);
+	}
+
+	function songCard(song, group) {
+		const card = el('article', 'adminCard');
+		const body = el('div', 'adminCardBody');
+
+		const tags = el('div', 'adminTags');
+		if (isLocal(song.artist)) tags.appendChild(tag('Local Act', 'Good'));
+		if (hasShow(song.artist)) tags.appendChild(tag('Upcoming Show', 'Reason'));
+		if (tags.children.length) body.appendChild(tags);
+
+		body.appendChild(el('h3', 'adminCardTitle', song.title));
+		body.appendChild(el('p', 'adminCardMeta', song.artist));
+		body.appendChild(el('p', 'adminCardMeta', [
+			group === 'current' || group === 'past' ? 'Featured ' + postedAt(song.featured_at) : 'Sent in ' + postedAt(song.created_at),
+			song.submitted_by_username ? 'from @' + song.submitted_by_username : 'no account',
+			group === 'pending' ? '' : song.votes + (song.votes === 1 ? ' vote' : ' votes')
+		].filter(Boolean).join(' · ')));
+
+		const actions = el('div', 'adminActions');
+		const err = cardError();
+		const act = (label, kind, fn, args, done) => actions.appendChild(
+			button(label, kind, () => songAction(card, err, fn, Object.assign({ p_song: song.id }, args), done + ' “' + song.title + '”')));
+
+		if (group === 'pending') {
+			act('Approve', '', 'review_spotlight_song', { p_decision: 'approved' }, 'Approved');
+			act('Reject', 'isDanger', 'review_spotlight_song', { p_decision: 'rejected' }, 'Rejected');
+		} else if (group === 'voting') {
+			act('Make Spotlight', '', 'feature_spotlight_song', {}, 'The Spotlight is now');
+			act('Reject', 'isDanger', 'review_spotlight_song', { p_decision: 'rejected' }, 'Rejected');
+		} else if (group === 'rejected') {
+			act('Approve Instead', '', 'review_spotlight_song', { p_decision: 'approved' }, 'Approved');
+		} else {
+			act('Move Back to Voting', '', 'unfeature_spotlight_song', {}, 'Back up for a vote:');
+		}
+		actions.appendChild(link('Listen', song.url, true)); // the database only accepts YouTube and SoundCloud links
+		actions.appendChild(linkButton('Edit', () => editSong(song)));
+
+		body.append(actions, err);
+		card.appendChild(body);
+		return card;
+	}
+
+	async function songAction(card, err, fn, args, done) {
+		const list = card.parentNode;
+		card.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+		err.textContent = '';
+		const { error } = await core.sb.rpc(fn, args);
+		if (error) {
+			card.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+			err.textContent = friendly(error);
+			return;
+		}
+		await loadSpotlight();
+		say(done);
+		// Keep keyboard users in the list they were working through
+		const next = list.querySelector('button');
+		if (next) next.focus({ preventScroll: true });
+	}
+
+	// Add a song (straight up for a vote), or fix one's details
+	function editSong(song) {
+		window.CrwdUI.openDialog((body, kit) => {
+			body.appendChild(kit.title(song ? 'Edit <em>song</em>' : 'Add a <em>song</em>'));
+			if (!song) body.appendChild(kit.el('p', 'crwdModalText', 'It goes up for a vote right away.'));
+			const form = kit.el('form', 'crwdForm');
+			form.noValidate = true;
+			const title = kit.field({ label: 'Song', name: 'title', maxLength: 100, autocomplete: 'off', value: song && song.title });
+			const artist = kit.field({ label: 'Artist', name: 'artist', maxLength: 100, autocomplete: 'off', value: song && song.artist });
+			const url = kit.field({ label: 'Link', name: 'url', type: 'url', maxLength: 300, autocomplete: 'off', value: song && song.url, hint: 'YouTube or SoundCloud' });
+			const err = kit.errorBox();
+			const label = song ? 'Save' : 'Add Song';
+			const save = kit.submitButton(label);
+			form.append(title.wrap, artist.wrap, url.wrap, err, save);
+			body.appendChild(form);
+
+			form.addEventListener('submit', async (e) => {
+				e.preventDefault();
+				kit.showError(err, '');
+				kit.setBusy(save, true, 'Saving…');
+				const name = title.input.value.trim();
+				const { error } = await core.sb.rpc('admin_save_spotlight_song', {
+					p_song: song ? song.id : null, p_title: name, p_artist: artist.input.value.trim(), p_url: url.input.value.trim()
+				});
+				if (error) {
+					kit.setBusy(save, false, label);
+					kit.showError(err, friendly(error));
+					return;
+				}
+				kit.close();
+				await loadSpotlight();
+				say((song ? 'Saved' : 'Added') + ' “' + name + '”');
+			});
+		});
+	}
+
+	els.spotAdd.addEventListener('click', () => editSong(null));
 
 	// ---------------------------------------------------------------------------
 	// Start

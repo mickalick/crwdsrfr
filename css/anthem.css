@@ -1,0 +1,136 @@
+/* =====================================================================
+   css/anthem.css — the click-to-play song card drawn by js/anthem.js
+   Used by profiles (Anthem, imported by profile.css) and the home page
+   (SRF Spotlight, linked in index.html).
+   ===================================================================== */
+
+/* ---------------- Anthem card (click to play) ---------------- */
+
+
+.profile-anthem { max-width: 520px; }
+.profile-anthem[hidden] { display: none; }   /* see technical note: [hidden] vs display rules */
+
+.profile-anthem-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 14px 18px 14px 14px;
+  background: #101010;
+  border: 1px solid #2a2a2a;
+  border-radius: 9px;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+}
+.profile-anthem-card:hover,
+.profile-anthem-card:focus-visible {
+  border-color: #62CBB8;
+  outline: none;
+}
+
+/* Yellow play button */
+.profile-anthem-play {
+  position: relative;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #F9F976;
+  transition: transform 0.15s ease;
+}
+.profile-anthem-play::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 54%;
+  transform: translate(-50%, -50%);
+  border-left: 15px solid #101010;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+.profile-anthem-card:hover .profile-anthem-play,
+.profile-anthem-card:focus-visible .profile-anthem-play { transform: scale(1.06); }
+
+/* Text */
+.profile-anthem-text {
+  flex: 1;
+  min-width: 0;   /* lets long titles truncate instead of stretching the card */
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.profile-anthem-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #62CBB8;
+}
+.profile-anthem-song {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.profile-anthem-artist {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: #a8a8a8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Equalizer bars: resting, then they bounce on hover */
+.profile-anthem-bars {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+}
+.profile-anthem-bars i {
+  width: 4px;
+  height: var(--h);
+  background: linear-gradient(to top, #9BE58F 0%, #F9F976 50%, #B42318 100%) bottom / 100% 28px no-repeat;
+  border-radius: 2px;
+  opacity: 0.35;
+  transition: opacity 0.15s ease;
+}
+.profile-anthem-bars i:nth-child(1) { --h: 40%; }
+.profile-anthem-bars i:nth-child(2) { --h: 85%; animation-delay: -0.3s; }
+.profile-anthem-bars i:nth-child(3) { --h: 60%; animation-delay: -0.6s; }
+.profile-anthem-bars i:nth-child(4) { --h: 100%; animation-delay: -0.15s; }
+.profile-anthem-bars i:nth-child(5) { --h: 50%; animation-delay: -0.45s; }
+
+.profile-anthem-card:hover .profile-anthem-bars i,
+.profile-anthem-card:focus-visible .profile-anthem-bars i {
+  opacity: 0.9;
+  animation: profile-anthem-bounce 0.9s ease-in-out infinite alternate;
+}
+@keyframes profile-anthem-bounce {
+  from { height: 20%; }
+  to   { height: var(--h); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-anthem-bars i { animation: none !important; }
+}
+@media (max-width: 400px) {
+  .profile-anthem-bars { display: none; }
+}
+
+/* The real player, swapped in on click */
+.profile-anthem-player {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-radius: 9px;
+  background: #101010;
+}
+.profile-anthem-player[data-provider="youtube"] { aspect-ratio: 16 / 9; }

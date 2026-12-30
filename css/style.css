@@ -256,61 +256,60 @@ footer a {
 	margin-right: 60px;
 }
 
+/* Search + Filters row: same numbers as #boardSettingsBar in board.css */
+#calendarSearchBar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	margin-bottom: 24px;
+}
+
 #searchWrapper {
 	position: relative;
 	display: inline-flex;
-	width: 52%;
+	width: 75%;
+	max-width: 825px;
 	height: 70px;
 }
 
 #search {
 	width: 100%;
-	min-height: 70px;
+	min-height: 60px;
 	background-color: #101010;
-	border: 3px solid #62CBB8;
+	border: 3px solid #333;
 	border-radius: 9px;
 	font-family: "Plus Jakarta Sans", sans-serif;
-  font-optical-sizing: auto;
-  font-size: 16px;
-  padding-right: 60px;
+	font-optical-sizing: auto;
+	font-size: 16px;
+	padding-right: 60px;
+}
+
+#search:focus {
+	border-color: #62CBB8;
 }
 
 #searchWrapper.hasValue #search {
 	border: 3px solid #F9F976;
 }
 
-#searchGo {
-  height: 100%;
-  position: absolute;
-  right: 16px;
-  top: 4px;
-  background: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-}
-
-#searchReset {
-	display: none;
-}
-
-#searchWrapper.hasValue #searchGo {
-	display: none;
-}
-
+#searchGo,
 #searchWrapper.hasValue #searchReset {
 	height: 100%;
-  position: absolute;
-  right: 16px;
-  top: 4px;
-  background: none;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
+	position: absolute;
+	right: 16px;
+	background: none;
+	border: none;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+#searchReset,
+#searchWrapper.hasValue #searchGo {
+	display: none;
 }
 
 #searchGo .icon, #searchReset .icon {
@@ -357,22 +356,23 @@ footer a {
 #calendarControls {
 	display: flex;
 	flex-direction: row;
+	align-items: center;
 	justify-content: space-between;
+	margin-top: 20px;
 	margin-bottom: 32px;
 }
 
 #calendarSettingsBar {
 	display: flex;
-	flex-direction: row;
-	gap: 24px;
 	position: relative;
+	margin-right: 6%; /* lines up with the Filters button above; same as .boardViewMenu */
 }
 
 #calendarSettings {
 	display: none;
 	position: absolute;
 	top: calc(100% + 8px);
-  	right: 25%;
+	right: 0;
 	background: #F9F976;
 	border-radius: 9px;
 	min-width: 280px;
@@ -456,7 +456,7 @@ footer a {
 	letter-spacing: 0.05em;
 	padding: 12px 16px;
 	border-radius: 9px;
-	border: none;
+	border: 1px solid transparent; /* holds the open state's border, so nothing shifts */
 	color: #FFFFFF;
 	background: transparent;
 	cursor: pointer;
@@ -588,7 +588,7 @@ footer a {
 }
 
 
-#calendarSettingsBar .filter-toggle {
+#calendarSearchBar .filter-toggle {
 	font-family: "Plus Jakarta Sans", sans-serif;
 	font-size: 16px;
 	letter-spacing: 0.05em;
@@ -601,18 +601,19 @@ footer a {
 	display: inline-flex;
 	align-items: center;
 	gap: 8px;
+	margin-right: 6%; /* #calendarSettingsBar (View) uses the same margin at every width */
 }
 
-#calendarSettingsBar .filter-toggle .icon{
+#calendarSearchBar .filter-toggle .icon{
 	width: 32px;
 	height: 32px;
 }
 
-#calendarSettingsBar .filter-toggle.active #fil {
+#calendarSearchBar .filter-toggle.active #fil {
 	background-color: #F9F976 !important;
 }
 
-#calendarSettingsBar .filter-toggle.active {
+#calendarSearchBar .filter-toggle.active {
 	border: 1px solid #F9F976;
 	color: #F9F976;
 }
@@ -2020,7 +2021,7 @@ body:not(.isHistory) #historySortMethod {
 		background-color: #F9F976;
 	}
 
-	#calendarSettingsBar .filter-toggle:hover {
+	#calendarSearchBar .filter-toggle:hover {
 		color: #F9F976 !important;
 	}
 
@@ -2109,11 +2110,11 @@ body:not(.isHistory) #historySortMethod {
 
 }
 
-/*@media screen and (max-width:984px){
-
-	
-
-}*/
+@media screen and (max-width:984px){
+	#calendarSearchBar .filter-toggle, #calendarSettingsBar {
+		margin-right: 3%;
+	}
+}
 
 @media screen and (max-width:774px){
 	p{
@@ -2132,9 +2133,12 @@ body:not(.isHistory) #historySortMethod {
 		text-align: center;
 	}
 
-	#searchWrapper {
-		width: 100%;
-		margin-bottom: 40px;
+	#calendarFilterToggle {
+		margin-top: 4px;
+	}
+
+	#calendarSearchBar .filter-toggle, #calendarSettingsBar {
+		margin-right: 6%;
 	}
 
 	#navArrows li {
@@ -2154,21 +2158,6 @@ body:not(.isHistory) #historySortMethod {
 	#calendar {
 		margin-top: 0;
 	}
-
-	#calendarControls {
-		flex-direction: column;
-		gap: 16px;
-		align-items: center;
-	}
-
-	#calendarSettingsBar {
-		width: 100%;
-		justify-content: space-between;
-	}
-
-	#calendarSettings {
-		right: revert;
-	}
 }
 
 @media screen and (max-width:535px){
@@ -2182,11 +2171,34 @@ body:not(.isHistory) #historySortMethod {
 		width: 120px;
 	}
 
-	#calendarSettings {
-		width: 100%;
+	#search {
+		font-size: 14px;
+		padding-right: 32px;
 	}
 
-	#calendarSettingsBar .settings-toggle, #calendarSettingsBar .filter-toggle {
+	#searchGo .icon, #searchReset .icon {
+		width: 32px;
+		height: 32px;
+	}
+
+	#searchGo, #searchWrapper.hasValue #searchReset {
+		top: 0;
+		right: 8px;
+	}
+
+	#searchWrapper {
+		width: 72%;
+	}
+
+	#calendarSearchBar .filter-toggle {
+		padding: 12px 8px; /* icon lines up with the View icon below it */
+	}
+
+	#calendarSearchBar .filter-toggle, #calendarSettingsBar {
+		margin-right: 2%;
+	}
+
+	#calendarSettingsBar .settings-toggle {
 		font-size: 14px;
 		padding: 8px;
 	}
@@ -2346,6 +2358,11 @@ body:not(.isHistory) #historySortMethod {
 
 	#currentSelector {
 		width: 40px;
+	}
+
+	/* Room for the View button beside it on the narrowest phones */
+	#historyToggle .toggle-button {
+		min-width: 0;
 	}
 
 	.eventName {

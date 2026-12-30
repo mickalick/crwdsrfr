@@ -84,7 +84,8 @@ function setAnthemVolume(iframe, provider) {
 
 // Renders the placeholder card into `container`; the real player loads only on click.
 // link = profile.anthem_url, title = profile.anthem_title ("Song — Artist")
-function renderAnthemCard(container, link, title) {
+// name = the small heading on the card; the home page passes "SRF Spotlight"
+function renderAnthemCard(container, link, title, name = 'Anthem') {
   const embed = anthemEmbed(link || '');
   container.replaceChildren();
   container.hidden = !embed;
@@ -96,7 +97,7 @@ function renderAnthemCard(container, link, title) {
 
   // "Song — Artist" (also accepts " - " or " – ")
   const parts = (title || '').split(/\s+[—–-]\s+/);
-  const song = parts[0] || 'Play anthem';
+  const song = parts[0] || 'Play ' + name;
   const artist = parts.slice(1).join(' — ');
 
   // Static markup only; user text goes in via textContent below (never innerHTML)
@@ -111,11 +112,11 @@ function renderAnthemCard(container, link, title) {
       '<span class="profile-anthem-artist"></span>' +
     '</span>' +
     '<span class="profile-anthem-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>';
-  card.querySelector('.profile-anthem-label').textContent = 'Anthem';
+  card.querySelector('.profile-anthem-label').textContent = name;
   card.querySelector('.profile-anthem-song').textContent = song;
   const artistEl = card.querySelector('.profile-anthem-artist');
   if (artist) artistEl.textContent = artist; else artistEl.remove();
-  card.setAttribute('aria-label', 'Play anthem: ' + (title || song) + ' on ' + label);
+  card.setAttribute('aria-label', 'Play ' + name + ': ' + (title || song) + ' on ' + label);
 
   card.addEventListener('click', function () {
     // YouTube and SoundCloud can start playing right away; Spotify and Apple
@@ -131,7 +132,7 @@ function renderAnthemCard(container, link, title) {
     iframe.src = src;
     if (embed.provider !== 'youtube') iframe.style.height = embed.height + 'px';
     iframe.allow = 'autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture';
-    iframe.title = 'Anthem: ' + (title || song);
+    iframe.title = name + ': ' + (title || song);
     setAnthemVolume(iframe, embed.provider);
     container.replaceChildren(iframe);
   }, { once: true });
