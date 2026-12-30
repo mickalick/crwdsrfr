@@ -1530,63 +1530,63 @@ span.flatpickr-weekday {
 
 
 
-.wave-top {  
-  height: 5px;
-  background-color: #222222;
-  position: relative;
+/* Wavy dividers, drawn with gradients (no images).
+   Each wave edge is two repeating circles: one draws the peaks, one draws the dips. */
+.wave,
+.wave-footer {
+	--w: 7;   /* quarter of a wave's length, in px (7 = one wave every 28px) */
+	--a: 1;   /* half of a wave's height, in px (1 = 2px from peak to dip) */
+	--r: calc((var(--w) * var(--w) + var(--a) * var(--a)) / (2 * var(--a))); /* circle size, from the two above */
+	--in: calc(var(--r) * 1px - 0.35px);  /* the 0.7px between these two smooths the edge */
+	--out: calc(var(--r) * 1px + 0.35px);
+	--peakY: calc((var(--r) + 1) * 1px);
+	--dipY: calc((var(--a) - var(--r)) * 1px);
+	--peakSize: calc(var(--w) * 4px) calc(var(--r) * 2px + 4px);
+	--x: calc(var(--w) * 2px);
+	background-repeat: repeat-x;
 }
 
-.wave-top::before {   
-  content: "";
-  width: 100%;
-  height: 3px;
-  position: absolute;
-  bottom: -0.3%;
-  left: 0;
-  background-size: auto;
-  background-repeat: repeat no-repeat;
-  background-position: 22vw bottom;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1200 134' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0 1C19.5523 3 32.2291 5 51.5 9C104.5 19 200 43 300 65C400 88 500 111 600 102C700 93 800 53 900 30C987.526 5 1085.36 -1 1150 0C1169.54 -1 1180.49 0 1200 1V134H1150C1100 134 1000 134 900 134C800 134 700 134 600 134C500 134 400 134 300 134C200 134 100 134 50 134H0V1.98128Z' fill='%23f9f976'/></svg>");
+/* Yellow line: a yellow wave with a page-colored wave 5px below it */
+.wave {
+	--line: #F9F976;
+	--page: #222;
+	height: 14px;
+	margin-bottom: 20px;
+	background-image:
+		radial-gradient(circle at 50% var(--peakY), var(--page) var(--in), transparent var(--out)),
+		radial-gradient(circle at 50% var(--dipY), transparent var(--in), var(--page) var(--out) calc(var(--r) * 1px + 10px), transparent 0),
+		radial-gradient(circle at 50% var(--peakY), transparent calc(var(--r) * 1px - 6px), var(--line) 0 var(--in), transparent var(--out)),
+		radial-gradient(circle at 50% var(--dipY), transparent var(--in), var(--line) var(--out) calc(var(--r) * 1px + 6px), transparent 0);
+	background-size:
+		var(--peakSize),
+		calc(var(--w) * 4px) 14px,
+		var(--peakSize),
+		calc(var(--w) * 4px) 10px;
+	background-position:
+		var(--x) 5px,
+		0 calc(var(--a) * 1px + 6px),
+		var(--x) 0,
+		0 calc(var(--a) * 1px + 1px);
 }
 
-.wave-bottom {  
-  height: 5px;
-  background-color: #f9f976;
-  position: relative;
-  margin-bottom: 24px;
+/* Top edge of the footer */
+.wave-footer {
+	--w: 18;
+	--a: 3;
+	--fill: #101010;
+	height: 10px;
+	margin-bottom: -2px; /* tucks under the footer, so no gap can show between them */
+	background-image:
+		radial-gradient(circle at 50% var(--peakY), var(--fill) var(--in), transparent var(--out)),
+		radial-gradient(circle at 50% var(--dipY), transparent var(--in), var(--fill) var(--out) calc(var(--r) * 1px + 12px), transparent 0);
+	background-size:
+		var(--peakSize),
+		calc(var(--w) * 4px) 20px;
+	background-position:
+		var(--x) 0,
+		0 calc(var(--a) * 1px + 1px);
 }
 
-.wave-bottom::before {   
-  content: "";
-  width: 100%;
-  height: 3px;
-  position: absolute;
-  bottom: -0.3%;
-  left: 0;
-  background-size: auto;
-  background-repeat: repeat no-repeat;
-  background-position: 22vw bottom;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1200 134' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0 1C19.5523 3 32.2291 5 51.5 9C104.5 19 200 43 300 65C400 88 500 111 600 102C700 93 800 53 900 30C987.526 5 1085.36 -1 1150 0C1169.54 -1 1180.49 0 1200 1V134H1150C1100 134 1000 134 900 134C800 134 700 134 600 134C500 134 400 134 300 134C200 134 100 134 50 134H0V1.98128Z' fill='%23222222'/></svg>");
-}
-
-.wave-footer {  
-  height: 5px;
-  background-color: #222222;
-  position: relative;
-}
-
-.wave-footer::before {   
-  content: "";
-  width: 100%;
-  height: 8px;
-  position: absolute;
-  bottom: -0.3%;
-  left: 0;
-  background-size: auto;
-  background-repeat: repeat no-repeat;
-  background-position: 22vw bottom;
-  background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 1200 134' fill='none' xmlns='http://www.w3.org/2000/svg'><path d='M0 1C19.5523 3 32.2291 5 51.5 9C104.5 19 200 43 300 65C400 88 500 111 600 102C700 93 800 53 900 30C987.526 5 1085.36 -1 1150 0C1169.54 -1 1180.49 0 1200 1V134H1150C1100 134 1000 134 900 134C800 134 700 134 600 134C500 134 400 134 300 134C200 134 100 134 50 134H0V1.98128Z' fill='%23101010'/></svg>");
-}
 
 .listTitle {
 	text-decoration: none;

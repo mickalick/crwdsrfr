@@ -458,13 +458,13 @@
 }
 
 .actsBackToTop a {
-	color: #FFF;
-	text-decoration: underline;
+	color: #62CBB8;
+	text-decoration: none;
 }
 
 @media (hover: hover) and (pointer: fine) {
 	.actsBackToTop a:hover {
-		color: #62CBB8;
+		text-decoration: underline;
 	}
 }
 
