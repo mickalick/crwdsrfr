@@ -2358,6 +2358,12 @@ body:not(.isHistory) #historySortMethod {
 	#current h3 {
 		font-size: 18px;
 	}
+
+	#historyToggle .toggle-button {
+		font-size: 14px;
+		padding: 8px 12px;
+		min-width: 80px;
+	}
 }
 
 @media screen and (max-width:398px){

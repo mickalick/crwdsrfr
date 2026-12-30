@@ -718,7 +718,7 @@
 	}
 
 	.buttonLabel {
-		display: none;
+		display: none !important;
 	}
 
 	#boardSettingsBar .filter-toggle,
