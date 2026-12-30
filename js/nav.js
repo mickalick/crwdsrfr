@@ -85,7 +85,7 @@
 			'<div id="menuNav" role="dialog" aria-modal="true" aria-label="Site menu" inert>' +
 				'<div class="menuNavHeader">' +
 					'<button type="button" id="menuClose" aria-label="Close menu"><span class="icon" id="cls"></span></button>' +
-					'<button type="button" id="menuAnnouncements" aria-label="Announcements"><span class="icon" id="ann"></span></button>' +
+					'<button type="button" id="menuAnnouncements" aria-label="Announcements"><span class="icon" id="ann"></span><span class="crwdUnreadDot" aria-hidden="true"></span></button>' +
 				'</div>' +
 				renderList(NAV_PRIMARY, 'navPrimary') +
 				renderList(NAV_SECONDARY, 'navSecondary') +

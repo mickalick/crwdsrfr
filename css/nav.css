@@ -258,6 +258,27 @@ html.menuOpen #menuNav {
 	background-color: #62CBB8;
 }
 
+/* "New" dot on the Announcements button (js/announcements.js). Base styles are .crwdUnreadDot in
+   crwd-ui.css; yellow here because the usual teal would blend into the teal drawer. */
+#menuAnnouncements {
+	position: relative;
+}
+
+#menuAnnouncements .crwdUnreadDot {
+	top: 2px;
+	right: 2px;
+	background: #F9F976;
+}
+
+#menuAnnouncements.hasUnread .crwdUnreadDot {
+	display: block;
+}
+
+
+
+
+
+
 @media (hover: hover) and (pointer: fine) {
 	#menuNav .navLink:hover {
 		background-color: #101010;

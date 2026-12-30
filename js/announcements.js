@@ -18,6 +18,9 @@
  *   link     optional: { "label": "Learn more", "url": "/drops/" or "https://…" }
  *   banner   optional: true shows it as a banner until the visitor opens or dismisses it
  *
+ * The menu's announcements button gets a "new" dot while any of the announcements showing hasn't
+ * been seen in this browser. Opening the modal (from the menu or the banner) clears it.
+ *
  * Exposes window.CrwdAnnouncements.open()
  */
 (function () {
@@ -25,6 +28,7 @@
 
 	const DATA_URL = '/data/announcements.json';
 	const DISMISSED_KEY = 'crwd-dismissed-announcements'; // ids of banners dismissed in this browser
+	const SEEN_KEY = 'crwd-seen-announcements';           // ids that were showing when the modal was last opened
 	const MAX_SHOWN = 3;
 
 	function el(tag, className, text) {
@@ -92,6 +96,8 @@
 				return;
 			}
 
+			markSeen(items); // in here, so it only counts if the modal really opened
+
 			const expanded = items.some(function (a) { return a.id === openId; }) ? openId : items[0].id;
 			const list = el('div', 'annList');
 			items.forEach(function (a, i) { list.appendChild(buildItem(a, i, a.id === expanded)); });
@@ -123,7 +129,34 @@
 			toggle.setAttribute('aria-expanded', on ? 'true' : 'false');
 			panel.hidden = !on;
 		}
-		toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+
+		// Glides the panel open or closed. The modal is centered, so it grows and shrinks smoothly
+		// along with it. Clicking again partway turns around from wherever the panel has got to.
+		let motion = null;
+		function slide(opening) {
+			const now = window.getComputedStyle(panel);
+			const from = panel.hidden
+				? { height: '0px', paddingBottom: '0px', opacity: 0 }
+				: { height: panel.offsetHeight + 'px', paddingBottom: now.paddingBottom, opacity: now.opacity };
+			if (motion) motion.cancel();
+			motion = null;
+
+			setOpen(opening);
+			if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+			panel.hidden = false; // when closing, it stays until the glide is over
+			const to = opening
+				? { height: panel.offsetHeight + 'px', paddingBottom: window.getComputedStyle(panel).paddingBottom, opacity: 1 }
+				: { height: '0px', paddingBottom: '0px', opacity: 0 };
+			from.overflow = to.overflow = 'hidden';
+			motion = panel.animate([from, to], { duration: 250, easing: 'ease' });
+			motion.onfinish = function () {
+				motion = null;
+				panel.hidden = !opening;
+			};
+		}
+
+		toggle.addEventListener('click', function () { slide(toggle.getAttribute('aria-expanded') !== 'true'); });
 		setOpen(isOpen);
 
 		heading.appendChild(toggle);
@@ -167,6 +200,37 @@
 		}
 		return a;
 	}
+
+	// ---------- "new" dot on the menu's announcements button ----------
+
+	function seenIds() {
+		try { return JSON.parse(window.localStorage.getItem(SEEN_KEY)) || []; } catch (e) { return []; }
+	}
+
+	function setDot(on) {
+		const btn = document.getElementById('menuAnnouncements');
+		if (!btn) return;
+		btn.classList.toggle('hasUnread', on); // shows .crwdUnreadDot (nav.css)
+		btn.setAttribute('aria-label', on ? 'Announcements (new)' : 'Announcements');
+	}
+
+	function refreshDot() {
+		loaded.then(function (items) {
+			const seen = seenIds();
+			setDot((items || []).some(function (a) { return seen.indexOf(a.id) === -1; }));
+		});
+	}
+
+	function markSeen(items) {
+		const seen = seenIds();
+		const fresh = items.map(function (a) { return a.id; }).filter(function (id) { return seen.indexOf(id) === -1; });
+		try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(seen.concat(fresh).slice(-50))); } catch (e) { /* storage blocked: cleared for this page only */ }
+		setDot(false);
+	}
+
+	refreshDot();
+	// Back button can restore a page from before the announcements were opened
+	window.addEventListener('pageshow', function (e) { if (e.persisted) refreshDot(); });
 
 	// ---------- banner ----------
 

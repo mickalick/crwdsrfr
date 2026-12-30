@@ -557,7 +557,7 @@
 	-webkit-overflow-scrolling: touch;
 }
 
-/* Title, genres and links on the left; hype button on the right */
+/* Title and genres on the left; hype button on the right */
 .actModalHead {
 	display: flex;
 	align-items: flex-start;
@@ -581,15 +581,18 @@
 	margin-bottom: 12px !important;
 }
 
-.actModalBody .actGenres {
-	margin-bottom: 16px;
+/* Details panel: the rows (.boardModalDetail) are styled by board.css */
+.actModalDetails {
+	margin-top: 20px;
+	padding: 20px;
+	background: #101010;
+	border-radius: 9px;
 }
 
-.actLinks {
-	font-family: "Space Mono", monospace;
-	font-size: 13px;
-	letter-spacing: 0.03em;
-	margin-bottom: 8px;
+/* Both have a display value that would beat the hidden attribute */
+.actModalDetails[hidden],
+.actModalDetails .boardModalDetail[hidden] {
+	display: none;
 }
  
 .actLink {
@@ -607,10 +610,112 @@
 	}
 }
 
-.actModalSection {
-	margin-top: 24px;
-	padding-top: 16px;
-	border-top: 1px solid #333;
+/* Tabs: same look as the profile page's (.profileTabs / .profileTab in profile.css) */
+.actModalTabs {
+	display: flex;
+	gap: 32px;
+	margin: 28px 0 20px;
+	border-bottom: 1px solid #3a3a3a;
+}
+
+.actModalTab {
+	position: relative;
+	padding: 0 8px 10px;
+	background: none;
+	border: none;
+	color: #ADADAD;
+	font-family: "Bebas Neue", sans-serif;
+	font-size: 24px;
+	letter-spacing: 0.02em;
+	cursor: pointer;
+	transition: color 150ms ease;
+}
+
+.actModalTab[aria-selected="true"] {
+	color: #F9F976;
+}
+
+.actModalTab[aria-selected="true"]::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -1px;
+	height: 3px;
+	background: #F9F976;
+	border-radius: 3px 3px 0 0;
+}
+
+.actModalTab:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.actModalTab:not([aria-selected="true"]):hover {
+		color: #FFF;
+	}
+}
+
+/* "3 upcoming shows" above the list (same look as the calendar's .resultsCount) */
+.actModalCount {
+	margin: 0 0 16px;
+	font-family: "Space Mono", monospace;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #ADADAD;
+}
+
+/* The new tab's content fades in while the modal glides to its new height (acts.js) */
+@media (prefers-reduced-motion: no-preference) {
+	.actModalBody [role="tabpanel"] {
+		animation: actModalPanelIn 250ms ease;
+	}
+}
+
+@keyframes actModalPanelIn {
+	from { opacity: 0; }
+}
+
+/* More tab: paragraphs and bullets built from the act's about lines */
+.actModalAbout {
+	color: #FFF;
+	font-size: 16px;
+	line-height: 1.55;
+	overflow-wrap: anywhere;
+}
+
+.actModalAbout p {
+	margin: 0;
+	font-size: inherit;
+	line-height: inherit;
+}
+
+.actModalAbout ul {
+	padding-left: 20px;
+}
+
+.actModalAbout * + p,
+.actModalAbout * + ul {
+	margin-top: 12px;
+}
+
+.actModalAboutSource {
+	display: inline-block;
+	margin-top: 16px;
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	color: #62CBB8;
+}
+
+.actModalAboutSource[hidden] {
+	display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.actModalAboutSource:hover {
+		text-decoration: underline;
+	}
 }
 
 .actModalSectionTitle {
@@ -679,10 +784,6 @@
 .actModalEventVenue a {
 	color: #62CBB8;
 	text-decoration: none;
-}
-
-#actModalEventsSection {
-	margin-bottom: 24px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -757,6 +858,54 @@
 	display: block;
 }
 
+/* Discussions have no picture: the title fills the tile, with the post type under it
+   (same yellow label as a Board tile's) */
+.actModalMediaThumb.isDiscussion {
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	gap: 8px;
+	padding: 12px;
+	background: #101010;
+	border: 1px solid #333;
+}
+
+/* The display value above would beat the "past the first 8" rule */
+.actModalMediaGrid:not(.expanded) .isDiscussion.isOverflow {
+	display: none;
+}
+
+.actModalMediaTitle {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
+	line-clamp: 3;
+	overflow: hidden;
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 14px;
+	line-height: 1.3;
+	color: #FFF;
+	overflow-wrap: anywhere;
+}
+
+.actModalMediaType {
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	line-height: 1.2;
+	color: #F9F976;
+}
+
+.actModalMediaThumb:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	.actModalMediaThumb.isDiscussion:hover {
+		border-color: #62CBB8;
+	}
+}
+
 .actModalMediaPlay {
 	position: absolute;
 	top: 50%;
@@ -797,7 +946,9 @@
 }
 
 @media screen and (max-width: 535px) {
+	/* Two across, so a discussion's title is readable */
 	.actModalMediaGrid {
+		grid-template-columns: repeat(2, 1fr);
 		gap: 10px;
 	}
 

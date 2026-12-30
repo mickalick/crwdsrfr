@@ -3,22 +3,26 @@
 //
 // Data sources:
 //   /data/acts.json   — object keyed by slug, each act:
-//     { name, aliases[], genres[], links[{label,value}], exclude ('yes'|'no') }
+//     { name, aliases[], genres[], links[{label,value}], exclude ('yes'|'no'), about[], aboutSource }
+//     about and aboutSource are optional and work like the ones in venues.json. Acts with
+//     an about get a More tab in their modal (formatting: see buildAbout)
 //   /data/events.json — { venues: {id: venue}, events: [...] } (same shape events.js consumes)
 //   /data/genres.json — { [genre]: { label, color } } (same file events.js consumes, for
 //     genreLabel()/genreColor() parity with the calendar's chip colors)
-//   data/board-media.json — via window.BoardMedia (exposed by board.js, loaded before this
+//   Board posts — via window.BoardMedia (exposed by board.js, loaded before this
 //     file on this page). board.js no-ops its own grid/modal rendering when #boardGrid isn't
-//     present, so loading it here only exposes fetchBoardMedia/resolveVenueName/etc.
+//     present, so loading it here only exposes fetchBoardMedia/getCoverMedia/etc.
 //
 // Acts with exclude: "yes" are catch-all/generic entries (booking placeholders like
 // "Event" or "Comedy") and are never listed here.
 //
-// Matching acts to events/board media: neither events.json nor board-media.json carry an
-// actId — events only have free-text performers[].name / title, and board posts only have
-// a free-text title. So an act "matches" an event/post when the act's name or one of its
-// aliases appears as a whole word in that text (case-insensitive). Short names (<=3 chars)
-// are matched by exact equality only, not substring, to avoid noisy false positives.
+// Matching acts to shows: events only have free-text performers[].name / title, and
+// performers[] is often empty, so an act matches a show when its name or one of its aliases
+// is a listed performer or appears as a whole word in the title (case-insensitive). Short
+// names (<=3 chars) have to be the entire title, to avoid noisy false positives.
+//
+// Matching acts to Board posts is by tag only (the post's act_ids), never by names in a
+// title or caption.
 
 (function () {
 	const ACTS_URL = '/data/acts.json';
@@ -34,7 +38,6 @@
 		return group === '0-9' ? '#' : group;
 	}
 	const MEDIA_COLLAPSED_LIMIT = 8; // 2 rows × 4 columns before "Show All"
-	const MAX_UPCOMING_EVENTS = 8;
 	const FILTER_STORAGE_KEY = 'crwdsrfr_acts_filters';
 
 	let genreMeta = {}; // populated from data/genres.json, same as events.js
@@ -106,7 +109,7 @@
 		return String(act.local).toLowerCase() === 'yes';
 	}
 
-	// Uses the same act<->event matching as the modal's "Upcoming Shows", so a tile
+	// Uses the same act<->event matching as the modal's Shows tab, so a tile
 	// only passes when the modal would show something there. Dates come from the
 	// nextShowDates cache, which applyFilters() fills before this runs.
 	function actMatchesUpcomingFilter(slug) {
@@ -201,17 +204,6 @@
 		});
 	}
 
-	// A "unit" here is one of window.BoardMedia.mediaUnitsForItem()'s
-	// per-shot entries — its own caption when it has one, else the parent
-	// post's title (see board.js for the fallback logic). Matching against
-	// units instead of whole posts means an act named only in one shot's
-	// caption within a larger gallery/report (e.g. an opening act mentioned
-	// in a single block of a headliner's recap) still surfaces here, even
-	// though the post's own title never names that act.
-	function actMatchesMediaUnit(needles, unit) {
-		return needles.some(needle => textMatchesNeedle(unit.matchText, needle));
-	}
-
 	function toLocalDateStr(date) {
 		const y = date.getFullYear();
 		const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -248,9 +240,7 @@
 
 	function upcomingEventsForAct(act) {
 		const needles = actNeedles(act);
-		return getUpcomingEvents()
-			.filter(e => actMatchesEvent(needles, e))
-			.slice(0, MAX_UPCOMING_EVENTS);
+		return getUpcomingEvents().filter(e => actMatchesEvent(needles, e));
 	}
 
 	function nextShowDate(slug) {
@@ -286,32 +276,14 @@
 		return new Date(y, m - 1, d).toLocaleDateString('en-US', opts);
 	}
 
-	async function mediaPreviewForAct(act, slug) {
+	// Every Board post tagged with this act, newest first
+	async function taggedPostsForAct(slug) {
 		if (!window.BoardMedia) return [];
 		try {
-			const items = await window.BoardMedia.fetchBoardMedia();
-			const needles = actNeedles(act);
-			// Flatten every post into its individual photos/videos first, then
-			// match each one on its own — this is what lets an opener named
-			// only in one caption of a larger gallery surface here.
-			// A captioned shot matches when its caption names the act; an
-			// uncaptioned one when its post is tagged with the act, or titled after it.
-			const units = items.flatMap(item => window.BoardMedia.mediaUnitsForItem(item));
-			const matches = units.filter(unit => unit.caption
-				? actMatchesMediaUnit(needles, unit)
-				: (unit.actIds || []).includes(slug) || actMatchesMediaUnit(needles, unit))
-				.filter(unit => unit.thumbnail); // videos without a preview image are skipped
-
-			// One tile per post: keep only the first matching shot from each
-			const seenPosts = new Set();
-			return matches.filter(unit => {
-				if (!unit.postId) return true; // can't tell which post it's from, so keep it
-				if (seenPosts.has(unit.postId)) return false;
-				seenPosts.add(unit.postId);
-				return true;
-			});
+			const posts = await window.BoardMedia.fetchBoardMedia();
+			return posts.filter(post => post.actIds.includes(slug));
 		} catch (e) {
-			console.warn('acts.js: could not load board media', e);
+			console.warn('acts.js: could not load Board posts', e);
 			return [];
 		}
 	}
@@ -621,13 +593,66 @@
 	const modalGenres = document.getElementById('actModalGenres');
 	const modalLinks = document.getElementById('actModalLinks');
 	const modalHype = document.getElementById('actModalHype');
-	const modalEventsSection = document.getElementById('actModalEventsSection');
+	const modalDetails = document.getElementById('actModalDetails');
+	const modalTabs = [...document.querySelectorAll('#actModalTabs [role="tab"]')];
+	const modalMoreTab = document.getElementById('actModalTabMore');
+	const modalAbout = document.getElementById('actModalAbout');
+	const modalAboutSource = document.getElementById('actModalAboutSource');
+	const modalContent = modal.querySelector('.actModalContent');
+	const modalPostsPanel = document.getElementById('actModalPosts');
+	const modalShowCount = document.getElementById('actModalShowCount');
 	const modalEventsList = document.getElementById('actModalEvents');
-	const modalMediaSection = document.getElementById('actModalMediaSection');
 	const modalMediaGrid = document.getElementById('actModalMedia');
 	const modalMediaToggle = document.getElementById('actModalMediaToggle');
 	let activeModalAct = null;
 	let activeModalSlug = null;
+
+	// Shows one tab's panel (its aria-controls) and hides the others
+	function selectModalTab(selected) {
+		modalTabs.forEach(tab => {
+			const isSelected = tab === selected;
+			tab.setAttribute('aria-selected', String(isSelected));
+			tab.tabIndex = isSelected ? 0 : -1; // Tab reaches the current tab only; arrow keys move between them
+			document.getElementById(tab.getAttribute('aria-controls')).hidden = !isSelected;
+		});
+	}
+
+	// Runs change(), then glides the modal from its old height to its new one. The modal is
+	// centered, so without this it jumps whenever its content gets taller or shorter.
+	let heightAnimation = null;
+	function animateModalHeight(change) {
+		const from = modalContent.offsetHeight; // mid-glide, this is wherever it's got to
+		if (heightAnimation) heightAnimation.cancel();
+		change();
+		const to = modalContent.offsetHeight;
+		if (from === to || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+		// No scrollbar flashing up on the way to a height that doesn't need one
+		const overflowY = modalContent.scrollHeight > modalContent.clientHeight ? 'auto' : 'hidden';
+		heightAnimation = modalContent.animate(
+			[{ height: from + 'px', overflowY }, { height: to + 'px', overflowY }],
+			{ duration: 250, easing: 'ease' }
+		);
+	}
+
+	// Switching tabs in an open modal: the height glides while the new panel fades in (acts.css)
+	function switchModalTab(tab) {
+		if (tab.getAttribute('aria-selected') === 'true') return;
+		animateModalHeight(() => selectModalTab(tab));
+	}
+
+	modalTabs.forEach(tab => {
+		tab.addEventListener('click', () => switchModalTab(tab));
+		tab.addEventListener('keydown', (e) => {
+			const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+			if (!step) return;
+			e.preventDefault();
+			const shown = modalTabs.filter(t => !t.hidden); // skips More when it's hidden
+			const next = shown[(shown.indexOf(tab) + step + shown.length) % shown.length];
+			switchModalTab(next);
+			next.focus({ preventScroll: true });
+		});
+	});
 
 	function setMediaExpanded(expanded) {
 		modalMediaGrid.classList.toggle('expanded', expanded);
@@ -643,13 +668,65 @@
 	});
 
 	let eventsData = null;
-	let venueLookup = {};
 
 	function linksHtml(links) {
 		if (!links || links.length === 0) return '';
 		return links.map(link => `
 			<a class="actLink" href="${link.value}" target="_blank" rel="noopener">${link.label}</a>
 		`).join('<span class="actLinkSep"> · </span>');
+	}
+
+	// The dark panel under the title. Each row hides when the act has nothing for it,
+	// and the panel hides when no rows are left. New details get filled in here.
+	function renderModalDetails(act) {
+		modalLinks.innerHTML = linksHtml(act.links);
+
+		const rows = [...modalDetails.querySelectorAll('.boardModalDetail')];
+		rows.forEach(row => { row.hidden = row.querySelector('dd').textContent.trim() === ''; });
+		modalDetails.hidden = rows.every(row => row.hidden);
+	}
+
+	// about lines → paragraphs and bullet lists, same rules as announcements (announcements.js):
+	// **bold**, *emphasis* (teal), "- " starts a bullet, an empty line starts a new paragraph.
+	// Built from text nodes, so any HTML in the file shows up as plain text.
+	function buildAbout(about) {
+		const box = document.createDocumentFragment();
+		let block = null; // the <p> or <ul> being filled
+		[].concat(about || []).join('\n').split('\n').forEach(line => {
+			const text = line.trim();
+			if (!text) { block = null; return; }
+			const bullet = text.startsWith('- ');
+			const tag = bullet ? 'UL' : 'P';
+			if (!block || block.tagName !== tag) block = box.appendChild(document.createElement(tag));
+			else if (!bullet) block.appendChild(document.createElement('br'));
+			addFormattedText(bullet ? block.appendChild(document.createElement('li')) : block, bullet ? text.slice(2) : text);
+		});
+		return box;
+	}
+
+	function addFormattedText(node, text) {
+		text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*\*)/).forEach(part => {
+			const match = /^(\*\*?)([^*]+)\1$/.exec(part);
+			if (!match) { node.append(part); return; }
+			const styled = document.createElement(match[1] === '**' ? 'strong' : 'em');
+			styled.textContent = match[2];
+			node.appendChild(styled);
+		});
+	}
+
+	// Fills the More tab, and shows it only for acts with an about in acts.json
+	function renderModalAbout(act) {
+		modalAbout.replaceChildren(buildAbout(act.about));
+		modalMoreTab.hidden = modalAbout.childElementCount === 0;
+
+		// "Source: grogshop.gs"
+		let source = null;
+		try { source = new URL(act.aboutSource); } catch (e) { /* none, or not a full address */ }
+		modalAboutSource.hidden = !source;
+		if (source) {
+			modalAboutSource.href = source.href;
+			modalAboutSource.textContent = 'Source: ' + source.hostname.replace(/^www\./, '');
+		}
 	}
 
 	function eventItemHtml(event) {
@@ -680,20 +757,27 @@
 		return String(str ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 	}
 
-	// `unit` is one of window.BoardMedia.mediaUnitsForItem()'s per-shot
-	// entries — its thumbnail/caption are the specific shot's own, even when
-	// that shot is one of several in a gallery.
-	function mediaThumbHtml(unit, isOverflow) {
-		const venueName = escapeHtml(window.BoardMedia?.resolveVenueName(unit.venueId, venueLookup) || '');
-		const label = escapeHtml(unit.caption || unit.postTitle);
-		// Deep-links straight to the parent post's modal on /board/ via its
-		// stable id (board.js reads a bare #<id> on load — no "item-" prefix).
-		// Falls back to the generic #top if a unit is somehow missing a postId.
-		const boardHref = unit.postId ? `/board/#${encodeURIComponent(unit.postId)}` : '/board/#top';
+	// One tile per post: its cover image, or its title when it has none (discussions).
+	// Opens the post on the Board (board.js reads /board/#<id>).
+	function postTileHtml(post, isOverflow) {
+		const cover = window.BoardMedia.getCoverMedia(post);
+		const title = escapeHtml(post.title);
+		const overflowClass = isOverflow ? ' isOverflow' : '';
+		const link = `href="/board/#${encodeURIComponent(post.id)}" target="_blank" rel="noopener" title="${title}"`;
+
+		if (!cover) {
+			return `
+				<a class="actModalMediaThumb isDiscussion${overflowClass}" ${link}>
+					<span class="actModalMediaTitle">${title}</span>
+					<span class="actModalMediaType">Discussion</span>
+				</a>`;
+		}
+
+		// A video without a preview image is a black tile with the play icon
 		return `
-			<a class="actModalMediaThumb${isOverflow ? ' isOverflow' : ''}" href="${boardHref}" target="_blank" rel="noopener" title="${label}${venueName ? ' — ' + venueName : ''}">
-				<img src="${escapeHtml(unit.thumbnail)}" alt="${label}" loading="lazy">
-				${unit.type === 'video' ? '<span class="actModalMediaPlay"></span>' : ''}
+			<a class="actModalMediaThumb${overflowClass}" ${link} aria-label="${title}">
+				${cover.thumbnail ? `<img src="${escapeHtml(cover.thumbnail)}" alt="" loading="lazy">` : ''}
+				${cover.type === 'video' ? '<span class="actModalMediaPlay"></span>' : ''}
 			</a>`;
 	}
 
@@ -742,38 +826,44 @@
 
 		modalTitle.textContent = act.name;
 		modalGenres.innerHTML = genreChipsHtml(act.genres);
-		modalLinks.innerHTML = linksHtml(act.links);
+		renderModalDetails(act);
 		mountModalHype(act, slug);
 
-		// Both modal sections are always shown now (not just when they have
-		// content) — an empty-state message fills in instead of hiding the
-		// section, so the modal's shape stays consistent act to act.
+		// Shows and Posts are always there, with a message when they're empty.
+		// More only appears for acts with an "about" in acts.json.
+		renderModalAbout(act);
+		selectModalTab(modalTabs[0]); // every act opens on Shows
+
 		const upcoming = upcomingEventsForAct(act);
 		modalEventsList.innerHTML = upcoming.length > 0
 			? upcoming.map(eventItemHtml).join('')
 			: '<li class="actModalEmptyMsg">No upcoming shows.</li>';
-		modalEventsSection.hidden = false;
+		modalShowCount.textContent = `${upcoming.length} upcoming show${upcoming.length === 1 ? '' : 's'}`;
+		modalShowCount.hidden = upcoming.length === 0; // the empty message already says it
 		mountEventHypes(act, upcoming);
 
-		// Media loads async — show the section with a loading message first,
+		// Posts load async — fill the Posts tab with a loading message first,
 		// then fill it in once it resolves rather than delaying the whole
 		// modal on it.
-		modalMediaSection.hidden = false;
-		modalMediaGrid.innerHTML = '<p class="actModalEmptyMsg">Loading media…</p>';
+		modalMediaGrid.innerHTML = '<p class="actModalEmptyMsg">Loading posts…</p>';
 		modalMediaToggle.hidden = true;
 		setMediaExpanded(false);
 
 		modal.hidden = false;
 		document.body.classList.add('boardModalOpen');
 
-		const mediaItems = await mediaPreviewForAct(act, slug);
+		const posts = await taggedPostsForAct(slug);
 		// Guard: if a different act's modal was opened while this one was loading, don't overwrite it
 		if (activeModalAct !== act) return;
 
-		modalMediaGrid.innerHTML = mediaItems.length > 0
-			? mediaItems.map((unit, i) => mediaThumbHtml(unit, i >= MEDIA_COLLAPSED_LIMIT)).join('')
-			: '<p class="actModalEmptyMsg">No media yet.</p>';
-		modalMediaToggle.hidden = mediaItems.length <= MEDIA_COLLAPSED_LIMIT;
+		const showPosts = () => {
+			modalMediaGrid.innerHTML = posts.length > 0
+				? posts.map((post, i) => postTileHtml(post, i >= MEDIA_COLLAPSED_LIMIT)).join('')
+				: '<p class="actModalEmptyMsg">No posts yet.</p>';
+			modalMediaToggle.hidden = posts.length <= MEDIA_COLLAPSED_LIMIT;
+		};
+		// Already on the Posts tab (slow connection): the modal grows, so glide that too
+		if (modalPostsPanel.hidden) showPosts(); else animateModalHeight(showPosts);
 	}
 
 	function closeActModal() {
@@ -821,10 +911,6 @@
 				genreMeta = await genresRes.json();
 			} catch (e) {
 				genreMeta = {};
-			}
-
-			if (window.BoardMedia) {
-				venueLookup = await window.BoardMedia.fetchVenueLookup();
 			}
 
 			allActsBySlug = {};

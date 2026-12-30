@@ -191,21 +191,42 @@
 						<div class="actModalHeadText">
 							<h2 id="actModalTitle"></h2>
 							<div id="actModalGenres" class="actGenres"></div>
-							<div id="actModalLinks" class="actLinks"></div>
 						</div>
 						<!-- Hype button, filled in by acts.js -->
 						<div id="actModalHype" class="actModalHype"></div>
 					</div>
 
-					<div id="actModalMediaSection" class="actModalSection" hidden>
-						<h3 class="actModalSectionTitle">From the Board</h3>
+					<!-- Details panel: one row per detail. acts.js shows a row only when the act has something
+					     for it, and hides the whole panel when every row is empty. To add a detail, copy a row
+					     and fill it in renderModalDetails(). -->
+					<dl id="actModalDetails" class="boardModalDetails actModalDetails" hidden>
+						<div class="boardModalDetail" hidden>
+							<dt>Links</dt>
+							<dd id="actModalLinks"></dd>
+						</div>
+					</dl>
+
+					<div id="actModalTabs" class="actModalTabs" role="tablist" aria-label="Act sections">
+						<button type="button" class="actModalTab" role="tab" id="actModalTabShows" aria-controls="actModalShows" aria-selected="true">Shows</button>
+						<button type="button" class="actModalTab" role="tab" id="actModalTabPosts" aria-controls="actModalPosts" aria-selected="false" tabindex="-1">Posts</button>
+						<!-- Only shown for acts with an "about" in acts.json -->
+						<button type="button" class="actModalTab" role="tab" id="actModalTabMore" aria-controls="actModalMore" aria-selected="false" tabindex="-1" hidden>More</button>
+					</div>
+
+					<div id="actModalShows" role="tabpanel" aria-labelledby="actModalTabShows">
+						<p id="actModalShowCount" class="actModalCount" hidden></p>
+						<ul id="actModalEvents" class="actModalEventList"></ul>
+					</div>
+
+					<div id="actModalPosts" role="tabpanel" aria-labelledby="actModalTabPosts" hidden>
 						<div id="actModalMedia" class="actModalMediaGrid"></div>
 						<button type="button" id="actModalMediaToggle" class="actModalMediaToggle" aria-expanded="false" aria-controls="actModalMedia" hidden>Show All</button>
 					</div>
 
-					<div id="actModalEventsSection" class="actModalSection" hidden>
-						<h3 class="actModalSectionTitle">Upcoming Shows</h3>
-						<ul id="actModalEvents" class="actModalEventList"></ul>
+					<div id="actModalMore" role="tabpanel" aria-labelledby="actModalTabMore" hidden>
+						<h3 class="actModalSectionTitle">About</h3>
+						<div id="actModalAbout" class="actModalAbout"></div>
+						<a id="actModalAboutSource" class="actModalAboutSource" target="_blank" rel="noopener" hidden></a>
 					</div>
 
 				</div>
