@@ -53,12 +53,14 @@
       					event.preventDefault();
 
       					var hash = this.hash;
+						// Stop short of the target by its scroll-margin-top (style.css), so the sticky nav doesn't cover it
+						var navOffset = parseFloat(getComputedStyle($(hash)[0]).scrollMarginTop) || 0;
 
-      					$('html, body').animate({
-        					scrollTop: $(hash).offset().top
-      					}, 650, function(){
-        					window.location.hash = hash;
-      					});
+						$('html, body').animate({
+							scrollTop: $(hash).offset().top - navOffset
+						}, 650, function(){
+							window.location.hash = hash;
+						});
     				}
   				});
 			});
@@ -99,7 +101,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 	</head>
 
-	<body id="top">
+	<body>
 		<header>
 			<nav>
 				<a id="logo" aria-label="Home" href="/"></a>
@@ -108,7 +110,7 @@
 		</header>
 		<div id="wrapper">
 			<section id="hero" class="page">
-				<div id="top" class="main">
+				<div class="main">
 					<div id="calendarHeader">
 						<div id="intro">
 							<h2><em>Cleveland's</em> Live Show Finder</h2>
@@ -124,7 +126,7 @@
 				</div>
 			</section>
 			<section id="calendar" class="page">
-				<div class="main">
+				<div id="top" class="main">
 					<!-- Search + Filters: same layout as the Board, Acts and Venues pages -->
 					<div id="calendarSearchBar">
 						<div id="searchWrapper">
@@ -297,7 +299,7 @@
 						<div id="calendarCards">
 							<div id="calendarEnd">
 								<span id="emptyState" style="display:none;">No shows found :(</span>
-								<span id="withResults">That's all, folks<br/><a aria-label="Back to top of page" href="#top"><small>Back to Top</small></a></span>
+								<span id="withResults">That's all, folks<br/><a aria-label="Back to top of calendar" href="#top"><small>Back to Top</small></a></span>
 							</div>
 						</div>
 					</div>

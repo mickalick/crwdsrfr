@@ -915,6 +915,11 @@ footer a {
 	align-items: flex-start;
 }
 
+/* Where "Back to Top" lands: the 80px sticky nav + 24px of space */
+#top {
+	scroll-margin-top: 104px;
+}
+
 #calendarNav {
 	position: sticky;
 	top: 0; /* adjust if you have a fixed header above this — set to that header's height */
