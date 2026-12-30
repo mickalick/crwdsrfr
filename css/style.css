@@ -994,7 +994,9 @@ footer a {
 }
 
 .venue {
-	width: 24%;
+  flex: 0 0 24%;              /* always 24%: never grows or shrinks per row */
+  min-width: 0;               /* lets it be narrower than its longest word */
+  overflow-wrap: break-word;  /* breaks a word only if it can't fit on its own line */
   margin: 16px 0;
   padding-bottom: 16px;
 }
@@ -1009,7 +1011,8 @@ footer a {
 }
 
 .venueEvents {
-	width: 75%;
+  flex: 1;                    /* takes whatever is left */
+  min-width: 0;               /* long event content can't push the column either */
 }
 
 .event {
@@ -1060,7 +1063,8 @@ footer a {
 	width: 100%;
 	flex-wrap: wrap; /* when the price and Tickets link don't fit on one line, the link goes underneath */
 	align-items: center;
-	column-gap: 16px; /* only between the two, so the link lines up with the price when it's underneath */
+	column-gap: 8px;
+	row-gap: 8px;
 	overflow-wrap: anywhere; /* even a price with no spaces wraps */
 }
 
@@ -1072,8 +1076,6 @@ footer a {
 	align-items: center;
 	flex-shrink: 0;
 	gap: 4px;
-	padding: 4px;
-	margin: -8px;
 	white-space: nowrap;
 }
 
