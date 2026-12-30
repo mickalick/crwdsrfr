@@ -275,8 +275,15 @@ html.crwdModalOpen {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 20px;
 	transition: none;
+}
+
+/* Space around every modal on the site, so there's always somewhere to click or tap out.
+   .boardModal = posts, shows, acts, Drops, Featured. .crwdModal = everything built by crwd-ui.js. */
+.crwdModal,
+.boardModal {
+	--modalGutter: 20px;
+	padding: var(--modalGutter);
 }
 
 .crwdModal[hidden] {
@@ -294,8 +301,8 @@ html.crwdModalOpen {
 	position: relative;
 	width: 100%;
 	max-width: 460px;
-	max-height: calc(100vh - 40px);
-	max-height: calc(100dvh - 40px);
+	max-height: calc(100vh - 2 * var(--modalGutter));
+	max-height: calc(100dvh - 2 * var(--modalGutter));
 	overflow-y: auto;
 	overscroll-behavior: contain;
 	padding: 40px 36px 32px;
@@ -312,19 +319,25 @@ html.crwdModalOpen {
 	to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Stays pinned to the top-right corner while the modal scrolls underneath, like .boardModalClose.
+   Sticky is measured from inside the panel's top padding (40px), so -32px lands it 8px from the top.
+   The margins add up to its height, so it doesn't push the content down. */
 .crwdModalClose {
-	/* Same as .boardModalClose */
-	position: absolute;
-	top: 8px;
-	right: 12px;
-	z-index: 2;
+	position: sticky;
+	top: -32px;
+	z-index: 6; /* above dropdowns in the form (5) */
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 8px;
-	background: none;
+	width: 40px;
+	height: 40px;
+	margin: -32px -24px -8px auto;
+	padding: 0;
+	background-color: rgba(16, 16, 16, 0.75);
 	border: none;
+	border-radius: 50%;
 	cursor: pointer;
+	transition: background-color 150ms ease;
 }
 
 .crwdIconClose {
@@ -383,6 +396,12 @@ html.crwdModalOpen {
 	font-weight: 900;
 	border-color: #F9F976;
 	cursor: default;
+}
+
+/* Around the form under the switch. flow-root keeps its margins inside, so the height animation
+   (js/motion.js) doesn't jump. */
+.crwdAuthPanel {
+	display: flow-root;
 }
 
 /* A title that takes focus when a dialog opens (so no text box grabs it): no focus ring */
@@ -893,20 +912,19 @@ html.crwdModalOpen {
 		margin-right: 20px;
 	}
 
-	.crwdModal {
-		padding: 12px;
-		align-items: flex-end; /* sheet-style, easier to reach with a thumb */
-	}
-
-	/* …except Sign In / Create Account / code / username and dialogs opened with { centered: true }
-	   (Max, Comments), which stay centered at every width */
-	.crwdModal.isCentered {
-		align-items: center;
+	.crwdModal,
+	.boardModal {
+		--modalGutter: 12px;
 	}
 
 	.crwdModalPanel {
 		padding: 32px 22px 24px;
-		max-height: calc(100dvh - 24px);
+	}
+
+	/* The panel's top padding is 32px here */
+	.crwdModalClose {
+		top: -24px;
+		margin: -24px -10px -16px auto;
 	}
 
 	.crwdModalTitle {
@@ -1516,22 +1534,6 @@ header.isBelowBanner {
 	top: var(--annBannerHeight);
 }
 
-/* ---- Modal: close button ---- */
-/* Stays pinned to the top-right corner while the announcements scroll underneath, like
-   .boardModalClose. Sticky is measured from inside the panel's top padding (40px), so -32px lands
-   it 8px from the top; the margins stop it from pushing the title down. Announcements only:
-   the other account modals keep the plain .crwdModalClose. */
-.crwdModalPanel:has(.annList) .crwdModalClose {
-	position: sticky;
-	top: -32px;
-	right: auto;
-	width: 40px;
-	height: 40px;
-	margin: -32px -24px -8px auto;
-	background-color: rgba(16, 16, 16, 0.75);
-	border-radius: 50%;
-}
-
 /* ---- Modal: collapsible list ---- */
 .annList {
 	display: flex;
@@ -1664,8 +1666,6 @@ header.isBelowBanner {
 }
 
 @media screen and (max-width: 535px) {
-	/* The panel's top padding is 32px here */
-	.crwdModalPanel:has(.annList) .crwdModalClose { top: -24px; margin: -24px -10px -16px auto; }
 	.annBannerOpen { justify-content: flex-start; padding-left: 16px; font-size: 14px; }
 	.annToggle { padding: 14px 16px; }
 	.annPanel { padding: 0 16px 16px; }

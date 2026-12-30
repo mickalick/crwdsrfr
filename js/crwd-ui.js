@@ -324,12 +324,9 @@
 		currentView = view;
 		closeGuard = opts.beforeClose || null;
 		panel.dataset.view = view;
-		// Sign in / register / code / username, and dialogs opened with { centered: true }:
-		// centered at every width (other dialogs sit at the bottom on phones; see crwd-ui.css)
-		modal.classList.toggle('isCentered', view !== 'dialog' || !!opts.centered);
 		panel.dataset.size = opts.size || '';
 		body.replaceChildren();
-		({ signin: viewSignIn, register: viewRegister, sent: viewSent, username: viewUsername, dialog: viewDialog })[view](opts);
+		({ signin: viewAuth, register: viewAuth, sent: viewSent, username: viewUsername, dialog: viewDialog })[view](opts);
 		// [data-autofocus] wins; otherwise the first text field, then the first button
 		const target = body.querySelector('[data-autofocus]')
 			|| body.querySelector('input:not([type=file]):not([type=checkbox]):not([type=radio]), textarea')
@@ -435,30 +432,59 @@
 		button.textContent = label;
 	}
 
-	// Sign In / Create Account switch at the top of both views (styles: .crwdAuthToggle in crwd-ui.css,
-	// same look as the calendar's Upcoming / Past toggle). Whatever was typed carries over to the other view.
-	function authToggle(active, focusActive) {
+	// Sign In / Create Account: the switch stays put while the form under it (box) changes, with the same
+	// glide as the site's other tabs (js/motion.js). Used for both the 'signin' and 'register' views.
+	function viewAuth(opts) {
+		const box = el('div', 'crwdAuthPanel');
+		body.append(authToggle(box), box);
+		fillAuth(box, opts);
+	}
+
+	function fillAuth(box, opts) {
+		if (currentView === 'register') viewRegister(box, opts); else viewSignIn(box, opts);
+	}
+
+	// Styles: .crwdAuthToggle in crwd-ui.css, same look as the calendar's Upcoming / Past toggle.
+	// Whatever was typed carries over to the other view.
+	function authToggle(box) {
 		const group = el('div', 'crwdAuthToggle');
 		group.setAttribute('role', 'group');
 		group.setAttribute('aria-label', 'Sign in or create an account');
-		[['signin', 'Sign In'], ['register', 'Create Account']].forEach(function (pair) {
-			const on = pair[0] === active;
+		const buttons = [['signin', 'Sign In'], ['register', 'Create Account']].map(function (pair) {
 			const b = el('button', 'crwdAuthToggleButton', pair[1]);
 			b.type = 'button';
-			b.classList.toggle('active', on);
-			b.setAttribute('aria-pressed', on ? 'true' : 'false');
-			// Switched with the toggle: keep focus on it (it comes before the title, so it wins in showView)
-			if (on && focusActive) b.setAttribute('data-autofocus', '');
-			b.addEventListener('click', function () {
-				if (on) return;
-				const email = body.querySelector('input[name="email"]');
-				const username = body.querySelector('input[name="username"]');
-				if (email) draft.email = email.value.trim();
-				if (username) draft.username = username.value.trim();
-				showView(pair[0], { fromToggle: true });
-			});
+			b.dataset.view = pair[0];
+			b.addEventListener('click', function () { switchTo(pair[0]); });
 			group.appendChild(b);
+			return b;
 		});
+
+		function mark() {
+			buttons.forEach(function (b) {
+				const on = b.dataset.view === currentView;
+				b.classList.toggle('active', on);
+				b.setAttribute('aria-pressed', on ? 'true' : 'false');
+			});
+		}
+
+		function switchTo(view) {
+			if (view === currentView) return;
+			const email = box.querySelector('input[name="email"]');
+			const username = box.querySelector('input[name="username"]');
+			if (email) draft.email = email.value.trim();
+			if (username) draft.username = username.value.trim();
+			currentView = view;
+			panel.dataset.view = view;
+			mark();
+			const change = function () {
+				box.replaceChildren();
+				fillAuth(box, {});
+			};
+			// Signing in still has to work if motion.js didn't load
+			if (window.CrwdMotion) window.CrwdMotion.resize(box, change); else change();
+		}
+
+		mark();
 		return group;
 	}
 
@@ -568,10 +594,9 @@
 
 	// ---------- views ----------
 
-	function viewSignIn(opts) {
-		body.appendChild(authToggle('signin', opts.fromToggle));
-		body.appendChild(startOnTitle(title('Welcome <em>back</em>')));
-		body.appendChild(el('p', 'crwdModalText', 'Enter your email and we\'ll send you a ' + CODE + '-digit code to sign in.'));
+	function viewSignIn(box, opts) {
+		box.appendChild(startOnTitle(title('Welcome <em>back</em>')));
+		box.appendChild(el('p', 'crwdModalText', 'Enter your email and we\'ll send you a ' + CODE + '-digit code to sign in.'));
 
 		const form = el('form', 'crwdForm');
 		form.noValidate = true;
@@ -579,8 +604,8 @@
 		const err = errorBox();
 		const btn = submitButton('Send my code');
 		form.append(email.wrap, err, btn);
-		body.appendChild(form);
-		body.appendChild(haveCodeLine('signin'));
+		box.appendChild(form);
+		box.appendChild(haveCodeLine('signin'));
 
 		if (opts.error) showError(err, opts.error);
 
@@ -600,10 +625,9 @@
 		});
 	}
 
-	function viewRegister(opts) {
-		body.appendChild(authToggle('register', opts.fromToggle));
-		body.appendChild(startOnTitle(title('Join the <em>crowd</em>')));
-		body.appendChild(el('p', 'crwdModalText', 'Create a SRFR account to hype shows, venues and acts, follow updates on everything you hype, post to the Board, and more!'));
+	function viewRegister(box, opts) {
+		box.appendChild(startOnTitle(title('Join the <em>crowd</em>')));
+		box.appendChild(el('p', 'crwdModalText', 'Create a SRFR account to hype shows, venues and acts, follow updates on everything you hype, post to the Board, and more!'));
 
 		const form = el('form', 'crwdForm');
 		form.noValidate = true;
@@ -620,8 +644,8 @@
 		const btn = submitButton('Send my code');
 		// Fields, then fine print, then any error right above the button
 		form.append(email.wrap, username.wrap, fine, err, btn);
-		body.appendChild(form);
-		body.appendChild(haveCodeLine('register'));
+		box.appendChild(form);
+		box.appendChild(haveCodeLine('register'));
 
 		const finalUsernameCheck = wireUsername(username);
 
