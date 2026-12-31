@@ -55,7 +55,7 @@ function anthemEmbed(link) {
 // take a "set volume" message from the page; Spotify and Apple Music players don't offer that,
 // so they play at the listener's own volume. (iPhones ignore volume changes from a page entirely:
 // there it's always the phone's volume buttons.)
-const ANTHEM_VOLUME = 25; // percent
+const ANTHEM_VOLUME = 20; // percent
 
 function setAnthemVolume(iframe, provider) {
   let send;
