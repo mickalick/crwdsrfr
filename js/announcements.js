@@ -16,6 +16,7 @@
  *   message  optional: text, or a list of lines: ["First line", "- bullet", "- bullet"]
  *            **bold**, *emphasis* (teal), "- " starts a bullet, an empty line starts a new paragraph
  *   link     optional: { "label": "Learn more", "url": "/drops/" or "https://…" }
+ *            or a list of them: [{ … }, { … }]
  *   banner   optional: true shows it as a banner until the visitor opens or dismisses it
  *
  * The menu's announcements button gets a "new" dot while any of the announcements showing hasn't
@@ -122,8 +123,11 @@
 		toggle.append(text, arrow);
 
 		if (a.message) panel.appendChild(buildMessage(a.message));
-		const link = buildLink(a.link);
-		if (link) panel.appendChild(link);
+		// One link, or a list of them
+		[].concat(a.link || []).forEach(function (l) {
+			const link = buildLink(l);
+			if (link) panel.appendChild(link);
+		});
 
 		toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 		panel.hidden = !isOpen;
