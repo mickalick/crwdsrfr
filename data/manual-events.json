@@ -3129,6 +3129,44 @@
 
 
     {
+      "title": "Banana Ball",
+      "venueId": "huntington-bank-field",
+      "date": "2027-06-05",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Banana Ball",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://huntingtonbankfield.com/events/banana-ball/",
+      "ticketUrl": "https://bananaball.com/tickets/",
+      "source": "manual",
+      "manual": true,
+      "id": "huntington-bank-field-2027-06-05-banana-ball"
+    },
+    {
+      "title": "Banana Ball",
+      "venueId": "huntington-bank-field",
+      "date": "2027-06-06",
+      "time": "18:30",
+      "doors": null,
+      "price": null,
+      "performers": [
+        {
+          "name": "Banana Ball",
+          "headliner": true
+        }
+      ],
+      "eventUrl": "https://huntingtonbankfield.com/events/banana-ball/",
+      "ticketUrl": "https://bananaball.com/tickets/",
+      "source": "manual",
+      "manual": true,
+      "id": "huntington-bank-field-2027-06-06-banana-ball"
+    },
+    {
       "title": "Metallica w/ Limp Bizkit",
       "venueId": "huntington-bank-field",
       "date": "2027-06-15",
@@ -4379,6 +4417,25 @@
     "id": "blossom-music-center-2027-05-20-a-perfect-circle"
   },
   {
+    "title": "Creed",
+    "performers": [
+      {
+        "name": "Creed",
+        "headliner": true
+      }
+    ],
+    "date": "2027-06-05",
+    "time": "19:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "blossom-music-center",
+    "source": "manual",
+    "manual": true,
+    "id": "blossom-music-center-2027-06-05-creed"
+  },
+  {
     "title": "Papa Roach",
     "performers": [
       {
@@ -4398,6 +4455,48 @@
     "id": "blossom-music-center-2027-06-06-papa-roach"
   },
   {
+    "title": "Earth, Wind & Fire",
+    "performers": [
+      {
+        "name": "Earth, Wind & Fire",
+        "headliner": true
+      }
+    ],
+    "date": "2027-06-16",
+    "time": "20:00",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "blossom-music-center",
+    "source": "manual",
+    "manual": true,
+    "id": "blossom-music-center-2027-06-16-earth-wind-fire"
+  },
+  {
+    "title": "Third Eye Blind & 311",
+    "performers": [
+      {
+        "name": "Third Eye Blind",
+        "headliner": true
+      },
+      {
+        "name": "311",
+        "headliner": false
+      }
+    ],
+    "date": "2027-07-07",
+    "time": "18:15",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "blossom-music-center",
+    "source": "manual",
+    "manual": true,
+    "id": "blossom-music-center-2027-07-07-third-eye-blind-311"
+  },
+  {
     "title": "Matchbox Twenty",
     "performers": [
       {
@@ -4415,6 +4514,29 @@
     "source": "manual",
     "manual": true,
     "id": "blossom-music-center-2027-08-11-matchbox-twenty"
+  },
+  {
+    "title": "Lynyrd Skynyrd x Foreigner",
+    "performers": [
+      {
+        "name": "Lynyrd Skynyrd",
+        "headliner": true
+      },
+      {
+        "name": "Foreigner",
+        "headliner": false
+      }
+    ],
+    "date": "2027-08-22",
+    "time": "18:30",
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "blossom-music-center",
+    "source": "manual",
+    "manual": true,
+    "id": "blossom-music-center-2027-08-22-lynyrd-skynyrd-foreigner"
   },
   
   
@@ -12504,6 +12626,64 @@
     "manual": true,
     "id": "riffs-2026-12-31-beats-of-the-216-nye"
   },
+  {
+    "title": "Backpiece Show - Local Tattoers, DJs, Raffle",
+    "performers": [
+      {
+        "name": "Djs",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-23",
+    "time": "20:00",
+    "doors": null,
+    "price": "Free",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "riffs",
+    "source": "manual",
+    "manual": true,
+    "id": "riffs-2027-01-23-backpiece-show"
+  },
+  {
+    "title": "Beats of the 216",
+    "performers": [
+      {
+        "name": "Beats of the 216",
+        "headliner": true
+      },
+      {
+        "name": "Phat Burner",
+        "headliner": false
+      },
+      {
+        "name": "DJ Forrest Getemgump",
+        "headliner": false
+      },
+      {
+        "name": "A-Live",
+        "headliner": false
+      },
+      {
+        "name": "Neil Chastain",
+        "headliner": false
+      },
+      {
+        "name": "JETSET2ONE6",
+        "headliner": false
+      }
+    ],
+    "date": "2027-01-24",
+    "time": "20:00",
+    "doors": null,
+    "price": "Free",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "riffs",
+    "source": "manual",
+    "manual": true,
+    "id": "riffs-2027-01-24-beats-of-the-216"
+  },
 
 
 
@@ -14934,6 +15114,177 @@
     "manual": true,
     "id": "backstage-bar-2026-12-26-higher"
   },
+  {
+    "title": "The Westies & Friends",
+    "performers": [
+      {
+        "name": "The Westies & Friends",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-02",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-02-the-westies"
+  },
+  {
+    "title": "Smarty Jones",
+    "performers": [
+      {
+        "name": "Smarty Jones",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-08",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-08-smarty-jones"
+  },
+  {
+    "title": "WTF Band",
+    "performers": [
+      {
+        "name": "WTF Band",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-09",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-09-wtf-band"
+  },
+  {
+    "title": "Ynot",
+    "performers": [
+      {
+        "name": "Ynot",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-15",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-15-ynot"
+  },
+  {
+    "title": "Hair Nation",
+    "performers": [
+      {
+        "name": "Hair Nation",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-16",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-16-hair-nation"
+  },
+  {
+    "title": "Party Crashers",
+    "performers": [
+      {
+        "name": "Party Crashers",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-22",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-22-party-crashers"
+  },
+  {
+    "title": "Life on Mars (David Bowie Tribute)",
+    "performers": [
+      {
+        "name": "Life on Mars",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-23",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-23-life-on-mars"
+  },
+  {
+    "title": "Wayne's World",
+    "performers": [
+      {
+        "name": "Wayne's World",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-29",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-29-waynes-world"
+  },
+  {
+    "title": "The Drop Downs",
+    "performers": [
+      {
+        "name": "The Drop Downs",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-30",
+    "time": null,
+    "doors": null,
+    "price": null,
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "backstage-bar",
+    "source": "manual",
+    "manual": true,
+    "id": "backstage-bar-2027-01-30-the-drop-downs"
+  },
 
 
 
@@ -15705,6 +16056,32 @@
     "source": "manual",
     "manual": true,
     "id": "brothers-lounge-2027-02-04-victoria-the-blue-roses"
+  },
+
+
+
+
+
+
+
+  {
+    "title": "NYE Pre-Game",
+    "performers": [
+      {
+        "name": "Open Decks",
+        "headliner": true
+      }
+    ],
+    "date": "2026-12-31",
+    "time": "16:00",
+    "doors": null,
+    "price": "Free",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "doinks",
+    "source": "manual",
+    "manual": true,
+    "id": "doinks-2026-12-31-nye-pre-game"
   }
 
 
