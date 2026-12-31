@@ -409,13 +409,17 @@ a.lnRippleLink {
 	list-style: none;
 }
 
-/* ---------------- Hyped & Upcoming (same tiles as the profile's Hyped list) ---------------- */
+/* ---------------- Hyped & Upcoming (same cards as the profile's Hyped list and the Acts modal) ---------------- */
+
+.lnShows {
+	gap: 10px;
+}
 
 .lnShow {
 	display: flex;
-	flex-direction: column;
+	align-items: center;
 	gap: 10px;
-	padding: 14px 16px;
+	padding-right: 12px;
 	background: #101010;
 	border: 1px solid #333;
 	border-radius: 9px;
@@ -426,9 +430,16 @@ a.lnRippleLink {
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	border-radius: 6px;
+	flex: 1;
+	min-width: 0;
+	padding: 12px 0 12px 16px;
+	border-radius: 9px;
 	color: #FFF !important;
 	text-decoration: none !important;
+}
+
+.lnShowLink .lnCardText {
+	gap: 4px;
 }
 
 .lnShowLink .lnCardTitle {
@@ -436,24 +447,44 @@ a.lnRippleLink {
 	color: #FFF;
 }
 
+.lnShowLink .lnCardMeta {
+	font-size: 13px;
+}
+
+/* Stays at the top when a long title makes the card tall */
 .lnShowDate {
+	align-self: flex-start;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
 	flex-shrink: 0;
 	width: 52px;
-	height: 52px;
+	height: 68px;
+	overflow: hidden; /* rounds the weekday strip's corners */
 	border-radius: 6px;
 	background: #222;
 	line-height: 1;
+}
+
+/* Weekday: strip across the top of the badge */
+.lnShowWeekday {
+	align-self: stretch;
+	margin-bottom: 6px;
+	padding: 4px 0;
+	background: #4D4D26;
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	font-weight: 700;
+	text-align: center;
+	text-transform: uppercase;
+	color: #F9F976;
 }
 
 .lnShowMonth {
 	font-family: "Space Mono", monospace;
 	font-size: 11px;
 	text-transform: uppercase;
-	color: #F9F976;
+	color: #CFCFCF;
 }
 
 .lnShowDay {
@@ -462,8 +493,8 @@ a.lnRippleLink {
 	color: #FFF;
 }
 
-.lnShowActions {
-	margin-left: 68px; /* lines up with the title, past the date badge */
+.lnShowHype {
+	flex-shrink: 0;
 }
 
 /* ---------------- Waves ---------------- */
@@ -925,8 +956,8 @@ a.lnRippleLink {
 		padding-top: 120px;
 	}
 
-	.lnShowActions {
-		margin-left: 0;
+	.lnShowLink {
+		gap: 12px;
 	}
 
 	.lnPreviewImg {

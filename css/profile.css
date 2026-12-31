@@ -891,24 +891,40 @@
 	transition: border-color 150ms ease;
 }
 
+/* Stays at the top when a long title makes the card tall */
 .profileHypedDate {
+	align-self: flex-start;
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
 	flex-shrink: 0;
 	width: 52px;
-	height: 52px;
+	height: 68px;
+	overflow: hidden; /* rounds the weekday strip's corners */
 	border-radius: 6px;
 	background: #222;
 	line-height: 1;
+}
+
+/* Weekday: strip across the top of the badge */
+.profileHypedWeekday {
+	align-self: stretch;
+	margin-bottom: 6px;
+	padding: 4px 0;
+	background: #4D4D26;
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	font-weight: 700;
+	text-align: center;
+	text-transform: uppercase;
+	color: #F9F976;
 }
 
 .profileHypedMonth {
 	font-family: "Space Mono", monospace;
 	font-size: 11px;
 	text-transform: uppercase;
-	color: #F9F976;
+	color: #CFCFCF;
 }
 
 .profileHypedDay {
@@ -951,33 +967,34 @@
 .profileHypedItem.hasAction .profileHypedLink {
 	flex: 1;
 	min-width: 0;
+	padding-right: 0; /* the row's gap already spaces it from the button */
 	background: none;
 	border: none;
 }
 
-.profileUnhype {
+/* The date badge is taller than the text, so shows need less padding to match the other cards' look */
+.profileHypedItem.hasDate .profileHypedLink {
+	padding-top: 12px;
+	padding-bottom: 12px;
+}
+
+/* Hype button on the right of each card */
+.profileHypedHype {
 	flex-shrink: 0;
+}
+
+/* SRFRs: round, since there's never a count */
+.profileHypeSrfr {
 	justify-content: center;
 	width: 40px;
 	height: 40px;
 	padding: 0;
 }
 
-.profileUnhype .icon {
+.profileHypeSrfr .icon {
 	flex-shrink: 0;
 	width: 18px;
 	height: 18px;
-}
-
-/* "Unhyped The Linda Lindas. Undo" */
-.profileHypedUndo {
-	padding: 14px 16px;
-	border: 1px dashed #3a3a3a;
-	border-radius: 9px;
-	font-family: "Space Mono", monospace;
-	font-size: 13px;
-	color: #ADADAD;
-	list-style: none;
 }
 
 /* Top of the SRFRs list: only the owner ever sees it */

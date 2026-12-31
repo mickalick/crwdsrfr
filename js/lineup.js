@@ -2,7 +2,7 @@
  * js/lineup.js — the Lineup page (/lineup/).
  *
  *   Hyped & Upcoming  show/hide list (starts closed): shows you've hyped that haven't happened yet,
- *                     soonest first, with the same hype + comment buttons as the calendar.
+ *                     soonest first, with the same card and hype button as the Acts modal and profile.
  *   Ripples           show/hide list (starts open only if there are new ones): updates about your
  *                     posts and comments (my_ripples). Clear, mute (with Undo), Clear All; opening
  *                     one clears it.
@@ -13,7 +13,7 @@
  *
  * Only undismissed ripples count as "new" (the dot on Lineup in the header menu).
  *
- * Needs crwd-core.js + crwd-ui.js (+ crwd-social.js for the hype/comment buttons).
+ * Needs crwd-core.js + crwd-ui.js (+ crwd-social.js for the hype buttons).
  * Styles: /css/lineup.css. User text is inserted with textContent, never innerHTML.
  */
 (function () {
@@ -80,6 +80,7 @@
 		if (parts.length !== 3 || !parts[1]) return null;
 		const d = new Date(parts[0], parts[1] - 1, parts[2]);
 		return {
+			weekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
 			month: d.toLocaleDateString('en-US', { month: 'short' }),
 			day: parts[2],
 			label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })
@@ -474,7 +475,7 @@
 			.filter(function (e) { return e && e.date >= today; })
 			.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : String(a.time || '') < String(b.time || '') ? -1 : 1; });
 
-		// Hype + comment counts, like the calendar (if crwd-social.js is on the page)
+		// Hype counts (if crwd-social.js is on the page)
 		let stats = {};
 		if (window.CrwdSocial && shows.length) {
 			try { stats = await window.CrwdSocial.loadStats('event', shows.map(function (e) { return e.id; })); } catch (e) { stats = {}; }
@@ -487,23 +488,25 @@
 			const li = el('li', 'lnShow');
 			const link = el('a', 'lnShowLink');
 			link.href = showUrl(e.id);
+			link.target = '_blank'; // like the profile's and Acts modal's cards
+			link.rel = 'noopener';
 			const d = showDate(e.date);
 			if (d) {
 				const badge = el('span', 'lnShowDate');
-				badge.append(el('span', 'lnShowMonth', d.month), el('span', 'lnShowDay', String(d.day)));
+				badge.append(el('span', 'lnShowWeekday', d.weekday), el('span', 'lnShowMonth', d.month), el('span', 'lnShowDay', String(d.day)));
 				link.appendChild(badge);
 			}
 			const text = el('span', 'lnCardText');
 			text.appendChild(el('span', 'lnCardTitle', e.title));
 			const venue = cat.venues[e.venueId];
-			text.appendChild(el('span', 'lnCardMeta', [venue && venue.name, d && d.label].filter(Boolean).join(' · ')));
+			text.appendChild(el('span', 'lnCardMeta', [showTime(e.time), venue && venue.name && 'at ' + venue.name].filter(Boolean).join(' '))); // "8:00 PM at Grog Shop"
 			link.appendChild(text);
 			li.appendChild(link);
 			if (window.CrwdSocial) {
 				const s = stats[e.id] || {};
-				const actions = window.CrwdSocial.reactions({ type: 'event', id: e.id, hypes: s.hypes || 0, comments: s.comments || 0, hyped: s.hyped !== false, title: e.title });
-				actions.classList.add('lnShowActions');
-				li.appendChild(actions);
+				const hype = el('div', 'lnShowHype');
+				hype.appendChild(window.CrwdSocial.hypeButton({ type: 'event', id: e.id, hypes: s.hypes || 0, hyped: s.hyped !== false }));
+				li.appendChild(hype);
 			}
 			return li;
 		}, more);

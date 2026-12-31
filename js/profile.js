@@ -104,17 +104,26 @@
 		return jsonCache[key];
 	}
 
-	// 'YYYY-MM-DD' → { month: 'Oct', day: 31, label: 'Sat, Oct 31, 2026' }
+	// 'YYYY-MM-DD' → { weekday: 'Sat', month: 'Oct', day: 31, label: 'Sat, Oct 31, 2026' }
 	// Split the string directly; never round-trip calendar dates through UTC.
 	function showDate(dateStr) {
 		const parts = String(dateStr || '').split('-').map(Number);
 		if (parts.length !== 3 || !parts[1]) return null;
 		const d = new Date(parts[0], parts[1] - 1, parts[2]);
 		return {
+			weekday: d.toLocaleDateString('en-US', { weekday: 'short' }),
 			month: d.toLocaleDateString('en-US', { month: 'short' }),
 			day: parts[2],
 			label: d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })
 		};
+	}
+
+	// "20:00" → "8:00 PM" (same as the calendar's)
+	function showTime(t) {
+		if (!t) return null;
+		const hm = String(t).split(':').map(Number);
+		if (isNaN(hm[0])) return null;
+		return (hm[0] % 12 || 12) + ':' + String(hm[1] || 0).padStart(2, '0') + ' ' + (hm[0] >= 12 ? 'PM' : 'AM');
 	}
 
 	function todayStr() {
@@ -1028,9 +1037,7 @@
 			.sort(function (a, b) { return String(a.username).localeCompare(String(b.username)); })
 			.map(function (p) {
 				const li = hypedRow({ title: at(p.username), meta: [p.display_name, p.area].filter(Boolean).join(' · ') || null, href: core.profileUrl(p.username) });
-				return withUnhype(li, at(p.username),
-					function () { return core.sb.from('follows').delete().eq('follower_id', core.user.id).eq('followee_id', p.id); },
-					function () { return core.sb.from('follows').insert({ followee_id: p.id }); });
+				return withSrfrHype(li, p);
 			});
 		// e.g. someone who has since blocked you or deleted their account
 		const missing = ids.length - (people || []).length;
@@ -1038,72 +1045,83 @@
 		els.hyped.replaceChildren.apply(els.hyped, [note].concat(rows));
 	}
 
-	// Owner only: a lit hype button at the end of a Hyped row that takes the hype back,
-	// leaving "Unhyped …. Undo" in its place. unhype() / rehype() return the Supabase result.
-	function withUnhype(li, name, unhype, rehype) {
-		if (!isOwner) return li;
+	// Puts a hype button at the right end of a Hyped row
+	function addRowButton(li, button) {
 		li.classList.add('hasAction');
-		const btn = el('button', 'crwdChip crwdChipHype isActive profileUnhype');
-		btn.type = 'button';
-		btn.setAttribute('aria-label', 'Unhype ' + name);
-		btn.title = 'Unhype';
-		const icon = el('span', 'icon iconHype');
-		icon.setAttribute('aria-hidden', 'true');
-		btn.appendChild(icon);
-		li.appendChild(btn);
-
-		btn.addEventListener('click', async function () {
-			btn.disabled = true;
-			const { error } = await unhype();
-			if (error) { btn.disabled = false; alert(core.friendlyError(error).message); return; }
-			const note = el('li', 'profileHypedUndo', 'Unhyped ' + name + '. ');
-			const undo = el('button', 'crwdLinkButton', 'Undo');
-			undo.type = 'button';
-			note.appendChild(undo);
-			li.replaceWith(note);
-			undo.focus();
-			undo.addEventListener('click', async function () {
-				undo.disabled = true;
-				const { error: e2 } = await rehype();
-				if (e2 && e2.code !== '23505') { undo.disabled = false; alert(core.friendlyError(e2).message); return; }
-				note.replaceWith(li);
-				btn.disabled = false;
-				btn.focus();
-			});
-		});
+		const wrap = el('div', 'profileHypedHype');
+		wrap.appendChild(button);
+		li.appendChild(wrap);
 		return li;
 	}
 
-	// Unhype / re-hype a show, act or venue from your own Hyped list (keeps the loaded list in step)
-	function itemHypeActions(kind, id) {
-		return {
-			unhype: async function () {
-				const r = await core.sb.from('item_hypes').delete().eq('user_id', core.user.id).eq('kind', kind).eq('item_id', id);
-				if (!r.error) hypes = hypes.filter(function (h) { return !(h.kind === kind && h.item_id === id); });
-				return r;
-			},
-			rehype: async function () {
-				const r = await core.sb.from('item_hypes').insert({ kind: kind, item_id: id });
-				if (!r.error || r.error.code === '23505') hypes = hypes.concat([{ kind: kind, item_id: id }]);
-				return r;
-			}
-		};
+	// Hype counts + whether you've hyped each one, for a Hyped list's buttons. {} if they can't load.
+	async function hypedStats(kind, ids) {
+		if (!window.CrwdSocial || !ids.length) return {};
+		try { return await window.CrwdSocial.loadStats(kind, ids) || {}; } catch (e) { return {}; }
 	}
 
-	function withItemUnhype(li, name, kind, id) {
-		const a = itemHypeActions(kind, id);
-		return withUnhype(li, name, a.unhype, a.rehype);
+	// Shows, venues and acts: the site's hype button with its count, same as the Lineup and the Acts modal.
+	// Everyone gets one, lit when *you've* hyped it (not the person whose profile it is).
+	// Unhyping from your own list leaves the card there until it's next drawn, so another click undoes it.
+	function withHype(li, kind, id, stats) {
+		if (!window.CrwdSocial) return li;
+		const s = stats[id] || {};
+		return addRowButton(li, window.CrwdSocial.hypeButton({
+			type: kind, id: id, hypes: s.hypes || 0,
+			hyped: isOwner ? s.hyped !== false : !!s.hyped, // your own list: hyped, even if the counts didn't load
+			onChange: function (state) {
+				if (!isOwner || !hypes) return; // a visitor's hype doesn't change this person's list
+				hypes = hypes.filter(function (h) { return !(h.kind === kind && h.item_id === id); });
+				if (state.hyped) hypes.push({ kind: kind, item_id: id });
+			}
+		}));
+	}
+
+	// SRFRs: same button and same click-to-toggle, but never a count
+	function withSrfrHype(li, person) {
+		const btn = el('button', 'crwdChip crwdChipHype profileHypeSrfr');
+		btn.type = 'button';
+		const icon = el('span', 'icon iconHype');
+		icon.setAttribute('aria-hidden', 'true');
+		btn.appendChild(icon);
+		let hyped = true; // everyone on this list starts out hyped
+		let busy = false;
+		function draw() {
+			btn.classList.toggle('isActive', hyped);
+			btn.setAttribute('aria-pressed', hyped ? 'true' : 'false');
+			btn.setAttribute('aria-label', 'Hype ' + at(person.username));
+		}
+		btn.addEventListener('click', async function () {
+			if (busy) return;
+			busy = true;
+			const was = hyped;
+			hyped = !was;
+			draw();
+			const { error } = was
+				? await core.sb.from('follows').delete().eq('follower_id', core.user.id).eq('followee_id', person.id)
+				: await core.sb.from('follows').insert({ followee_id: person.id });
+			busy = false;
+			if (error && error.code !== '23505') { // 23505 = already hyped, which is the state we wanted
+				hyped = was;
+				draw();
+				alert(core.friendlyError(error).message);
+			}
+		});
+		draw();
+		return addRowButton(li, btn);
 	}
 
 	function hypedRow(opts) {
-		const li = el('li', 'profileHypedItem' + (opts.past ? ' isPast' : '') + (opts.missing ? ' isMissing' : ''));
+		const li = el('li', 'profileHypedItem' + (opts.date ? ' hasDate' : '') + (opts.past ? ' isPast' : '') + (opts.missing ? ' isMissing' : ''));
 		const inner = el(opts.href ? 'a' : 'div', 'profileHypedLink');
 		if (opts.href) {
 			inner.href = opts.href;
-			if (opts.external) { inner.target = '_blank'; inner.rel = 'noopener'; }
+			inner.target = '_blank'; // like the Lineup's and Acts modal's cards
+			inner.rel = 'noopener';
 		}
 		if (opts.date) {
 			const badge = el('span', 'profileHypedDate');
+			badge.appendChild(el('span', 'profileHypedWeekday', opts.date.weekday));
 			badge.appendChild(el('span', 'profileHypedMonth', opts.date.month));
 			badge.appendChild(el('span', 'profileHypedDay', String(opts.date.day)));
 			inner.appendChild(badge);
@@ -1127,21 +1145,23 @@
 		const today = todayStr();
 
 		const found = ids.map(function (id) { return byId[id]; }).filter(Boolean);
-		// Upcoming soonest first, then past shows most recent first
-		const upcoming = found.filter(function (e) { return e.date >= today; }).sort(function (a, b) { return a.date < b.date ? -1 : 1; });
-		const past = found.filter(function (e) { return e.date < today; }).sort(function (a, b) { return a.date > b.date ? -1 : 1; });
+		// Upcoming soonest first, then past shows most recent first. Same-day shows go by time, like the Lineup and Acts modal.
+		const when = function (e) { return e.date + ' ' + (e.time || ''); };
+		const upcoming = found.filter(function (e) { return e.date >= today; }).sort(function (a, b) { return when(a) < when(b) ? -1 : when(a) > when(b) ? 1 : 0; });
+		const past = found.filter(function (e) { return e.date < today; }).sort(function (a, b) { return when(a) > when(b) ? -1 : when(a) < when(b) ? 1 : 0; });
+
+		const stats = await hypedStats('event', found.map(function (e) { return e.id; }));
 
 		function showRow(e) {
 			const venue = venues[e.venueId];
 			const d = showDate(e.date);
-			return withItemUnhype(hypedRow({
+			return withHype(hypedRow({
 				title: e.title,
-				meta: (venue && venue.name) || null,
+				meta: [showTime(e.time), venue && venue.name && 'at ' + venue.name].filter(Boolean).join(' ') || null, // "8:00 PM at Grog Shop"
 				date: d,
 				href: '/?show=' + encodeURIComponent(e.id), // opens the calendar on that day, scrolled to the show
-				external: false,
 				past: e.date < today
-			}), e.title, 'event', e.id);
+			}), 'event', e.id, stats);
 		}
 
 		// Shows that have dropped off events.json aren't shown at all
@@ -1173,10 +1193,12 @@
 		const byId = {};
 		list.forEach(function (a) { byId[a.id || a.slug] = a; });
 
-		const rows = ids.map(function (id) { return byId[id]; }).filter(Boolean)
+		const found = ids.map(function (id) { return byId[id]; }).filter(Boolean);
+		const stats = await hypedStats('act', found.map(function (a) { return a.id || a.slug; }));
+		const rows = found
 			.sort(function (a, b) { return String(a.name).localeCompare(String(b.name)); })
 			.map(function (a) {
-				return withItemUnhype(hypedRow({ title: a.name, href: '/acts/#' + encodeURIComponent(a.id || a.slug) }), a.name, 'act', a.id || a.slug);
+				return withHype(hypedRow({ title: a.name, href: '/acts/#' + encodeURIComponent(a.id || a.slug) }), 'act', a.id || a.slug, stats);
 			});
 		const missing = ids.filter(function (id) { return !byId[id]; }).length;
 		if (missing) rows.push(hypedRow({ title: plural(missing, 'act') + ' no longer listed', missing: true }));
@@ -1189,10 +1211,12 @@
 		const byId = {};
 		(Array.isArray(data) ? data : Object.values(data)).forEach(function (v) { byId[v.id] = v; });
 
-		const rows = ids.map(function (id) { return byId[id]; }).filter(Boolean)
+		const found = ids.map(function (id) { return byId[id]; }).filter(Boolean);
+		const stats = await hypedStats('venue', found.map(function (v) { return v.id; }));
+		const rows = found
 			.sort(function (a, b) { return String(a.name).replace(/^the\s+/i, '').localeCompare(String(b.name).replace(/^the\s+/i, '')); })
 			.map(function (v) {
-				return withItemUnhype(hypedRow({ title: v.name, meta: v.area || null, href: '/venues/' + encodeURIComponent(v.id) + '/' }), v.name, 'venue', v.id);
+				return withHype(hypedRow({ title: v.name, meta: v.area || null, href: '/venues/' + encodeURIComponent(v.id) + '/' }), 'venue', v.id, stats);
 			});
 		const missing = ids.filter(function (id) { return !byId[id]; }).length;
 		if (missing) rows.push(hypedRow({ title: plural(missing, 'venue') + ' no longer listed', missing: true }));

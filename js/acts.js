@@ -219,9 +219,15 @@
 		return `${hour}:${String(m).padStart(2, '0')} ${period}`;
 	}
 
-	function formatEventDate(dateStr) {
+	// 'YYYY-MM-DD' → { weekday: 'Sat', month: 'Oct', day: 31 }
+	function eventDateParts(dateStr) {
 		const [y, m, d] = dateStr.split('-').map(Number);
-		return new Date(y, m - 1, d).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+		const date = new Date(y, m - 1, d);
+		return {
+			weekday: date.toLocaleDateString('en-US', { weekday: 'short' }),
+			month: date.toLocaleDateString('en-US', { month: 'short' }),
+			day: d
+		};
 	}
 
 	// Today's and later events, soonest first. Built once and reused for every act;
@@ -711,25 +717,28 @@
 		}
 	}
 
+	// Same card as the hyped shows on the Lineup and profile pages: date badge, title, details.
+	// The whole card opens the calendar on that show's date with its modal open (events.js reads
+	// ?show=); the link to the venue's own page is in that modal.
 	function eventItemHtml(event) {
-		const venue = eventsData?.venues?.[event.venueId];
-		const venueName = venue?.name || '';
-		const venueHtml = venueName
-			? `<a href="/venues/${escapeHtml(event.venueId)}/" target="_blank" rel="noopener">${escapeHtml(venueName)}</a>`
-			: '';
-		const timeDisplay = formatTime(event.time);
-		// Opens the calendar on that show's date with its modal open (events.js reads ?show=).
-		// The link to the venue's own page is in that modal.
-		const titleHtml = `<a href="/?show=${encodeURIComponent(event.id)}" target="_blank" rel="noopener">${escapeHtml(event.title)}</a>`;
+		const venueName = eventsData?.venues?.[event.venueId]?.name;
+		const date = eventDateParts(event.date);
+		const meta = [formatTime(event.time), venueName && 'at ' + venueName].filter(Boolean).join(' '); // "8:00 PM at Grog Shop"
 
-		// Details on the left; the show's hype button goes on the right (mountEventHypes)
+		// The show's hype button goes on the right (mountEventHypes)
 		return `
 			<li class="actModalEvent" data-event-id="${escapeHtml(event.id)}">
-				<div class="actModalEventInfo">
-					<span class="actModalEventTitle">${titleHtml}</span>
-					<span class="actModalEventDate">${formatEventDate(event.date)}${timeDisplay ? ' · ' + timeDisplay : ''}</span>
-					<span class="actModalEventVenue">at ${venueHtml}</span>
-				</div>
+				<a class="actModalEventLink" href="/?show=${encodeURIComponent(event.id)}" target="_blank" rel="noopener">
+					<span class="actModalEventDate">
+						<span class="actModalEventWeekday">${date.weekday}</span>
+						<span class="actModalEventMonth">${date.month}</span>
+						<span class="actModalEventDay">${date.day}</span>
+					</span>
+					<span class="actModalEventText">
+						<span class="actModalEventTitle">${escapeHtml(event.title)}</span>
+						<span class="actModalEventMeta">${escapeHtml(meta)}</span>
+					</span>
+				</a>
 			</li>`;
 	}
 

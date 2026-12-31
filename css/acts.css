@@ -742,64 +742,105 @@
 	gap: 10px;
 }
 
+/* Upcoming shows: same cards as the profile's Hyped list (.profileHypedItem in profile.css)
+   and the Lineup's (.lnShow in lineup.css). The hype button sits on the right. */
 .actModalEvent {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 12px;
+	gap: 10px;
+	padding-right: 12px;
+	background: #101010;
+	border: 1px solid #333;
+	border-radius: 9px;
+	transition: border-color 150ms ease;
 }
 
-/* Title on its own line, date and venue underneath; the hype button sits on the right */
-.actModalEventInfo {
+.actModalEventLink {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 4px 10px;
+	align-items: center;
+	gap: 16px;
 	flex: 1;
 	min-width: 0;
+	padding: 12px 0 12px 16px;
+	border-radius: 9px;
+	color: #FFF !important;
+	text-decoration: none !important;
+}
+
+.actModalEventLink:focus-visible {
+	outline: 2px solid #62CBB8;
+	outline-offset: 2px;
+}
+
+/* Date badge: stays at the top when a long title makes the card tall */
+.actModalEventDate {
+	align-self: flex-start;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	flex-shrink: 0;
+	width: 52px;
+	height: 68px;
+	overflow: hidden; /* rounds the weekday strip's corners */
+	border-radius: 6px;
+	background: #222;
+	line-height: 1;
+}
+
+/* Weekday: strip across the top of the badge */
+.actModalEventWeekday {
+	align-self: stretch;
+	margin-bottom: 6px;
+	padding: 4px 0;
+	background: #4D4D26;
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	font-weight: 700;
+	text-align: center;
+	text-transform: uppercase;
+	color: #F9F976;
+}
+
+.actModalEventMonth {
+	font-family: "Space Mono", monospace;
+	font-size: 11px;
+	text-transform: uppercase;
+	color: #CFCFCF;
+}
+
+.actModalEventDay {
+	font-family: "Bebas Neue", sans-serif;
+	font-size: 26px;
+	color: #FFF;
+}
+
+.actModalEventText {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.actModalEventTitle {
+	font-family: "Plus Jakarta Sans", sans-serif;
+	font-size: 17px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.actModalEventMeta {
+	font-family: "Space Mono", monospace;
+	font-size: 13px;
+	color: #ADADAD;
 }
 
 .actModalEventHype {
 	flex-shrink: 0;
 }
 
-.actModalEventDate {
-	font-family: "Space Mono", monospace;
-	font-size: 13px;
-	color: #ADADAD;
-	white-space: nowrap;
-}
-
-.actModalEventTitle {
-	flex-basis: 100%; /* takes the whole first line */
-	font-family: "Plus Jakarta Sans", sans-serif;
-	font-size: 15px;
-	color: #FFF;
-}
-
-.actModalEventTitle a {
-	color: #FFF;
-	text-decoration: underline;
-}
-
-.actModalEventVenue {
-	font-family: "Space Mono", monospace;
-	font-size: 13px;
-	color: #ADADAD;
-}
-
-.actModalEventVenue a {
-	color: #62CBB8;
-	text-decoration: none;
-}
-
 @media (hover: hover) and (pointer: fine) {
-	.actModalEventVenue a:hover, .actModalEventTitle a:hover {
-		text-decoration: underline;
-	}
-
-	.actModalEventTitle a:hover {
-		color: #62CBB8;
+	.actModalEvent:hover {
+		border-color: #62CBB8;
 	}
 }
 
@@ -957,6 +998,10 @@
 	.actModalMediaGrid {
 		grid-template-columns: repeat(2, 1fr);
 		gap: 10px;
+	}
+
+	.actModalEventLink {
+		gap: 12px;
 	}
 
 	#actsJumpNav {
