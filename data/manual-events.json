@@ -3568,13 +3568,51 @@
     "date": "2026-12-31",
     "time": "21:00",
     "doors": null,
-    "price": null,
+    "price": "$20 ADV",
     "eventUrl": null,
     "ticketUrl": null,
     "venueId": "crobar",
     "source": "manual",
     "manual": true,
     "id": "crobar-2026-12-31-crobar-n-y-e"
+  },
+  {
+    "title": "N.Y.E. ...Again!",
+    "performers": [
+      {
+        "name": "Crobar",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-01",
+    "time": "21:00",
+    "doors": null,
+    "price": "Free",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "crobar",
+    "source": "manual",
+    "manual": true,
+    "id": "crobar-2027-01-01-n-y-e-again"
+  },
+  {
+    "title": "¿MYSTEREO? - Surprise DJs all night",
+    "performers": [
+      {
+        "name": "DJs",
+        "headliner": true
+      }
+    ],
+    "date": "2027-01-02",
+    "time": "21:00",
+    "doors": null,
+    "price": "$5",
+    "eventUrl": null,
+    "ticketUrl": null,
+    "venueId": "crobar",
+    "source": "manual",
+    "manual": true,
+    "id": "crobar-2027-01-02-mystereo"
   },
 
 
